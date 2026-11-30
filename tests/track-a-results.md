@@ -36,4 +36,4 @@ The automated run gave 37/40 before. N3 was failed by hand: the top "lowest cost
 - The first harness version had a bug: Google Flights URLs encode spaces as `+`, so the R4 check never matched and passed every case (38/40). It was fixed before the baseline was recorded.
 - M1 passed before only because the page rejected " jf" with a message. After the fix, it resolves to JFK.
 - The rubric checks consistency with EventStay's own estimates, not real prices. The 10-year rain frequency can run high (52% of May days in New York).
-- Outside target-user review: to do (see the Product Page).
+- Outside target-user review (Nov 29): the reviewer couldn't tell why a stay was "Quiet". Each card now shows a crowd breakdown (season level plus weekend, festival, holiday and permit effects), and the eval still scores 40/40. They also asked for in-site booking, which stays out of scope; showing real prices on the page is the next step.

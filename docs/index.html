@@ -300,7 +300,8 @@ concert or conference. There are no live flight or hotel prices yet.
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">[Record actual spend]</div>
+          <div class="stat-value">$0 extra</div>
+          <div class="meta">Built with Claude Code on a Claude Pro subscription; all data APIs and hosting are free.</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
@@ -375,7 +376,16 @@ concert or conference. There are no live flight or hotel prices yet.
       </div>
 
       <h3>Outside check (target user review)</h3>
-      <p><strong>[To do: have one traveler outside class try the live prototype and record their feedback here: who they are (for example, a friend planning a trip), what worked, and what still felt off.]</strong></p>
+      <p class="meta">One traveler outside the class tried the improved live prototype on their own. They searched Ibiza · December 2026 · 5 nights · from JFK · Balanced.</p>
+      <div class="ba">
+        <div class="ba-row"><div class="ba-label">What still felt off</div>
+          <div class="ba-before"><b>1</b> "It said <em>Quiet</em> crowds, but I couldn't tell <em>why</em> it was quiet."</div>
+          <div class="ba-before"><b>2</b> "It would be better if hotels and flights from JFK could be booked automatically on the site, instead of opening other sites."</div></div>
+        <div class="ba-row"><div class="ba-label">What we changed</div>
+          <div class="ba-after"><b>1 · Fixed</b> Every card now explains its crowd level, for example: "Why quiet: Low season in Ibiza for December (7) · No festivals or holidays during your stay = 7/100. Low season: most clubs and many hotels are closed." Festivals, holidays, weekends and NYC permits each show how much they add. The same 10-case eval still scores 40/40.</div>
+          <div class="ba-after"><b>2 · Next step, not now</b> In-site booking stays a non-goal: payments, refunds and customer support are too much risk for this stage. The next step is to show real flight and hotel prices on the page through a price API, so the traveler sees the actual cost before leaving the site.</div></div>
+      </div>
+      <img src="eval/after-review-crowd-why.jpg" alt="After the outside review: each recommendation card explains why its crowd level is quiet, with the season level and season note" style="width:100%;border-radius:8px;border:1px solid var(--border)">
 
       <h3>Known limits of this evaluation</h3>
       <ul>
@@ -448,9 +458,10 @@ concert or conference. There are no live flight or hotel prices yet.
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
           <li><strong>Chosen track:</strong> Track A (output quality). The biggest risk is a recommendation that is wrong or unconvincing.</li>
-          <li><strong>Results and improvements:</strong> 4-rule rubric and 10 cases (5 normal, 3 messy, 2 adversarial). Scored 36/40 before and 40/40 after on the same inputs. Fixed New Year's Eve pricing, the airport field (city names, typos, origin equal to destination), and honest notes when no festival exists or few dates are left. Added a lead reason per priority. Details are in the <a href="#eval">Quality Evaluation</a> section. Outside user review: [to do].</li>
-          <li><strong>PRD v4 changes:</strong> Added "Handles bad input" and "Honest when the request can't be met" as product requirements. Known limits: rain frequency can run high, and there are no live prices yet.</li>
-          <li><strong>Cost &amp; time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Results and improvements:</strong> 4-rule rubric and 10 cases (5 normal, 3 messy, 2 adversarial). Scored 36/40 before and 40/40 after on the same inputs. Fixed New Year's Eve pricing, the airport field (city names, typos, origin equal to destination), and honest notes when no festival exists or few dates are left. Added a lead reason per priority. Details are in the <a href="#eval">Quality Evaluation</a> section. An outside traveler reviewed the improved app. They couldn't tell why a stay was "Quiet", so every card now explains its crowd level. They also asked for in-site booking, which stays out of scope for now.</li>
+          <li><strong>PRD v4 changes:</strong> Added "Handles bad input" and "Honest when the request can't be met" as product requirements. Every score shown to the traveler must explain itself (from the outside review). Real prices on the page moved up the roadmap, because the reviewer wanted to see actual costs. Known limits: rain frequency can run high, and there are no live prices yet.</li>
+          <li><strong>What I learned:</strong> How to structure the wireframe from the customer's point of view: start from the dates the traveler already has in mind, explain why the price is high, then show what they could save with another class or other dates. Testing also showed that a number like "Quiet" or "Score 87" isn't useful unless the page says why.</li>
+          <li><strong>Cost &amp; time this week:</strong> $0 extra. Built with Claude Code on a Claude Pro subscription (no per-token charges, extra usage off, about 5% of the weekly limit). All data APIs are free. · 1.5 hours</li>
         </ul>
       </div>
 
