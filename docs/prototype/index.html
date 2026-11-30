@@ -23,7 +23,7 @@
     .hero-content{margin-top:58px;max-width:760px}.eyebrow{color:#8be7da;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}.hero p{font-size:17px;color:#c9d9eb;max-width:660px;margin:0}.hero strong{color:#fff}
     main{margin-top:-62px;padding:0 24px 65px}.card{background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
     .search-card{padding:24px}.search-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}.search-top h2{font-size:17px;margin:0}.tag{font-size:12px;color:#2764a0;background:#eaf3ff;border-radius:100px;padding:6px 11px;font-weight:750}
-    .search-grid{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr 1fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:780;color:#53627a;margin-bottom:7px}.field select,.field input{width:100%;min-height:48px;border-radius:10px;border:1px solid #cfdceb;background:#fff;padding:0 12px;color:#172b47}.field input{text-transform:uppercase}
+    .search-grid{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr 1fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:780;color:#53627a;margin-bottom:7px}.field select,.field input{width:100%;min-height:48px;border-radius:10px;border:1px solid #cfdceb;background:#fff;padding:0 12px;color:#172b47}.origin-msg{font-size:12px;margin:8px 0 0;color:#8a4a32}.origin-msg.ok{color:var(--muted)}.rec-note{grid-column:1/-1;background:#fff8ec;border:1px solid #f1d9a8;color:#6b4a0c;border-radius:14px;padding:12px 16px;font-size:13px}.rec-note strong{color:#4d3405}.lead{font-weight:750;color:var(--ink)}
     .primary{border:0;background:var(--blue);color:#fff;padding:0 22px;height:48px;border-radius:10px;font-weight:800;white-space:nowrap}.primary:hover{background:#1555d9}
     .status{font-size:12px;color:var(--muted);margin:12px 0 0;min-height:18px}.status.warn{color:#a24a10}
     .section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:36px 0 14px;flex-wrap:wrap}.section-title h2{font-size:23px;margin:0;letter-spacing:-.5px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -58,11 +58,11 @@
         <div class="field"><label for="city">Destination</label><select id="city"><option value="ibiza">Ibiza, Spain</option><option value="seoul">Seoul, South Korea</option><option value="new-york">New York City, USA</option></select></div>
         <div class="field"><label for="month">Month</label><select id="month"></select></div>
         <div class="field"><label for="nights">Trip length</label><select id="nights"><option value="3">3 nights</option><option value="4">4 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select></div>
-        <div class="field"><label for="origin">Flying from</label><input id="origin" value="JFK" maxlength="3" autocomplete="off" aria-describedby="status" title="3-letter airport code, e.g. JFK, ICN, LHR"></div>
+        <div class="field"><label for="origin">Flying from</label><input id="origin" value="JFK" list="airports" autocomplete="off" placeholder="JFK or London" aria-describedby="originMsg" title="Airport code (JFK) or city (London)"><datalist id="airports"></datalist></div>
         <div class="field"><label for="priority">What matters most</label><select id="priority"><option value="balanced">Balanced</option><option value="cost">Lowest cost</option><option value="crowds">Fewest crowds</option><option value="festivals">Catch a festival</option></select></div>
         <button type="submit" class="primary">Find best dates →</button>
       </form>
-      <p class="status" id="status" aria-live="polite"></p>
+      <p class="origin-msg" id="originMsg" aria-live="polite" hidden></p><p class="status" id="status" aria-live="polite"></p>
     </section>
 
     <div class="section-title"><div><h2>Best dates for your trip</h2><p id="recSub">Top check-in dates in your chosen month</p></div></div>
@@ -140,8 +140,23 @@
         {name:"Macy's Thanksgiving Day Parade",where:'Central Park West to Herald Square',fromHoliday:'Thanksgiving',offset:0,len:1,boost:18,price:.1,note:'Thanksgiving morning.'},
         {name:'Rockefeller Center tree lighting',where:'Rockefeller Center',fromHoliday:'Thanksgiving',offset:6,len:1,boost:12,price:.05,approx:true,note:'Usually the Wednesday after Thanksgiving.'},
         {name:'Holiday season',where:'Midtown and citywide',range:['12-18','12-30'],boost:12,price:.2,note:'Window displays, markets and peak holiday travel.'},
-        {name:"New Year's Eve in Times Square",where:'Times Square',fixed:'12-31',len:1,boost:25,price:.35,note:'Peak hotel prices; Midtown is closed off.'}]}
+        {name:"New Year's Eve in Times Square",where:'Times Square',fixed:'12-31',len:1,boost:25,price:1,note:'Peak hotel prices; Midtown is closed off.'}]}
   };
+  // Airports and place names travelers type. City names map to the city code Google Flights accepts (all airports).
+  const AIRPORTS={JFK:'New York JFK',EWR:'Newark',LGA:'New York LaGuardia',NYC:'New York (all airports)',ICN:'Seoul Incheon',GMP:'Seoul Gimpo',SEL:'Seoul (all airports)',IBZ:'Ibiza',LAX:'Los Angeles',SFO:'San Francisco',ORD:'Chicago O\'Hare',CHI:'Chicago (all airports)',BOS:'Boston',MIA:'Miami',SEA:'Seattle',ATL:'Atlanta',DFW:'Dallas/Fort Worth',IAD:'Washington Dulles',WAS:'Washington (all airports)',YYZ:'Toronto',LHR:'London Heathrow',LGW:'London Gatwick',LON:'London (all airports)',CDG:'Paris Charles de Gaulle',PAR:'Paris (all airports)',AMS:'Amsterdam',FRA:'Frankfurt',MUC:'Munich',MAD:'Madrid',BCN:'Barcelona',PMI:'Palma de Mallorca',FCO:'Rome Fiumicino',MXP:'Milan Malpensa',ZRH:'Zurich',DXB:'Dubai',IST:'Istanbul',SIN:'Singapore',HKG:'Hong Kong',TPE:'Taipei',BKK:'Bangkok',NRT:'Tokyo Narita',HND:'Tokyo Haneda',TYO:'Tokyo (all airports)',KIX:'Osaka Kansai',PUS:'Busan',CJU:'Jeju',PVG:'Shanghai Pudong',PEK:'Beijing Capital',SYD:'Sydney'};
+  const PLACES={'new york':'NYC','new york city':'NYC','nyc':'NYC','manhattan':'NYC','brooklyn':'NYC','jfk airport':'JFK','newark':'EWR','laguardia':'LGA','seoul':'SEL','incheon':'ICN','gimpo':'GMP','ibiza':'IBZ','eivissa':'IBZ','los angeles':'LAX','la':'LAX','san francisco':'SFO','chicago':'CHI','boston':'BOS','miami':'MIA','seattle':'SEA','atlanta':'ATL','dallas':'DFW','washington':'WAS','washington dc':'WAS','dc':'WAS','toronto':'YYZ','london':'LON','heathrow':'LHR','gatwick':'LGW','paris':'PAR','amsterdam':'AMS','frankfurt':'FRA','munich':'MUC','madrid':'MAD','barcelona':'BCN','mallorca':'PMI','palma':'PMI','rome':'FCO','milan':'MXP','zurich':'ZRH','dubai':'DXB','istanbul':'IST','singapore':'SIN','hong kong':'HKG','taipei':'TPE','bangkok':'BKK','tokyo':'TYO','narita':'NRT','haneda':'HND','osaka':'KIX','busan':'PUS','jeju':'CJU','shanghai':'PVG','beijing':'PEK','sydney':'SYD'};
+  const METRO={'ibiza':['IBZ'],'seoul':['ICN','GMP','SEL'],'new-york':['JFK','EWR','LGA','NYC']};
+  // Turn whatever the traveler typed into an airport code, or explain why we can't.
+  function resolveOrigin(raw,key){const t=String(raw||'').trim();
+    if(!t)return {code:null,msg:'Add the airport you fly from (a code like JFK or a city like London) to compare flights.'};
+    const word=t.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(),up=t.toUpperCase().replace(/[^A-Z]/g,'');
+    let code=null,note=null;
+    if(/^[A-Z]{3}$/.test(up)&&AIRPORTS[up])code=up;
+    else if(PLACES[word]){code=PLACES[word];note=`Using ${code} (${AIRPORTS[code]}) for “${t}”.`}
+    else if(/^[A-Za-z]{3}$/.test(t.replace(/\s/g,''))){code=up;note=`“${up}” isn't an airport code we know. Check it before you search flights.`}
+    else return {code:null,msg:`We couldn't match “${t}” to an airport. Type a 3-letter code like JFK or a city like London.`};
+    if(METRO[key]&&METRO[key].includes(code))return {code:null,same:true,msg:`You're already in ${CITIES[key].name} (${code}), so no flight is needed. Change “Flying from” to compare flights.`};
+    return {code,msg:note,ok:!note||note.startsWith('Using')}}
   const NOTABLE="street_closure_type != 'N/A' OR event_type in('Parade','Street Event','Athletic Race / Tour','Block Party','Plaza Event','Open Street Partner Event')";
   const WEIGHTS={balanced:{c:.35,p:.4,w:.25,f:0},cost:{c:.2,p:.65,w:.15,f:0},crowds:{c:.6,p:.25,w:.15,f:0},festivals:{c:.1,p:.3,w:.2,f:.4}};
   const LEVELS=[{max:35,k:'q',label:'Quiet'},{max:55,k:'m',label:'Moderate'},{max:75,k:'b',label:'Busy'},{max:101,k:'v',label:'Very busy'}];
@@ -226,9 +241,10 @@
   $('month').innerHTML=months.map(m=>`<option value="${m}">${fmt(m+'-01',{month:'short',year:'numeric'})}</option>`).join('');
   $('month').value=months[1];
   const legend=LEVELS.map(l=>`<span><i class="sw lv-${l.k}"></i>${l.label}</span>`).join('')+'<span><i class="dot"></i>Festival</span><span><i class="dot h"></i>Holiday</span>';
+  $('airports').innerHTML=Object.entries(AIRPORTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('legend1').innerHTML=LEVELS.map(l=>`<span><i class="sw lv-${l.k}"></i>${l.label}</span>`).join('');$('legend2').innerHTML=legend;
 
-  function inputs(){return {key:$('city').value,month:$('month').value,nights:+$('nights').value,origin:$('origin').value.trim().toUpperCase(),priority:$('priority').value}}
+  function inputs(){return {key:$('city').value,month:$('month').value,nights:+$('nights').value,origin:$('origin').value,priority:$('priority').value}}
   function monthDays(m){const out=[];let d=m+'-01';while(d.startsWith(m)){out.push(d);d=shift(d,1)}return out}
 
   async function run(){const inp=inputs(),c=CITIES[inp.key],my=++runId;pick=null;
@@ -261,14 +277,22 @@
 
     // Candidates in chosen month
     const days=monthDays(inp.month),cands=days.filter(d=>d>TODAY).map(d=>stay(ctx,d,inp.nights));
-    const w=WEIGHTS[inp.priority],ps=cands.map(s=>s.price),pmin=Math.min(...ps),pmax=Math.max(...ps);
+    const noFest=inp.priority==='festivals'&&!cands.some(s=>s.fests.length);
+    const w=WEIGHTS[noFest?'balanced':inp.priority],ps=cands.map(s=>s.price),pmin=Math.min(...ps),pmax=Math.max(...ps);
     for(const s of cands){const pScore=pmax>pmin?100*(pmax-s.price)/(pmax-pmin):70;s.score=Math.round(w.c*(100-s.crowd)+w.p*pScore+w.w*s.comfort+w.f*(s.fests.length?100:0))}
     const ranked=[...cands].sort((a,b)=>b.score-a.score),top=[];
-    for(const s of ranked){if(top.every(t=>Math.abs(toDate(t.start)-toDate(s.start))/864e5>=3))top.push(s);if(top.length===3)break}
-    ctx.top=top;ctx.monthCrowd=avg(cands.map(s=>s.crowd));ctx.monthMinPrice=pmin;
+    for(const s of ranked){if(top.every(t=>Math.abs(toDate(t.start)-toDate(s.start))/864e5>=Math.max(3,Math.floor(inp.nights/2)+1)))top.push(s);if(top.length===3)break}
+    ctx.top=top;ctx.monthCrowd=avg(cands.map(s=>s.crowd));ctx.monthMinPrice=pmin;ctx.noFest=noFest;
+    ctx.cand={n:cands.length,minPrice:pmin,minCrowd:Math.min(...cands.map(s=>s.crowd))};
+    ctx.origin=resolveOrigin(inp.origin,inp.key);
+    const om=$('originMsg');om.hidden=!ctx.origin.msg;om.textContent=ctx.origin.msg||'';om.className='origin-msg'+(ctx.origin.ok?' ok':'');
     const monthName=fmt(inp.month+'-01',{month:'long',year:'numeric'});
     $('recSub').textContent=`${c.full} · ${monthName} · ${inp.nights} nights · ranked for “${$('priority').selectedOptions[0].text}”`;
-    $('recs').innerHTML=top.length?top.map((s,i)=>stayCard(s,i)).join(''):'<div class="card rec">No future check-in dates left in this month. Pick a later month.</div>';
+    const notes=[];
+    if(noFest){const nx=ctx.festivals.filter(f=>f.start>days[days.length-1]).sort((a,b)=>a.start.localeCompare(b.start))[0];
+      notes.push(`<strong>No listed festivals in ${esc(c.name)} in ${esc(monthName)}.</strong> Showing the best balanced dates instead.${nx?` The next one is ${esc(nx.name)} around ${fmt(nx.start,{month:'long',day:'numeric'})}.`:''}`)}
+    if(cands.length&&cands.length<3)notes.push(`<strong>Only ${cands.length} check-in date${cands.length>1?'s':''} left in ${esc(monthName)}.</strong> Pick a later month for more options.`);
+    $('recs').innerHTML=notes.map(n=>`<div class="rec-note">${n}</div>`).join('')+(top.length?top.map((s,i)=>stayCard(s,i)).join(''):'<div class="card rec">No future check-in dates left in this month. Pick a later month.</div>');
 
     // Calendar
     const first=dow(days[0]),lead=(first+6)%7;let cells='';for(let i=0;i<lead;i++)cells+='<div class="day blank"></div>';
@@ -292,6 +316,11 @@
   }
   function holidays(){return ctx.holidays}
 
+  function lead(s){const p=ctx.noFest?'balanced':ctx.inp.priority,n=ctx.cand.n,m=fmt(ctx.inp.month+'-01',{month:'long'});
+    if(p==='cost')return s.price<=ctx.cand.minPrice*1.005?`Lowest estimated hotel prices of all ${n} check-in dates in ${m}`:`Within ${Math.round((s.price/ctx.cand.minPrice-1)*100)}% of the cheapest check-in date in ${m}`;
+    if(p==='crowds')return s.crowd<=ctx.cand.minCrowd+.5?`Quietest of all ${n} check-in dates in ${m}`:`Close to the quietest dates in ${m}`;
+    if(p==='festivals'&&s.fests.length)return `Lets you catch ${s.fests.map(f=>f.name).join(' and ')}`;
+    return `Best balance of crowds, price and weather in ${m}`}
   function why(s){const out=[],l=level(s.crowd),diff=s.crowd-ctx.monthCrowd;
     out.push(`${l.label} crowds${Math.abs(diff)>=3?` (${diff<0?'quieter':'busier'} than this month's average)`:''}`);
     const pp=s.price/ctx.yearMean-1;out.push(`Hotel prices ${Math.abs(pp)<.03?'around':pp<0?'about '+Math.round(-pp*100)+'% below':'about '+Math.round(pp*100)+'% above'} the yearly average`);
@@ -300,7 +329,7 @@
     if(s.fests.length)out.push(`Overlaps ${s.fests.map(f=>f.name).join(', ')}`);
     else if(monthF.length)out.push(`Avoids ${monthF.map(f=>f.name).join(', ')}`);
     return out}
-  function stayCard(s,i,isPick){const c=ctx.city,inp=ctx.inp,origin=/^[A-Z]{3}$/.test(inp.origin)?inp.origin:null;
+  function stayCard(s,i,isPick){const c=ctx.city,inp=ctx.inp,origin=ctx.origin.code;
     const book=`https://www.booking.com/searchresults.html?${new URLSearchParams({ss:c.booking,checkin:s.start,checkout:s.end,group_adults:'2',no_rooms:'1'})}`;
     const fl=origin?`https://www.google.com/travel/flights?${new URLSearchParams({q:`Flights from ${origin} to ${c.airport} on ${s.start} through ${s.end}`})}`:null;
     const pp=s.price/ctx.yearMean-1;
@@ -310,8 +339,8 @@
       ${crowdBadge(s.crowd)}
       <div class="facts"><div class="fact"><span>Hotel price level</span><b>${pct(pp)}</b> <span class="src">vs 12-month avg (estimate)</span></div><div class="fact"><span>Weather</span><b>${s.t!=null?Math.round(s.t)+'°C · '+Math.round(s.rain)+'% rain':'—'}</b> <span class="src">${s.wsrc}</span></div></div>
       ${s.fests.length||s.hols.length?`<div class="chips">${s.fests.map(f=>`<span class="chip">🎉 ${esc(f.name)}</span>`).join('')}${s.hols.map(h=>`<span class="chip hol">🏛 ${esc(h.name)}</span>`).join('')}</div>`:''}
-      <ul class="why">${why(s).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="links"><a class="link" href="${esc(book)}" target="_blank" rel="noopener" data-out="hotels">Hotel prices ↗</a>${fl?`<a class="link fl" href="${esc(fl)}" target="_blank" rel="noopener" data-out="flights">Flights from ${esc(origin)} ↗</a>`:'<span class="hint">Enter a 3-letter airport code to compare flights.</span>'}</div>
+      ${isPick?'':`<div class="lead">${esc(lead(s))}</div>`}<ul class="why">${why(s).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="links"><a class="link" href="${esc(book)}" target="_blank" rel="noopener" data-out="hotels">Hotel prices ↗</a>${fl?`<a class="link fl" href="${esc(fl)}" target="_blank" rel="noopener" data-out="flights">Flights from ${esc(origin)} ↗</a>`:`<span class="hint">${esc(ctx.origin.msg)}</span>`}</div>
       <p class="hint" style="font-size:11px">${esc(c.flightNote)}</p></article>`}
   function showDetail(d){pick=d;document.querySelectorAll('.day.pick').forEach(e=>e.classList.remove('pick'));const el=document.querySelector(`.day[data-date="${d}"]`);if(el)el.classList.add('pick');
     const s=stay(ctx,d,ctx.inp.nights);$('detail').innerHTML=stayCard(s,0,true).replace('<article class="card rec','<article class="rec').replace(/^/,'');}

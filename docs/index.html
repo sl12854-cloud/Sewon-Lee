@@ -142,6 +142,14 @@
       font-size: 13px;
       color: var(--muted);
     }
+    table.score{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+    table.score th,table.score td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+    table.score th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+    table.score td:nth-child(4),table.score td:nth-child(5),table.score th:nth-child(4),table.score th:nth-child(5){text-align:center;white-space:nowrap}
+    table.score .bad{color:#b42318;font-weight:600}table.score .total td{font-weight:700;border-bottom:0}
+    .ba{display:grid;gap:12px;margin-bottom:14px}.ba-row{border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+    .ba-label{font-weight:700;font-size:14px}.ba-before,.ba-after{font-size:14px;border-radius:8px;padding:8px 10px}
+    .ba-before{background:#fef3f2}.ba-after{background:#ecfdf3}.ba b{display:inline-block;min-width:52px}
   </style>
 </head>
 <body>
@@ -156,6 +164,7 @@
       <div class="cta-row">
         <a class="btn" href="#live-demo" onclick="window.posthog && posthog.capture('clicked_try_product')">See the Product →</a>
         <a class="btn btn-secondary" href="#prd">Read the Living PRD</a>
+        <a class="btn btn-secondary" href="#eval">Quality Evaluation</a>
         <a class="btn btn-secondary" href="#build-log">Weekly Build Log</a>
       </div>
     </header>
@@ -201,7 +210,7 @@
     <!-- LIVING PRD (Updated every week!) -->
     <section id="prd">
       <h2>Living PRD (Product Requirements Document)</h2>
-      <p class="meta">PRD v3 · Updated every week as we test with real users and learn what works.</p>
+      <p class="meta">PRD v4 · Updated every week as we test with real users and learn what works.</p>
 
       <h3>1. Target User &amp; The Job to Be Done</h3>
 
@@ -310,6 +319,73 @@ concert or conference. There are no live flight or hotel prices yet.
       </div>
     </section>
 
+    <!-- BUILD 4 · TRACK A: OUTPUT QUALITY EVALUATION -->
+    <section id="eval">
+      <h2>Build 4 · Output Quality Evaluation (Track A)</h2>
+      <p class="meta">Evaluated on Nov 29, 2026 against the live prototype. Same 10 inputs before and after the fixes. The harness is public: <a href="prototype/eval.js">prototype/eval.js</a> drives the real page and scores every case.</p>
+
+      <h3>Rubric: what a good recommendation means</h3>
+      <ol>
+        <li><strong>R1 · Grounded.</strong> Every recommended stay is a real future stay in the chosen month and length, and every reason matches the data. "Overlaps X" really overlaps X, weather says whether it's a forecast or a 10-year average, and the pick makes sense in the real world.</li>
+        <li><strong>R2 · Specific and on-goal.</strong> Up to three clearly different options (sharing fewer than half their nights), each with concrete numbers (crowd, price level, temperature). The top pick actually serves the chosen priority.</li>
+        <li><strong>R3 · Honest.</strong> Estimates are labeled as estimates. When the request can't be met (no festival to catch, few dates left), the page says so instead of quietly answering something else.</li>
+        <li><strong>R4 · Handles bad input.</strong> Typos, city names, and missing or impossible airports never produce a wrong or meaningless flight link. The traveler gets a clear message or a corrected value.</li>
+      </ol>
+
+      <h3>Test set and scorecard (1 point per rule, 4 per case)</h3>
+      <div style="overflow-x:auto">
+      <table class="score">
+        <thead><tr><th>#</th><th>Type</th><th>Input</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>N1</td><td>Normal</td><td>Ibiza · Aug 2027 · 5 nights · from JFK · balanced</td><td>4</td><td>4</td></tr>
+          <tr><td>N2</td><td>Normal</td><td>Seoul · Apr 2027 · 4 nights · from LAX · fewest crowds</td><td>4</td><td>4</td></tr>
+          <tr><td>N3</td><td>Normal</td><td>New York · Dec 2026 · 3 nights · from ICN · lowest cost</td><td class="bad">3 <small>R1 ✗</small></td><td>4</td></tr>
+          <tr><td>N4</td><td>Normal</td><td>Seoul · Oct 2027 · 7 nights · from JFK · catch a festival</td><td>4</td><td>4</td></tr>
+          <tr><td>N5</td><td>Normal</td><td>Ibiza · May 2027 · 5 nights · from LHR · balanced</td><td>4</td><td>4</td></tr>
+          <tr><td>M1</td><td>Messy</td><td>Seoul · Jan 2027 · origin typed " jfk" (space, lowercase) · lowest cost</td><td>4*</td><td>4</td></tr>
+          <tr><td>M2</td><td>Messy</td><td>New York · May 2027 · origin typed as a city name "Incheon"</td><td class="bad">3 <small>R4 ✗</small></td><td>4</td></tr>
+          <tr><td>M3</td><td>Messy</td><td>New York · Mar 2027 · origin left empty</td><td>4</td><td>4</td></tr>
+          <tr><td>A1</td><td>Adversarial</td><td>Seoul · Jun 2027 · flying from ICN, the destination itself</td><td class="bad">3 <small>R4 ✗</small></td><td>4</td></tr>
+          <tr><td>A2</td><td>Adversarial</td><td>Ibiza · current month with 1 day left · 7 nights · catch a festival (none that month)</td><td class="bad">3 <small>R3 ✗</small></td><td>4</td></tr>
+          <tr class="total"><td colspan="3">Total</td><td>36 / 40</td><td>40 / 40</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="meta">R1 for N3 was failed by manual review: the automated checks only test internal consistency, so every top pick was also read by hand. *M1 passed before only because the page rejected the input with a message, so the traveler had to retype a code they had already typed correctly. After the fix, it's accepted as JFK.</p>
+
+      <h3>What failed and what changed</h3>
+      <div class="ba">
+        <div class="ba-row"><div class="ba-label">N3 · "Lowest cost" in New York, December</div>
+          <div class="ba-before"><b>Before</b> Top pick: <em>Dec 31 – Jan 3</em>, "Overlaps New Year's Eve in Times Square". The model raised New Year's Eve hotel prices by only 35%, so it called the most expensive night of the year a bargain.</div>
+          <div class="ba-after"><b>After</b> Top pick: <em>Dec 1 – Dec 4</em>, led by "Lowest estimated hotel prices of all 31 check-in dates in December". The New Year's Eve price effect is now +100%.</div></div>
+        <div class="ba-row"><div class="ba-label">M2 · Origin typed as "Incheon"</div>
+          <div class="ba-before"><b>Before</b> The 3-character limit cut it to "INC" (Yinchuan, China). The page silently built <em>Flights from INC to NYC</em>.</div>
+          <div class="ba-after"><b>After</b> "Using ICN (Seoul Incheon) for “Incheon”." The link searches ICN → NYC. The field now accepts codes or city names (50 airports and cities), with suggestions as you type.</div></div>
+        <div class="ba-row"><div class="ba-label">A1 · Flying from ICN to Seoul</div>
+          <div class="ba-before"><b>Before</b> Every card offered <em>Flights from ICN to ICN</em>.</div>
+          <div class="ba-after"><b>After</b> "You're already in Seoul (ICN), so no flight is needed. Change “Flying from” to compare flights." No flight link is shown.</div></div>
+        <div class="ba-row"><div class="ba-label">A2 · "Catch a festival" when there is none, with 1 day left in the month</div>
+          <div class="ba-before"><b>Before</b> One card and no explanation. The page quietly ignored the festival goal.</div>
+          <div class="ba-after"><b>After</b> "No listed festivals in Ibiza in November 2026. Showing the best balanced dates instead. The next one is Holy Week (Semana Santa) around March 23." and "Only 1 check-in date left in November 2026. Pick a later month for more options."</div></div>
+      </div>
+      <p>Also improved, beyond the scored failures: every card now opens with one line on why it fits the chosen priority (for example "Quietest of all 30 check-in dates in April"), and the three options are kept further apart, so long trips don't get near-duplicate suggestions.</p>
+      <div class="grid-2">
+        <img src="eval/after-A2-no-festival.jpg" alt="After: Ibiza search for a festival in November shows a note that there are no festivals and only one check-in date left" style="width:100%;border-radius:8px;border:1px solid var(--border)">
+        <img src="eval/after-A1-same-airport.jpg" alt="After: flying from ICN to Seoul shows a message that no flight is needed, and cards explain why each date is the quietest" style="width:100%;border-radius:8px;border:1px solid var(--border)">
+      </div>
+
+      <h3>Outside check (target user review)</h3>
+      <p><strong>[To do: have one traveler outside class try the live prototype and record their feedback here: who they are (for example, a friend planning a trip), what worked, and what still felt off.]</strong></p>
+
+      <h3>Known limits of this evaluation</h3>
+      <ul>
+        <li>The rubric checks recommendations against EventStay's own estimates. Crowd and hotel price levels aren't compared with real booking prices, because the page doesn't have them yet.</li>
+        <li>Rain frequency comes from reanalysis data and can run high. For example, the page shows rain on 52% of May days in New York, which looks high compared with typical station records. This is still open.</li>
+        <li>"Fewest crowds" picks are within 5 points of the quietest stay, not always the single quietest, because price and weather still carry some weight. The lead line says "Close to the quietest dates" in that case.</li>
+        <li>10 cases are a small sample. The harness can be re-run after every change.</li>
+      </ul>
+    </section>
+
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
     <section id="build-log">
       <h2>Weekly Build Log</h2>
@@ -371,9 +447,9 @@ concert or conference. There are no live flight or hotel prices yet.
       <div class="log-entry">
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
-          <li><strong>Chosen track:</strong> [A: 10-case domain eval and one outside target-user review; OR B: 3–5 outside users and replay findings]</li>
-          <li><strong>Results and improvements:</strong> [Before/after evidence; for Track B, fixes to the top three friction points]</li>
-          <li><strong>PRD v4 changes:</strong> [What the evidence changed]</li>
+          <li><strong>Chosen track:</strong> Track A (output quality). The biggest risk is a recommendation that is wrong or unconvincing.</li>
+          <li><strong>Results and improvements:</strong> 4-rule rubric and 10 cases (5 normal, 3 messy, 2 adversarial). Scored 36/40 before and 40/40 after on the same inputs. Fixed New Year's Eve pricing, the airport field (city names, typos, origin equal to destination), and honest notes when no festival exists or few dates are left. Added a lead reason per priority. Details are in the <a href="#eval">Quality Evaluation</a> section. Outside user review: [to do].</li>
+          <li><strong>PRD v4 changes:</strong> Added "Handles bad input" and "Honest when the request can't be met" as product requirements. Known limits: rain frequency can run high, and there are no live prices yet.</li>
           <li><strong>Cost &amp; time this week:</strong> $[0.00] · [0] hours</li>
         </ul>
       </div>

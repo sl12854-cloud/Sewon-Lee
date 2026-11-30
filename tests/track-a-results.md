@@ -1,0 +1,39 @@
+# Build 4 · Track A results (Nov 29, 2026)
+
+The rubric, scorecard and before/after examples are published on the Product Page (`docs/index.html#eval`). This file records how the evaluation was run and what it can't show.
+
+## How to re-run
+
+1. Serve `docs/` (for example `python3 -m http.server` inside `docs/`) or open the live site, then go to `prototype/`.
+2. In the browser console, run:
+
+   ```js
+   const { runEval } = await import('./eval.js'); const r = await runEval(); console.log(r.total + '/' + r.max); console.table(r.rows);
+   ```
+
+`docs/prototype/eval.js` holds the rubric (R1–R4), the 10 cases and the checks. It drives the real page the way a user would, including the input field's own limits (the old 3-character limit on "Flying from").
+
+## Scores
+
+| Case | Before (R1 R2 R3 R4) | After |
+|---|---|---|
+| N1 Ibiza Aug, balanced | 1 1 1 1 | 1 1 1 1 |
+| N2 Seoul Apr, fewest crowds | 1 1 1 1 | 1 1 1 1 |
+| N3 NYC Dec, lowest cost | **0** 1 1 1 (manual review) | 1 1 1 1 |
+| N4 Seoul Oct, catch a festival | 1 1 1 1 | 1 1 1 1 |
+| N5 Ibiza May, balanced | 1 1 1 1 | 1 1 1 1 |
+| M1 origin " jfk" | 1 1 1 1 | 1 1 1 1 |
+| M2 origin "Incheon" | 1 1 1 **0** | 1 1 1 1 |
+| M3 origin empty | 1 1 1 1 | 1 1 1 1 |
+| A1 origin = destination (ICN → Seoul) | 1 1 1 **0** | 1 1 1 1 |
+| A2 1 day left, no festival to catch | 1 1 **0** 1 | 1 1 1 1 |
+| **Total** | **36/40** | **40/40** |
+
+The automated run gave 37/40 before. N3 was failed by hand: the top "lowest cost" pick checked in on New Year's Eve in New York.
+
+## Notes
+
+- The first harness version had a bug: Google Flights URLs encode spaces as `+`, so the R4 check never matched and passed every case (38/40). It was fixed before the baseline was recorded.
+- M1 passed before only because the page rejected " jf" with a message. After the fix, it resolves to JFK.
+- The rubric checks consistency with EventStay's own estimates, not real prices. The 10-year rain frequency can run high (52% of May days in New York).
+- Outside target-user review: to do (see the Product Page).
