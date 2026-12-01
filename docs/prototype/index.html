@@ -55,7 +55,7 @@
     <section class="card search-card" aria-label="Find the best travel dates">
       <div class="search-top"><h2>Plan your trip</h2><span class="tag">Weather, holidays &amp; NYC events live · crowd and price levels estimated</span></div>
       <form class="search-grid" id="form">
-        <div class="field"><label for="city">Destination</label><select id="city"><option value="ibiza">Ibiza, Spain</option><option value="seoul">Seoul, South Korea</option><option value="new-york">New York City, USA</option></select></div>
+        <div class="field"><label for="city">Destination</label><select id="city"><option value="ibiza">Ibiza, Spain</option><option value="seoul">Seoul, South Korea</option><option value="new-york">New York City, USA</option><option value="las-vegas">Las Vegas, USA</option></select></div>
         <div class="field"><label for="month">Month</label><select id="month"></select></div>
         <div class="field"><label for="nights">Trip length</label><select id="nights"><option value="3">3 nights</option><option value="4">4 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select></div>
         <div class="field"><label for="origin">Flying from</label><input id="origin" value="JFK" list="airports" autocomplete="off" placeholder="JFK or London" aria-describedby="originMsg" title="Airport code (JFK) or city (London)"><datalist id="airports"></datalist></div>
@@ -82,9 +82,9 @@
       <h3>Data sources</h3>
       <ul>
         <li><strong>Weather (live):</strong> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Dates within 16 days use the forecast. Later dates use the 10-year average for that week (2016–2025).</li>
-        <li><strong>Public holidays (live):</strong> <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a>, including regional Balearic holidays for Ibiza and Lunar New Year and Chuseok for Seoul.</li>
+        <li><strong>Public holidays (live):</strong> <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a>, including regional Balearic holidays for Ibiza and Lunar New Year and Chuseok for Seoul. Las Vegas and New York use US holidays.</li>
         <li><strong>NYC events (live):</strong> <a href="https://data.cityofnewyork.us/d/tvpp-9vvx" target="_blank" rel="noopener">NYC Open Data permitted events</a> for the next month, and the <a href="https://data.cityofnewyork.us/d/bkfu-528j" target="_blank" rel="noopener">historical permits</a> from the same week last year for later dates.</li>
-        <li><strong>Festivals:</strong> a curated list of recurring festivals. Dates marked <span class="approx">Typical dates</span> follow the usual pattern and change every year, so confirm before booking.</li>
+        <li><strong>Festivals and conventions:</strong> a curated list of recurring festivals, and for Las Vegas the big conventions (such as CES and SEMA) that move hotel prices most. Las Vegas has no public events API without a key. Dates marked <span class="approx">Typical dates</span> follow the usual pattern and change every year, so confirm before booking.</li>
         <li><strong>Flights and hotels:</strong> live prices open on Google Flights and Booking.com with your dates filled in. EventStay doesn't show real prices on this page yet.</li>
       </ul>
       <h3>Scores</h3>
@@ -140,19 +140,36 @@
         {name:"Macy's Thanksgiving Day Parade",where:'Central Park West to Herald Square',fromHoliday:'Thanksgiving',offset:0,len:1,boost:18,price:.1,note:'Thanksgiving morning.'},
         {name:'Rockefeller Center tree lighting',where:'Rockefeller Center',fromHoliday:'Thanksgiving',offset:6,len:1,boost:12,price:.05,approx:true,note:'Usually the Wednesday after Thanksgiving.'},
         {name:'Holiday season',where:'Midtown and citywide',range:['12-18','12-30'],boost:12,price:.2,note:'Window displays, markets and peak holiday travel.'},
-        {name:"New Year's Eve in Times Square",where:'Times Square',fixed:'12-31',len:1,boost:25,price:1,note:'Peak hotel prices; Midtown is closed off.'}]}
+        {name:"New Year's Eve in Times Square",where:'Times Square',fixed:'12-31',len:1,boost:25,price:1,note:'Peak hotel prices; Midtown is closed off.'}]},
+    // Las Vegas: no public events API without a key, so conventions and festivals are curated. Conventions move hotel prices most here,
+    // and weekends cost far more than weeknights.
+    'las-vegas':{name:'Las Vegas',full:'Las Vegas, USA',cc:'US',lat:36.1147,lon:-115.1728,airport:'LAS',booking:'Las Vegas Strip',ideal:[18,29],hol:{crowd:5,price:.05},weekend:{crowd:8,price:.3},
+      flightNote:'Harry Reid International (LAS), about 15 minutes from the Strip.',
+      season:[6,6,8,7,7,6,5,5,6,7,7,6],price:[1,.95,1.1,1.05,1,.9,.8,.8,.95,1.05,1.05,.95],
+      notes:{0:'CES in early January is the biggest convention of the year; hotel prices jump that week.',5:'Very hot (often above 38°C); pool season.',6:'Hottest month of the year; midweek hotel prices are among the lowest.',7:'Very hot; midweek hotel prices are among the lowest of the year.',11:'Conventions and the National Finals Rodeo fill early December; New Year\'s Eve is the priciest night.'},
+      festivals:[
+        {name:'CES',where:'Las Vegas Convention Center',nth:[1,2,1],len:4,boost:20,price:.6,approx:true,note:'The largest tech show of the year; hotels fill citywide.'},
+        {name:'March Madness opening weekend',where:'Sportsbooks on the Strip',range:['03-19','03-22'],boost:10,price:.15,approx:true,note:'College basketball tournament crowds in the sportsbooks.'},
+        {name:'NAB Show',where:'Las Vegas Convention Center',range:['04-11','04-15'],boost:8,price:.2,approx:true,note:'Large broadcasting and media convention.'},
+        {name:'Electric Daisy Carnival (EDC)',where:'Las Vegas Motor Speedway',nth:[5,5,3],len:3,boost:15,price:.3,approx:true,note:'Three-night dance music festival.'},
+        {name:'Black Hat and DEF CON',where:'Strip convention centers',range:['08-01','08-10'],boost:8,price:.2,approx:true,note:'Back-to-back security conferences.'},
+        {name:'SEMA Show',where:'Las Vegas Convention Center',nth:[11,2,1],len:4,boost:10,price:.25,approx:true,note:'Automotive trade show.'},
+        {name:'Las Vegas Grand Prix (F1)',where:'Las Vegas Strip circuit',fromHoliday:'Thanksgiving',offset:-7,len:3,boost:18,price:.5,approx:true,note:'Thursday to Saturday the week before Thanksgiving; Strip road closures.'},
+        {name:'AWS re:Invent',where:'Strip convention centers',fromHoliday:'Thanksgiving',offset:4,len:5,boost:12,price:.3,approx:true,note:'Large cloud computing conference, usually the week after Thanksgiving.'},
+        {name:'National Finals Rodeo',where:'Thomas & Mack Center',range:['12-03','12-12'],boost:8,price:.15,approx:true,note:'Ten nights of rodeo in early December.'},
+        {name:"New Year's Eve on the Strip",where:'Las Vegas Strip',fixed:'12-31',len:1,boost:25,price:.8,note:'Fireworks over the Strip; the priciest night of the year.'}]}
   };
   // Airports and place names travelers type. City names map to the city code Google Flights accepts (all airports).
-  const AIRPORTS={JFK:'New York JFK',EWR:'Newark',LGA:'New York LaGuardia',NYC:'New York (all airports)',ICN:'Seoul Incheon',GMP:'Seoul Gimpo',SEL:'Seoul (all airports)',IBZ:'Ibiza',LAX:'Los Angeles',SFO:'San Francisco',ORD:'Chicago O\'Hare',CHI:'Chicago (all airports)',BOS:'Boston',MIA:'Miami',SEA:'Seattle',ATL:'Atlanta',DFW:'Dallas/Fort Worth',IAD:'Washington Dulles',WAS:'Washington (all airports)',YYZ:'Toronto',LHR:'London Heathrow',LGW:'London Gatwick',LON:'London (all airports)',CDG:'Paris Charles de Gaulle',PAR:'Paris (all airports)',AMS:'Amsterdam',FRA:'Frankfurt',MUC:'Munich',MAD:'Madrid',BCN:'Barcelona',PMI:'Palma de Mallorca',FCO:'Rome Fiumicino',MXP:'Milan Malpensa',ZRH:'Zurich',DXB:'Dubai',IST:'Istanbul',SIN:'Singapore',HKG:'Hong Kong',TPE:'Taipei',BKK:'Bangkok',NRT:'Tokyo Narita',HND:'Tokyo Haneda',TYO:'Tokyo (all airports)',KIX:'Osaka Kansai',PUS:'Busan',CJU:'Jeju',PVG:'Shanghai Pudong',PEK:'Beijing Capital',SYD:'Sydney'};
-  const PLACES={'new york':'NYC','new york city':'NYC','nyc':'NYC','manhattan':'NYC','brooklyn':'NYC','jfk airport':'JFK','newark':'EWR','laguardia':'LGA','seoul':'SEL','incheon':'ICN','gimpo':'GMP','ibiza':'IBZ','eivissa':'IBZ','los angeles':'LAX','la':'LAX','san francisco':'SFO','chicago':'CHI','boston':'BOS','miami':'MIA','seattle':'SEA','atlanta':'ATL','dallas':'DFW','washington':'WAS','washington dc':'WAS','dc':'WAS','toronto':'YYZ','london':'LON','heathrow':'LHR','gatwick':'LGW','paris':'PAR','amsterdam':'AMS','frankfurt':'FRA','munich':'MUC','madrid':'MAD','barcelona':'BCN','mallorca':'PMI','palma':'PMI','rome':'FCO','milan':'MXP','zurich':'ZRH','dubai':'DXB','istanbul':'IST','singapore':'SIN','hong kong':'HKG','taipei':'TPE','bangkok':'BKK','tokyo':'TYO','narita':'NRT','haneda':'HND','osaka':'KIX','busan':'PUS','jeju':'CJU','shanghai':'PVG','beijing':'PEK','sydney':'SYD'};
-  const METRO={'ibiza':['IBZ'],'seoul':['ICN','GMP','SEL'],'new-york':['JFK','EWR','LGA','NYC']};
+  const AIRPORTS={JFK:'New York JFK',EWR:'Newark',LGA:'New York LaGuardia',NYC:'New York (all airports)',ICN:'Seoul Incheon',GMP:'Seoul Gimpo',SEL:'Seoul (all airports)',IBZ:'Ibiza',LAS:'Las Vegas',LAX:'Los Angeles',SFO:'San Francisco',ORD:'Chicago O\'Hare',CHI:'Chicago (all airports)',BOS:'Boston',MIA:'Miami',SEA:'Seattle',ATL:'Atlanta',DFW:'Dallas/Fort Worth',IAD:'Washington Dulles',WAS:'Washington (all airports)',YYZ:'Toronto',LHR:'London Heathrow',LGW:'London Gatwick',LON:'London (all airports)',CDG:'Paris Charles de Gaulle',PAR:'Paris (all airports)',AMS:'Amsterdam',FRA:'Frankfurt',MUC:'Munich',MAD:'Madrid',BCN:'Barcelona',PMI:'Palma de Mallorca',FCO:'Rome Fiumicino',MXP:'Milan Malpensa',ZRH:'Zurich',DXB:'Dubai',IST:'Istanbul',SIN:'Singapore',HKG:'Hong Kong',TPE:'Taipei',BKK:'Bangkok',NRT:'Tokyo Narita',HND:'Tokyo Haneda',TYO:'Tokyo (all airports)',KIX:'Osaka Kansai',PUS:'Busan',CJU:'Jeju',PVG:'Shanghai Pudong',PEK:'Beijing Capital',SYD:'Sydney'};
+  const PLACES={'new york':'NYC','new york city':'NYC','nyc':'NYC','manhattan':'NYC','brooklyn':'NYC','jfk airport':'JFK','newark':'EWR','laguardia':'LGA','seoul':'SEL','incheon':'ICN','gimpo':'GMP','ibiza':'IBZ','eivissa':'IBZ','las vegas':'LAS','vegas':'LAS','los angeles':'LAX','la':'LAX','san francisco':'SFO','chicago':'CHI','boston':'BOS','miami':'MIA','seattle':'SEA','atlanta':'ATL','dallas':'DFW','washington':'WAS','washington dc':'WAS','dc':'WAS','toronto':'YYZ','london':'LON','heathrow':'LHR','gatwick':'LGW','paris':'PAR','amsterdam':'AMS','frankfurt':'FRA','munich':'MUC','madrid':'MAD','barcelona':'BCN','mallorca':'PMI','palma':'PMI','rome':'FCO','milan':'MXP','zurich':'ZRH','dubai':'DXB','istanbul':'IST','singapore':'SIN','hong kong':'HKG','taipei':'TPE','bangkok':'BKK','tokyo':'TYO','narita':'NRT','haneda':'HND','osaka':'KIX','busan':'PUS','jeju':'CJU','shanghai':'PVG','beijing':'PEK','sydney':'SYD'};
+  const METRO={'ibiza':['IBZ'],'seoul':['ICN','GMP','SEL'],'new-york':['JFK','EWR','LGA','NYC'],'las-vegas':['LAS']};
   // Turn whatever the traveler typed into an airport code, or explain why we can't.
   function resolveOrigin(raw,key){const t=String(raw||'').trim();
     if(!t)return {code:null,msg:'Add the airport you fly from (a code like JFK or a city like London) to compare flights.'};
     const word=t.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(),up=t.toUpperCase().replace(/[^A-Z]/g,'');
     let code=null,note=null;
     if(/^[A-Z]{3}$/.test(up)&&AIRPORTS[up])code=up;
-    else if(PLACES[word]){code=PLACES[word];note=`Using ${code} (${AIRPORTS[code]}) for “${t}”.`}
+    else if(PLACES[word]){code=PLACES[word];note=`Using ${code}, ${AIRPORTS[code]}, for “${t}”.`}
     else if(/^[A-Za-z]{3}$/.test(t.replace(/\s/g,''))){code=up;note=`“${up}” isn't an airport code we know. Check it before you search flights.`}
     else return {code:null,msg:`We couldn't match “${t}” to an airport. Type a 3-letter code like JFK or a city like London.`};
     if(METRO[key]&&METRO[key].includes(code))return {code:null,same:true,msg:`You're already in ${CITIES[key].name} (${code}), so no flight is needed. Change “Flying from” to compare flights.`};
@@ -171,7 +188,7 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const fmt=(s,o={month:'short',day:'numeric'})=>toDate(s).toLocaleDateString('en-US',{...o,timeZone:'UTC'});
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const level=c=>LEVELS.find(l=>c<l.max);
+  const level=c=>LEVELS.find(l=>Math.round(c)<l.max);
   const pct=v=>(v>=0?'+':'−')+Math.abs(Math.round(v*100))+'%';
   const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
   const now=new Date(),TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
@@ -221,7 +238,7 @@
   function seasonAt(arr,s){const d=toDate(s),m=d.getUTCMonth(),dim=new Date(Date.UTC(d.getUTCFullYear(),m+1,0)).getUTCDate(),pos=(d.getUTCDate()-.5)/dim-.5,m2=pos>=0?(m+1)%12:(m+11)%12,w=Math.abs(pos);return arr[m]*(1-w)+arr[m2]*w}
   function comfort(t,rain,ideal){const dist=t<ideal[0]?ideal[0]-t:t>ideal[1]?t-ideal[1]:0;return clamp(100-dist*5-rain*.5,0,100)}
   function dayInfo(ctx,s){const c=ctx.city;let crowd=seasonAt(c.season,s)*7,price=seasonAt(c.price,s);const parts={season:crowd,weekend:0,fest:0,hol:0,permit:0};
-    const wd=dow(s);if(wd===5||wd===6){crowd+=6;parts.weekend=6;price*=1.08}
+    const wd=dow(s),we=c.weekend||{crowd:6,price:.08};if(wd===5||wd===6){crowd+=we.crowd;parts.weekend=we.crowd;price*=1+we.price}
     const fests=ctx.festivals.filter(f=>s>=f.start&&s<=f.end);for(const f of fests){crowd+=f.boost;parts.fest+=f.boost;price*=1+f.price}
     const hols=ctx.holidays.filter(h=>h.date===s);if(hols.length){crowd+=c.hol.crowd;parts.hol=c.hol.crowd;price*=1+c.hol.price}
     const permit=ctx.permits&&ctx.permits.get(s);if(permit){parts.permit=clamp((permit.n-15)*.6,-6,12);crowd+=parts.permit}

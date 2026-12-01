@@ -177,7 +177,7 @@
       </p>
       <p>
         EventStay AI helps leisure travelers with flexible dates choose <strong>when</strong> to go.
-        Pick a destination (Ibiza, Seoul or New York City), a month, a trip length, your home airport
+        Pick a destination (Ibiza, Seoul, New York City or Las Vegas), a month, a trip length, your home airport
         and what matters most: balanced, lowest cost, fewest crowds or catching a festival.
       </p>
       <p>
@@ -246,7 +246,7 @@ holidays, season notes). One click opens flights and hotels for those exact date
     recommended stays with reasons → explore the 12-month crowd chart and day-by-day crowd
     calendar → open Google Flights and Booking.com with the dates filled in.
   </li>
-  <li><strong>Destinations:</strong> Ibiza (Spain), Seoul (South Korea) and New York City (USA). Going deep on three cities matters more than adding more.</li>
+  <li><strong>Destinations:</strong> Ibiza (Spain), Seoul (South Korea), New York City (USA) and Las Vegas (USA, added Dec 1). Going deep on a few cities matters more than adding many.</li>
   <li>
     <strong>Out of Scope #1:</strong>
     Booking, payments and user accounts.
@@ -275,9 +275,9 @@ users whether the reasons convinced them.
 <p><strong>Data sources (all free and keyless, called from the browser):</strong></p>
 <ul>
   <li><strong>Weather:</strong> Open-Meteo. Forecast for the next 16 days; 10-year average (2016–2025) for later dates.</li>
-  <li><strong>Public holidays:</strong> Nager.Date, including Balearic regional holidays for Ibiza and Lunar New Year and Chuseok for Seoul.</li>
+  <li><strong>Public holidays:</strong> Nager.Date, including Balearic regional holidays for Ibiza and Lunar New Year and Chuseok for Seoul. Las Vegas and New York use US holidays.</li>
   <li><strong>NYC events:</strong> NYC Open Data permitted events. Live permits for the next month (dataset tvpp-9vvx) and the same week last year for later dates (historical dataset bkfu-528j).</li>
-  <li><strong>Festivals:</strong> a curated list of recurring festivals per city. Dates that vary each year are labeled "Typical dates".</li>
+  <li><strong>Festivals and conventions:</strong> a curated list of recurring festivals per city. Dates that vary each year are labeled "Typical dates". For Las Vegas the list includes the big conventions (CES, SEMA, AWS re:Invent) and events (F1 Grand Prix, EDC), because there is no public Las Vegas events API without a key. Ticketmaster's Discovery API could cover shows and sports later, through a server-side proxy for its key.</li>
   <li><strong>Flights &amp; hotels:</strong> deep links to Google Flights and Booking.com.</li>
 </ul>
 
