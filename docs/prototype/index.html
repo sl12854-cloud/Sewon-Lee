@@ -140,8 +140,26 @@
     .foot{font-size:12px;color:var(--muted);margin:0}
     .disc{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .skel{background:linear-gradient(90deg,#eef3f9,#f8fafd,#eef3f9);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:16px;min-height:240px}@keyframes sh{to{background-position:-200% 0}}
+    .ev{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line2);align-items:flex-start}.ev:first-of-type{border-top:0}
+    .ev .when{min-width:120px;font-size:13px;font-weight:700}.ev h3{margin:0;font-size:16px}.ev p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+    .ev .grow{flex:1;min-width:0}.tagt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle;background:#FFF4D1;color:#7A5600}.tagl{background:#DCF2E6;color:var(--q-fg)}
+    .ev .btn2{min-height:40px;font-size:14px;white-space:nowrap}
+    .itin{display:flex;flex-direction:column;gap:0}
+    .iday{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line2)}.iday:first-child{border-top:0}
+    .iday .dh b{display:block;font-size:15px}.iday .dh span{font-size:12px;color:var(--muted)}
+    .item{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.item .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
+    .ic.f{background:#E8EEFF;color:var(--accent-d)}.ic.h{background:#EDE7FF;color:#5B3FC4}.ic.e{background:var(--m-bg);color:var(--m-fg)}.ic.w{background:var(--line2);color:var(--ink2)}
+    .item b{font-size:15px}.item p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+    .bot{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;padding:4px 2px}
+    .msg-b,.msg-u{max-width:88%;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.45}
+    .msg-b{background:var(--bg);align-self:flex-start;border-top-left-radius:4px}.msg-u{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+    .msg-b ul{margin:6px 0 0;padding-left:18px}.msg-b code{font-weight:700;letter-spacing:.04em}
+    .quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--accent);background:#fff;color:var(--accent-d);font-weight:600;font-size:14px}
+    .quick button:hover{background:var(--accent-bg)}.quick button[disabled]{opacity:.5;cursor:default}
+    .demo{font-size:12px;font-weight:700;color:#7A5600;background:#FFF4D1;border-radius:6px;padding:3px 8px}
+    @media print{header.top,.side .bot-card,.disc,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}}
     [hidden]{display:none!important}
-    @media(max-width:720px){.wrap{padding-left:16px;padding-right:16px}main.wrap{padding-top:28px}.card{padding:20px}.tiles{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,1fr) 90px}.brow .track{grid-column:1/-1;grid-row:2}.big{font-size:36px}.steps{gap:12px}.tag{display:none}.cday{min-height:54px;padding:6px}.cday span,.cday small{display:none}.cal{gap:4px}.dark a{margin-left:0}}
+    @media(max-width:720px){.iday{grid-template-columns:1fr;gap:6px}.ev{flex-wrap:wrap}.ev .when{min-width:0;width:100%}.wrap{padding-left:16px;padding-right:16px}main.wrap{padding-top:28px}.card{padding:20px}.tiles{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,1fr) 90px}.brow .track{grid-column:1/-1;grid-row:2}.big{font-size:36px}.steps{gap:12px}.tag{display:none}.cday{min-height:54px;padding:6px}.cday span,.cday small{display:none}.cal{gap:4px}.dark a{margin-left:0}}
   </style>
 </head>
 <body>
@@ -151,6 +169,7 @@
       <li><a href="#search" id="nav-search"><i>1</i>Search</a></li>
       <li><a href="#trip" id="nav-trip"><i>2</i>Your trip</a></li>
       <li><a href="#dates" id="nav-dates"><i>3</i>Better dates</a></li>
+      <li><a href="#itinerary" id="nav-itinerary"><i>4</i>Itinerary</a></li>
     </ol></nav>
     <span class="tag">Prices are estimates</span>
   </div></header>
@@ -201,6 +220,12 @@
   <section id="step-dates" aria-label="Better dates" hidden>
     <div class="dark"><div class="wrap" id="yourBar"></div></div>
     <main class="wrap"><div id="datesBody"></div></main>
+  </section>
+
+  <!-- STEP 4 · ITINERARY -->
+  <section id="step-itinerary" aria-label="Itinerary" hidden>
+    <div class="bar2"><div class="wrap"><p id="itinSummary"></p><a href="#trip" style="font-weight:600;text-decoration:none">Back to your trip</a></div></div>
+    <main class="wrap"><div id="itinBody"></div></main>
   </section>
 
   <div class="wrap"><div class="disc" id="disc"><span>EventStay · Fall 2026 · Weather (Open-Meteo), holidays (Nager.Date) and NYC event permits (NYC Open Data) are live. Flight and hotel prices, crowd levels and festival dates are EventStay estimates, not quotes.</span><span><a href="v1/">Previous version (evaluated in Build 4)</a></span></div></div>
@@ -457,11 +482,11 @@
       p.score=Math.round((W.c||0)*(100-p.st.crowd)+(W.p||0)*ps+(W.w||0)*p.st.comfort+(W.f||0)*(p.st.fests.length?100:0)+(W.wk||0)*p.weekendShare*100)}
     const gap=Math.max(3,Math.floor(n/2)+1),far=(a,b)=>Math.abs(nightsBetween(a.start,b.start))>=gap;
     const byScore=[...cands].sort((a,b)=>b.score-a.score),best=byScore[0];
-    const byCost=[...cands].sort((a,b)=>a.total-b.total),bestIsCheapest=best.total<=byCost[0].total+.5,cheap=byCost.find(p=>p!==best&&far(p,best))||null;
+    const byCost=[...cands].sort((a,b)=>a.total-b.total),bestIsCheapest=best.total<=byCost[0].total+.5,cheap=byCost.find(p=>p!==best&&far(p,best))||null,cheapIsMin=!!cheap&&cheap.total<=byCost[0].total+.5;
     let combo=null;const base=cheap&&cheap.total<best.total?cheap:best;
     if(i.hs>3)combo={...price(x,i,base.start,n,i.fc,i.hs-1),change:`${STARS[i.hs-1]} hotel instead of ${STARS[i.hs]}`,keep:`Keeps ${CLASSES[i.fc].label.toLowerCase()} class`};
     else if(i.fc!=='economy'){const order=Object.keys(CLASSES),lower=order[order.indexOf(i.fc)-1];combo={...price(x,i,base.start,n,lower,i.hs),change:`${CLASSES[lower].label} instead of ${CLASSES[i.fc].label.toLowerCase()}`,keep:`Keeps the ${STARS[i.hs]} hotel`}}
-    return {cands,best,cheap,combo,bestIsCheapest}}
+    return {cands,best,cheap,combo,bestIsCheapest,cheapIsMin}}
   function whyAlt(a,mine,i){const out=[];const avoided=mine.st.fests.filter(f=>!a.st.fests.some(g=>g.name===f.name)).map(f=>f.name),caught=a.st.fests.map(f=>f.name),
       holAv=mine.st.hols.filter(h=>!a.st.hols.some(g=>g.name===h.name)).map(h=>h.name);
     if(i.tt==='festival'&&caught.length)out.push(`Lets you catch ${caught.join(' and ')}.`);
@@ -472,9 +497,87 @@
     if(!out.length)out.push(crowdWhy(a.st,D.x).split(' = ')[0]+'.');
     return out.join(' ')}
 
+  // ---------- Festivals and events on the chosen dates ----------
+  function eventsOnDates(x,i,p){const lo=shift(i.checkin,-Math.max(i.flex,3)),hi=shift(i.checkout,Math.max(i.flex,3)),last=shift(p.end,-1);
+    const during=x.festivals.filter(f=>f.end>=p.start&&f.start<=last).sort((a,b)=>a.start.localeCompare(b.start));
+    const nearby=x.festivals.filter(f=>!during.includes(f)&&f.end>=lo&&f.start<=hi&&f.end>TODAY).sort((a,b)=>a.start.localeCompare(b.start));
+    const hols=p.st.hols;let permits=null;
+    if(x.permits){let n=0,src='';for(let d=p.start;d<p.end;d=shift(d,1)){const v=x.permits.get(d);if(v){n+=v.n;src=v.src}}if(n)permits={n,src}}
+    return {during,nearby,hols,permits}}
+  function eventsSection(x,i,p){const E=eventsOnDates(x,i,p),fest=i.tt==='festival';
+    const when=f=>f.start===f.end?fmt(f.start,{weekday:'short',month:'short',day:'numeric'}):`${fmt(f.start)} – ${fmt(f.end)}`;
+    const row=(f,near)=>`<div class="ev"><div class="when">${when(f)}</div><div class="grow"><h3>${esc(f.name)}${f.approx?'<span class="tagt">Typical dates</span>':''}</h3><p>${esc(f.where)} · ${esc(f.note)}</p><p>Crowds +${f.boost}${f.price?` · hotel prices +${Math.round(f.price*100)}%`:''}</p></div>${near?`<button type="button" class="btn2" data-around="${f.start}">Plan around it</button>`:''}</div>`;
+    let body='';
+    if(E.during.length)body+=E.during.map(f=>row(f,false)).join('');
+    body+=E.hols.map(h=>`<div class="ev"><div class="when">${fmt(h.date,{weekday:'short',month:'short',day:'numeric'})}</div><div class="grow"><h3>${esc(h.name)}<span class="tagt tagl">Live</span></h3><p>Public holiday${/Lunar New Year|Chuseok/.test(h.name)?' · many shops close, and trains and domestic flights sell out':''}</p></div></div>`).join('');
+    if(E.permits)body+=`<div class="ev"><div class="when">Your nights</div><div class="grow"><h3>${E.permits.n} permitted street events<span class="tagt tagl">${E.permits.src==='live'?'Live':'Last year'}</span></h3><p>NYC Open Data permits with street closures or large public formats${E.permits.src==='live'?'':' (same week last year)'}.</p></div></div>`;
+    if(!body)body=`<p class="sub" style="padding:8px 0">No listed festivals, events or public holidays on your dates.${fest&&!E.nearby.length?' Try widening your date flexibility or another month.':''}</p>`;
+    const near=E.nearby.length?`<h3 style="margin:18px 0 4px;font-size:15px">Just outside your dates</h3>${E.nearby.map(f=>row(f,true)).join('')}`:'';
+    return `<section class="card stack g8" aria-labelledby="ev-h"><h2 id="ev-h">${fest?'Festivals and events on your dates':"What's on during your stay"}</h2><p class="sub">${fest?'What you can catch between':'Festivals, events and holidays between'} ${fmt(p.start,{month:'short',day:'numeric'})} and ${fmt(p.end,{month:'short',day:'numeric'})}. Festival dates marked "Typical dates" change every year, so confirm them before you book.</p><div>${body}${near}</div></section>`}
+
+  // ---------- Itinerary and mock booking assistant (demo only: nothing is booked, charged or sent) ----------
+  function hashCode(t){let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h}
+  function flightLeg(code,to,date,fromLL,toLL,cls,seed){const dist=fromLL&&toLL?km(fromLL,toLL):null,hrs=dist?dist/820+.6+(dist>9000?0:dist>3000?1.2:0):null;
+    const dep=['08:40','10:15','12:30','16:05','21:50'][seed%5];
+    return {date,from:code,to,dep,dur:hrs?`about ${Math.floor(hrs)} h ${pad(Math.round((hrs%1)*60))} m`:'',flight:`SA ${100+seed%800}`,cls}}
+  function itinerary(){const i=inp,x=D.x,p=D.mine,c=x.city,seed=hashCode(p.start+i.dest+i.origin);
+    const fromLL=p.code?LL[p.code]:null,toLL=LL[c.airport]||[c.lat,c.lon];
+    const out=p.code?flightLeg(p.code,c.airport,p.start,fromLL,toLL,CLASSES[p.fc].label,seed):null,back=p.code?flightLeg(c.airport,p.code,p.end,toLL,fromLL,CLASSES[p.fc].label,seed+7):null;
+    const days=[];for(let d=p.start;d<=p.end;d=shift(d,1)){const info=dayInfo(x,d),items=[];
+      if(d===p.start&&out)items.push({ic:'f',k:'✈',t:`Flight ${out.from} → ${out.to} · ${out.flight}`,s:`Departs ${out.dep} · ${out.dur} · ${out.cls} · ${i.travelers} passenger${i.travelers>1?'s':''}`});
+      if(d===p.start)items.push({ic:'h',k:'H',t:`Check in · ${STARS[p.hs]} hotel in ${c.name}`,s:`From 3 PM · ${p.nights} night${p.nights>1?'s':''} · ${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''}`});
+      for(const f of info.fests)items.push({ic:'e',k:'★',t:f.name,s:`${f.where}${f.approx?' · typical dates, confirm before you go':''}`});
+      for(const h of info.hols)items.push({ic:'e',k:'◆',t:h.name,s:'Public holiday'});
+      if(d===p.end)items.push({ic:'h',k:'H',t:'Check out',s:'By 11 AM'});
+      if(d===p.end&&back)items.push({ic:'f',k:'✈',t:`Flight ${back.from} → ${back.to} · ${back.flight}`,s:`Departs ${back.dep} · ${back.dur} · ${back.cls}`});
+      if(d!==p.end&&!info.fests.length&&!(d===p.start))items.push({ic:'w',k:'·',t:'Free day',s:'Explore at your own pace'});
+      days.push({d,info,items})}
+    return {out,back,days,seed}}
+  function renderItin(){if(!D)return;const i=inp,x=D.x,p=D.mine,c=x.city,I=itinerary();D.itin=I;D.booking=null;
+    $('itinSummary').innerHTML=summary(i);
+    const dayHtml=I.days.map((o,k)=>`<div class="iday"><div class="dh"><b>Day ${k+1}</b><span>${fmt(o.d,{weekday:'short',month:'short',day:'numeric'})}</span><br><span class="chip ${lvBox(o.info.crowd)}" style="display:inline-block;margin-top:6px;font-size:12px">${level(o.info.crowd).label}</span> <span style="font-size:12px;color:var(--muted)">${o.info.w?Math.round(o.info.w.t)+'°C':''}</span></div><div>${o.items.map(it=>`<div class="item"><span class="ic ${it.ic}" aria-hidden="true">${it.k}</span><div><b>${esc(it.t)}</b><p>${esc(it.s)}</p></div></div>`).join('')}</div></div>`).join('');
+    const L=links(p,i);
+    $('itinBody').innerHTML=`<div class="layout"><div class="maincol">
+      <section class="card stack g8"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap"><div class="stack g8"><p class="eyebrow">Your itinerary</p><h1 style="font-size:32px">${esc(c.name)} · ${fmt(p.start,{month:'short',day:'numeric'})} – ${fmt(p.end,{month:'short',day:'numeric',year:'numeric'})}</h1></div><span class="demo">Sample flight numbers and times</span></div>
+        <div class="tiles" style="margin-top:8px"><div class="tile neutral"><span>Flights</span><b>${p.hasFlight?money(p.flight):'Not included'}</b></div><div class="tile neutral"><span>Hotel · ${p.nights} night${p.nights>1?'s':''}</span><b>${money(p.hotel)}</b></div><div class="tile lv-m"><span>Estimated total</span><b>${money(p.total)}</b></div></div>
+        <p class="foot">Prices are EventStay estimates. Flight numbers and times are samples for planning, not real schedules. Festival tickets aren't included.</p></section>
+      <section class="card" aria-labelledby="days-h"><h2 id="days-h" style="margin-bottom:6px">Day by day</h2><div class="itin">${dayHtml}</div></section>
+      <div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn2" id="printItin">Print or save as PDF</button><a class="btn2" href="#dates">Compare other dates</a></div>
+    </div>
+    <aside class="side" aria-label="Booking assistant">
+      <section class="card stack g12 bot-card" style="padding:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p style="margin:0;font-weight:700">Booking assistant</p><span class="demo">Demo</span></div>
+        <div class="bot" id="bot" aria-live="polite"></div><div class="quick" id="quick"></div>
+        <p class="foot">This is a demo with mock data. Nothing is booked or charged, and no personal details are collected or sent. To book for real, use the live price links.</p>
+        <div class="stack g8">${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Real flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:''}<a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">Real ${STARS[p.hs]} hotels <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </aside></div>`;
+    botReset()}
+  const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
+  function botSay(html,who){const b=$('bot');if(!b)return;const el=document.createElement('div');el.className=who==='u'?'msg-u':'msg-b';el.innerHTML=html;b.appendChild(el);b.scrollTop=b.scrollHeight}
+  function botQuick(opts){$('quick').innerHTML=opts.map(([k,l])=>`<button type="button" data-bot="${k}">${esc(l)}</button>`).join('')}
+  function botReset(){const p=D.mine,c=D.x.city;$('bot').innerHTML='';
+    botSay(`Hi! I can reserve this ${esc(c.name)} trip for you as a demo. It covers ${p.hasFlight?`round-trip ${esc(CLASSES[p.fc].label.toLowerCase())} flights ${esc(p.code)} ⇄ ${esc(c.airport)}, `:''}a ${STARS[p.hs]} hotel for ${p.nights} night${p.nights>1?'s':''}${D.mine.st.fests.length?`, and reminders for ${esc(D.mine.st.fests.map(f=>f.name).join(' and '))}`:''}. What should I book?`);
+    botQuick([['all','Reserve everything'],...(p.hasFlight?[['flights','Flights only']]:[]),['hotel','Hotel only']])}
+  async function botBook(kind){const p=D.mine,c=D.x.city,I=D.itin,i=inp,code=n=>'ES-'+(hashCode(p.start+kind+n+i.dest)%900000+100000);
+    $('quick').querySelectorAll('button').forEach(b=>b.disabled=true);
+    botSay(kind==='all'?'Reserve everything':kind==='flights'?'Flights only':'Hotel only','u');
+    track('mock_booking_started',{kind,city:c.name});
+    botSay(`Booking for ${i.travelers} sample traveler${i.travelers>1?'s':''} (Traveler 1${i.travelers>1?` to Traveler ${i.travelers}`:''}). I won't ask for real names, passport or card details in this demo.`);
+    const done=[];await sleepMs(700);
+    if((kind==='all'||kind==='flights')&&p.hasFlight){botSay('Holding seats on both flights…');await sleepMs(900);
+      done.push(`Flights ${esc(I.out.from)} → ${esc(I.out.to)} ${esc(I.out.flight)} on ${fmt(I.out.date)} and ${esc(I.back.flight)} back on ${fmt(I.back.date)} · ${esc(CLASSES[p.fc].label)} · confirmation <code>${code('f')}</code>`);
+      botSay('✓ Flights reserved (mock).')}
+    if(kind==='all'||kind==='hotel'){botSay(`Reserving a ${STARS[p.hs]} hotel in ${esc(c.name)}…`);await sleepMs(900);
+      done.push(`${STARS[p.hs]} hotel, ${fmt(p.start)} – ${fmt(p.end)} · ${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''} · confirmation <code>${code('h')}</code>`);botSay('✓ Hotel reserved (mock).')}
+    if(kind==='all'&&p.st.fests.length){await sleepMs(500);done.push(`Reminders for ${esc(p.st.fests.map(f=>f.name).join(' and '))}. Tickets aren't sold here; check the organizer's site.`);botSay('✓ Festival reminders added to your itinerary.')}
+    await sleepMs(400);
+    const cost=(kind==='flights'?p.flight:kind==='hotel'?p.hotel:p.total);
+    botSay(`<b>Demo booking summary</b><ul>${done.map(d=>`<li>${d}</li>`).join('')}</ul><p style="margin:8px 0 0">Estimated cost: <b>${money(cost)}</b>. Nothing was booked or charged. Confirmation codes are mock codes.</p>`);
+    track('mock_booking_completed',{kind,city:c.name,estimated_total:Math.round(cost)});
+    botQuick([['reset','Start over'],['print','Print itinerary']])}
   // ---------- Rendering ----------
-  function showStep(step){for(const s of ['search','trip','dates'])$('step-'+s).hidden=s!==step;
-    const has=!!D,order=['search','trip','dates'];
+  function showStep(step){for(const s of ['search','trip','dates','itinerary'])$('step-'+s).hidden=s!==step;
+    const has=!!D,order=['search','trip','dates','itinerary'];
     order.forEach((s,k)=>{const a=$('nav-'+s);a.className=s===step?'cur':(k<order.indexOf(step)?'done':'');if(!has&&s!=='search')a.classList.add('off');a.querySelector('i').textContent=(k<order.indexOf(step))?'✓':String(k+1);if(s===step)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
     window.scrollTo({top:0,behavior:'instant'})}
   function summary(i){const n=nightsBetween(i.checkin,i.checkout);return `<strong style="color:var(--ink)">${esc(CITIES[i.dest].name)}</strong> · ${fmt(i.checkin,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(i.checkout,{weekday:'short',month:'short',day:'numeric',year:'numeric'})} · ${n} night${n>1?'s':''} · ${esc(TYPES[i.tt].label)} trip · ${esc(CLASSES[i.fc].label)} · ${STARS[i.hs]} hotel · ${i.travelers} adult${i.travelers>1?'s':''}${D&&D.mine.code?' · from '+esc(D.mine.code):''}`}
@@ -503,6 +606,7 @@
     let teaser;if(A.best&&p.total-A.best.total>0)teaser=`Moving to ${fmt(A.best.start)}–${fmt(A.best.end)} saves about ${money(p.total-A.best.total)}${A.best.st.crowd<p.st.crowd-4?' and avoids some of the crowds':''}.`;
     else if(A.best)teaser='Your dates are already among the best value in your range. See how they compare.';
     else teaser=i.flex?'No other start dates are available in your range.':'You chose exact dates. Widen your flexibility to compare other dates.';
+    const EV=eventsSection(x,i,p);
     $('tripBody').innerHTML=`${x.problems.length?`<p class="note" style="margin:0 0 20px">Some live data couldn't be loaded (${esc(x.problems.join(', '))}). Those parts use estimates.</p>`:''}
     <div class="layout"><div class="maincol">
       <section class="card stack g16" aria-label="Price verdict">
@@ -510,8 +614,10 @@
           <p class="sub">${p.hasFlight?'Flights '+money(p.flight)+' · ':''}Hotel ${money(p.hotel)} (${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''}) · estimate, not a quote</p></div>
           <div class="stack g8" style="align-items:flex-end"><span class="vpill ${verdict[0]}">${verdict[1]}</span><span class="sub">Usual for ${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]}: about ${money(p.usual)}</span></div></div>
         ${!p.hasFlight?`<p class="note" style="margin:0">${esc(o.msg||'Add the airport you fly from to include flights.')} The total covers the hotel only.</p>`:''}
+        <a class="btn" href="#itinerary" style="align-self:flex-start">Plan this trip and book (demo) →</a>
         <div class="tiles"><div class="tile ${lvBox(p.st.crowd)}"><span>Crowds</span><b>${lvl.label} · ${Math.round(p.st.crowd)}/100</b></div><div class="tile neutral"><span>Weather</span><b>${wx(p.st)}</b></div><div class="tile ${fCount||hCount?'lv-m':'neutral'}"><span>What's on</span><b>${fCount} festival${fCount===1?'':'s'} · ${hCount} holiday${hCount===1?'':'s'}</b></div></div>
       </section>
+      ${i.tt==='festival'?EV:''}
       <section class="card stack g12" aria-labelledby="why-h"><h2 id="why-h">${diff>=0?'Why it costs more':'Why it costs less'}</h2><p class="sub">How your dates move the usual price</p>
         <div class="brow"><div class="l"><b>Usual price</b><span>${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]} hotel, average dates</span></div><div class="track"><div style="width:100%;background:#B8C2CF"></div></div><span class="amt">${money(p.usual)}</span></div>
         ${brows||'<p class="sub">Nothing special changes the price on these dates.</p>'}
@@ -520,11 +626,13 @@
         <div class="whyline ${lvBox(p.st.crowd)}"><strong>Why ${lvl.label.toLowerCase()}:</strong> ${esc(crowdWhy(p.st,x))}${c.notes[+p.start.slice(5,7)-1]?'. '+esc(c.notes[+p.start.slice(5,7)-1]):''}</div>
         <div class="days">${dayCells}</div>
         <p class="foot">Weather: ${p.st.wsrc==='forecast'?'forecast for the next 16 days':'10-year average for these dates'}. Crowd level: EventStay estimate (0–100).</p></section>
+      ${i.tt==='festival'?'':EV}
       <section class="card stack g12" aria-labelledby="class-h"><h2 id="class-h">Same dates, different class</h2><p class="sub">Total for ${i.travelers} traveler${i.travelers>1?'s':''}, and the difference from your pick</p>
         <div class="scroll"><div class="cgrid">${grid}</div></div></section>
     </div>
     <aside class="side" aria-label="Next steps">
       <section class="teaser"><p class="k">Could you pay less?</p><p class="t">${esc(teaser)}</p><a class="btn2" href="#dates">See better dates →</a></section>
+      <section class="card stack g8" style="padding:20px"><p style="margin:0;font-weight:700">Happy with these dates?</p><p class="sub">See your day-by-day itinerary with flights, hotel and festivals, and try the booking assistant (demo).</p><a class="btn" href="#itinerary">Plan this trip →</a></section>
       ${qs.length?`<section class="card stack" style="padding:20px;gap:4px"><p style="margin:0 0 8px;font-weight:700">Quick ways to save</p>${qs.map(q=>`<div class="qs"><span>${esc(q[0])}</span><b>${q[2]||''}−${money(q[1])}</b></div>`).join('')}</section>`:''}
       <section class="card stack g8" style="padding:20px"><p style="margin:0;font-weight:700">Check live prices</p>
         ${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:`<p class="sub">${esc(o.msg||'')}</p>`}
@@ -540,12 +648,12 @@
     if(A.best&&A.best.score<=mine.score)notes.push('Your dates already score as well as any other start date in your range for this travel type. The options below show the trade-offs.');
     const cards=[];
     if(A.best)cards.push({p:A.best,badge:['b-best',A.bestIsCheapest?'Best overall · cheapest':'Best overall'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`,best:true});
-    if(A.cheap)cards.push({p:A.cheap,badge:['b-cheap',!A.bestIsCheapest?'Cheapest':mine.total>A.cheap.total?'Also cheaper':'Another option'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`});
+    if(A.cheap)cards.push({p:A.cheap,badge:['b-cheap',A.cheapIsMin?(A.bestIsCheapest?'Same lowest price':'Cheapest'):mine.total>A.cheap.total+.5?'Also cheaper':'Another option'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`});
     if(A.combo)cards.push({p:A.combo,badge:['b-combo','Biggest saving'],what:A.combo.change,keep:A.combo.keep,combo:true});
     D.cards=cards;
     const card=(k,o)=>{const p=o.p,sv=mine.total-p.total;return `<article class="opt-card${o.best?' best':''}"><span class="badge ${o.badge[0]}">${o.badge[1]}</span>
       <div class="stack" style="gap:2px"><h3>${fmt(p.start,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(p.end,{weekday:'short',month:'short',day:'numeric'})}</h3><p class="sub">${esc(o.what)}${o.keep?' · '+esc(o.keep):''}</p></div>
-      <div class="stack" style="gap:2px"><span class="saving${sv<0?' neg':''}">${sv>=0?'Save '+money(sv):money(-sv)+' more'}</span><span class="sub">${money(p.total)} total · estimate</span></div>
+      <div class="stack" style="gap:2px"><span class="saving${sv<-.5?' neg':''}">${Math.abs(sv)<1?'Same estimated price':sv>0?'Save '+money(sv):money(-sv)+' more'}</span><span class="sub">${money(p.total)} total · estimate</span></div>
       <div class="stack g8"><div class="kv"><span>Crowds</span><span class="chip ${lvBox(p.st.crowd)}">${level(mine.st.crowd).label} ${Math.round(mine.st.crowd)} → ${level(p.st.crowd).label} ${Math.round(p.st.crowd)}</span></div>
         <div class="kv"><span>Weather</span><strong>${mine.st.t!=null&&p.st.t!=null?Math.round(mine.st.t)+'° → '+Math.round(p.st.t)+'°C · rain '+Math.round(p.st.rain)+'%':'—'}</strong></div></div>
       <p class="why"><strong>Why:</strong> ${esc(whyAlt(p,mine,i))}</p>
@@ -579,14 +687,15 @@
       D={x,mine,alts:null};D.alts=alternatives(x,i,mine);toURL(i);
       $('formMsg').textContent='Prices are estimates until live flight and hotel prices are connected.';
       track('trip_search',{city:x.city.name,nights:n,flight_class:i.fc,hotel_stars:i.hs,travel_type:i.tt,flex:i.flex});
-      renderTrip();renderDates();if(goTo){if(location.hash==='#'+goTo)showStep(goTo);else location.hash=goTo}return true}
+      renderTrip();renderDates();renderItin();if(goTo){if(location.hash==='#'+goTo)showStep(goTo);else location.hash=goTo}return true}
     catch(e){console.error(e);$('formMsg').className='msg';$('formMsg').textContent='Something went wrong loading data. Try again.';return false}
     finally{if(my===runId){$('go').disabled=false;$('go').textContent='See my trip →'}}}
   function originMsg(){const o=resolveOrigin($('origin').value,$('dest').value),m=$('originMsg');m.hidden=!o.msg;m.textContent=o.msg||'';m.className='msg'+(o.ok?' ok':'')}
   function route(){const h=(location.hash||'#search').slice(1);
-    if((h==='trip'||h==='dates')&&!D){const i=fromURL();if(!validate(i)){fillForm(i);originMsg();search(i,h)}else{location.hash='search'}return}
+    if((h==='trip'||h==='dates'||h==='itinerary')&&!D){const i=fromURL();if(!validate(i)){fillForm(i);originMsg();search(i,h)}else{location.hash='search'}return}
     if(h==='dates')track('view_better_dates',{city:inp&&CITIES[inp.dest].name});
-    showStep(['search','trip','dates'].includes(h)?h:'search')}
+    if(h==='itinerary')track('view_itinerary',{city:inp&&CITIES[inp.dest].name});
+    showStep(['search','trip','dates','itinerary'].includes(h)?h:'search')}
   $('form').addEventListener('submit',e=>{e.preventDefault();search(readForm(),'trip')});
   $('origin').addEventListener('input',originMsg);$('dest').addEventListener('change',originMsg);
   $('checkin').addEventListener('change',()=>{const ci=$('checkin').value,co=$('checkout').value;if(ci&&(!co||co<=ci))$('checkout').value=shift(ci,inp?nightsBetween(inp.checkin,inp.checkout):5)});
@@ -595,6 +704,9 @@
     let i=null;if(b){const o=D.cards[+b.dataset.choose],p=o.p;i={...inp,checkin:p.start,checkout:p.end,fc:p.fc,hs:p.hs};track('choose_alternative',{kind:o.badge[1],saving:Math.round(D.mine.total-p.total)})}
     if(d){const n=nightsBetween(inp.checkin,inp.checkout);i={...inp,checkin:d.dataset.day,checkout:shift(d.dataset.day,n)};track('choose_calendar_day',{})}
     if(i){fillForm(i);search(i,'trip')}});
+  $('tripBody').addEventListener('click',e=>{const b=e.target.closest('[data-around]');if(!b)return;const n=nightsBetween(inp.checkin,inp.checkout);let ci=shift(b.dataset.around,-1);if(ci<=TODAY)ci=shift(TODAY,1);const i={...inp,checkin:ci,checkout:shift(ci,n)};track('plan_around_festival',{});fillForm(i);search(i,'trip')});
+  $('itinBody').addEventListener('click',e=>{const q=e.target.closest('[data-bot]');if(e.target.closest('#printItin')){window.print();return}if(!q||q.disabled)return;const k=q.dataset.bot;
+    if(k==='reset'){botReset();return}if(k==='print'){window.print();return}botBook(k)});
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-out]');if(a&&inp)track('outbound_click',{type:a.dataset.out,city:CITIES[inp.dest].name})});
   window.addEventListener('hashchange',route);
   $('airports').innerHTML=Object.entries(AIRPORTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');

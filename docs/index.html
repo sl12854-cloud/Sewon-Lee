@@ -188,6 +188,7 @@
         <strong>3 · Better dates:</strong> up to three alternatives, always compared with your dates (best overall,
         cheapest, and the biggest saving from changing dates and one class), plus a crowd calendar and a side-by-side table.
         Choosing an alternative or tapping a calendar day re-plans the trip.
+        <strong>4 · Itinerary:</strong> the chosen trip day by day (flights, hotel, festivals, crowds and weather) with a booking assistant demo. It "reserves" everything with mock data only, and nothing is booked or charged.
       </p>
       <p class="meta">
         Weather, public holidays and NYC event permits are live public data. Flight and hotel prices, crowd levels and
@@ -201,6 +202,11 @@
   <img
     src="v2-your-trip.jpg"
     alt="Your trip screen: estimated total of $13,590 for a Seoul trip, 9% above usual, with crowd, weather and what's on tiles, why it costs more, and quick ways to save"
+    style="width:100%; border-radius:12px; border:1px solid var(--border);"
+  />
+  <img
+    src="v2-itinerary.jpg"
+    alt="Itinerary screen: day-by-day plan for a Seoul trip with flights, hotel check-in, the fireworks festival, crowd level and weather, and a booking assistant showing a demo booking summary with mock confirmation codes"
     style="width:100%; border-radius:12px; border:1px solid var(--border);"
   />
   <img
@@ -337,7 +343,7 @@ concert or conference. There are no live flight or hotel prices yet.
     <!-- BUILD 4 · TRACK A: OUTPUT QUALITY EVALUATION -->
     <section id="eval">
       <h2>Build 4 · Output Quality Evaluation (Track A)</h2>
-      <p class="meta">Evaluated on Nov 29, 2026 against the live prototype. Same 10 inputs before and after the fixes. The harness is public: <a href="prototype/v1/eval.js">prototype/v1/eval.js</a> drives the evaluated version (<a href="prototype/v1/">prototype/v1</a>) and scores every case. The three-step v2 shipped on Dec 1 reuses the same data engine and fixes. It hasn't been re-scored with this harness yet.</p>
+      <p class="meta">Evaluated on Nov 29, 2026 against the live prototype. Same 10 inputs before and after the fixes. The harness is public: <a href="prototype/v1/eval.js">prototype/v1/eval.js</a> drives the evaluated version (<a href="prototype/v1/">prototype/v1</a>) and scores every case. v2 (the three-step flow shipped on Dec 1) was re-scored with the same rubric on Dec 1; see "Re-score on v2" below.</p>
 
       <h3>Rubric: what a good recommendation means</h3>
       <ol>
@@ -388,6 +394,36 @@ concert or conference. There are no live flight or hotel prices yet.
         <img src="eval/after-A2-no-festival.jpg" alt="After: Ibiza search for a festival in November shows a note that there are no festivals and only one check-in date left" style="width:100%;border-radius:8px;border:1px solid var(--border)">
         <img src="eval/after-A1-same-airport.jpg" alt="After: flying from ICN to Seoul shows a message that no flight is needed, and cards explain why each date is the quietest" style="width:100%;border-radius:8px;border:1px solid var(--border)">
       </div>
+
+      <h3>Re-score on v2 (Dec 1)</h3>
+      <p>v2 starts from the traveler's dates, so the same 10 cases were mapped to dates. "Fewest crowds" became the Relaxing vacation travel type and "Catch a festival" became Festival and events. The same four rules were checked on the new screens. Two new checks: the cost breakdown must add up to the total, and a card labeled "cheapest" must really be the cheapest. Harness: <a href="prototype/eval.js">prototype/eval.js</a>.</p>
+      <div style="overflow-x:auto">
+      <table class="score">
+        <thead><tr><th>#</th><th>Type</th><th>Input (v2)</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>N1</td><td>Normal</td><td>Ibiza · Aug 15–20, 2027 · from JFK · leisure · ± 2 weeks</td><td>4</td><td>4</td></tr>
+          <tr><td>N2</td><td>Normal</td><td>Seoul · Apr 12–16, 2027 · from LAX · relaxing vacation · ± 1 week</td><td class="bad">3 <small>R2 ✗</small></td><td>4</td></tr>
+          <tr><td>N3</td><td>Normal</td><td>New York · Dec 29, 2026 – Jan 1, 2027 · from ICN · leisure</td><td>4</td><td>4</td></tr>
+          <tr><td>N4</td><td>Normal</td><td>Seoul · Oct 5–12, 2027 · business, 5-star · festival and events</td><td>4</td><td>4</td></tr>
+          <tr><td>N5</td><td>Normal</td><td>Ibiza · May 10–15, 2027 · from LHR · leisure</td><td>4</td><td>4</td></tr>
+          <tr><td>M1</td><td>Messy</td><td>Seoul · Jan 18–22, 2027 · origin typed " jfk"</td><td>4*</td><td>4</td></tr>
+          <tr><td>M2</td><td>Messy</td><td>New York · May 3–8, 2027 · origin typed "Incheon"</td><td>4</td><td>4</td></tr>
+          <tr><td>M3</td><td>Messy</td><td>New York · Mar 8–11, 2027 · origin left empty</td><td>4</td><td>4</td></tr>
+          <tr><td>A1</td><td>Adversarial</td><td>Seoul · Jun 14–19, 2027 · flying from ICN (the destination) · exact dates</td><td>4</td><td>4</td></tr>
+          <tr><td>A2</td><td>Adversarial</td><td>Ibiza · Jan 20–24, 2027 · festival trip with no festival nearby</td><td>4</td><td>4</td></tr>
+          <tr class="total"><td colspan="3">Total</td><td>39 / 40</td><td>40 / 40</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="ba">
+        <div class="ba-row"><div class="ba-label">N2 · Relaxing vacation in Seoul, April</div>
+          <div class="ba-before"><b>Before</b> A card labeled <em>Cheapest</em> (Apr 13, save $6) wasn't the cheapest start date. The real cheapest was too close to the best-overall dates to show separately.</div>
+          <div class="ba-after"><b>After</b> "Cheapest" only appears on the truly cheapest dates. Otherwise the card says "Also cheaper", or "Same lowest price" when two dates tie.</div></div>
+        <div class="ba-row"><div class="ba-label">*M1 · Your dates are already the best</div>
+          <div class="ba-before"><b>Before</b> It passed the rules, but a card read "Save $0".</div>
+          <div class="ba-after"><b>After</b> "Same estimated price", next to the note that your dates already score as well as any other start date.</div></div>
+      </div>
+      <p class="meta">Reading every top pick by hand also confirmed the Build 4 fixes carried over. New York over New Year's Eve now recommends Jan 5–8 ("Avoids Holiday season and New Year's Eve in Times Square"), and "Incheon" resolves to ICN.</p>
 
       <h3>Outside check (target user review)</h3>
       <p class="meta">One traveler outside the class tried the improved live prototype on their own. They searched Ibiza · December 2026 · 5 nights · from JFK · Balanced.</p>
@@ -482,6 +518,7 @@ concert or conference. There are no live flight or hotel prices yet.
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check &amp; 2-Min Video (Due Dec 7)</h3>
         <ul>
+          <li><strong>Product update (Dec 1, later):</strong> Festival and events trips now open with a list of what's on during the stay (festivals, holidays, NYC permits), plus festivals just outside the dates with a "Plan around it" button. Added a fourth step, Itinerary: a day-by-day plan of flights, hotel, festivals, crowds and weather, with a booking assistant demo. The demo reserves everything with mock data only: sample flight numbers and mock confirmation codes, no real names or card details, nothing booked or charged. Re-scored v2 with the Track A rubric: 39/40 → 40/40.</li>
           <li><strong>Product update (Dec 1):</strong> Shipped v2, the three-step flow from the wireframe: search with dates, flight class, hotel stars, travel type and flexibility → your trip with the cost breakdown, crowds, weather and a class-by-hotel price grid → better dates compared with yours. Added Las Vegas. The Build 4 version stays at prototype/v1 with its eval.</li>
           <li><strong>Launch Ops &amp; Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
           <li><strong>2-Minute Video &amp; Final Polish:</strong> [Link/embed above]</li>

@@ -29,7 +29,8 @@ Open flights and hotels with the chosen dates.
 ## Project Structure
 
 - docs/index.html: Product Page and PRD
-- docs/prototype/index.html: Interactive application (v2: Search → Your trip → Better dates, one page; steps are #search, #trip, #dates and the search lives in the URL query)
+- docs/prototype/index.html: Interactive application (v2: Search → Your trip → Better dates → Itinerary, one page; steps are #search, #trip, #dates, #itinerary and the search lives in the URL query). The booking assistant on #itinerary is a scripted demo with mock data: it must never collect real names, passport or card details, or send anything.
+- docs/prototype/eval.js: Track A harness for v2 (run in the browser console on prototype/)
 - docs/prototype/v1/: The version evaluated in Build 4, with its eval harness (v1/eval.js)
 - docs/*.jpg, docs/eval/: Screenshots used on the Product Page
 - AGENTS.md: Project instructions
