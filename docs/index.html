@@ -173,32 +173,42 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 3 · Best travel dates finder (live public data)<br />
+        <strong>Current Status:</strong> v2 · Three-step trip planner: your trip, why it costs that much, and better dates (Dec 1, 2026)<br />
       </p>
       <p>
-        EventStay AI helps leisure travelers with flexible dates choose <strong>when</strong> to go.
-        Pick a destination (Ibiza, Seoul, New York City or Las Vegas), a month, a trip length, your home airport
-        and what matters most: balanced, lowest cost, fewest crowds or catching a festival.
+        EventStay helps travelers start from the dates they already have in mind and widen their choices.
+        <strong>1 · Search:</strong> destination (Seoul, Ibiza, New York City or Las Vegas), check-in and check-out,
+        home airport, travelers, flight class, hotel stars, travel type (leisure, festival and events, relaxing
+        vacation, sightseeing tour, nightlife and shows) and how flexible the dates are.
       </p>
       <p>
-        EventStay ranks every check-in date in that month and shows the top three with the reasons:
-        crowd level, hotel price level against the yearly average, expected weather, and festivals or
-        holidays the trip overlaps or avoids. A 12-month crowd chart and a day-by-day crowd calendar
-        make busy and quiet periods easy to see. Each recommendation opens Google Flights and
-        Booking.com with the dates already filled in.
+        <strong>2 · Your trip:</strong> the estimated total, whether it's above or below usual, and <em>why</em>:
+        season, festivals, holidays and weekends, each with its dollar effect. It also shows crowd level and weather for
+        every night, and a grid of what every other flight class and hotel level would cost on the same dates.
+        <strong>3 · Better dates:</strong> up to three alternatives, always compared with your dates (best overall,
+        cheapest, and the biggest saving from changing dates and one class), plus a crowd calendar and a side-by-side table.
+        Choosing an alternative or tapping a calendar day re-plans the trip.
       </p>
       <p class="meta">
-        Weather, public holidays and NYC event permits are live public data. Crowd and hotel price
-        levels are EventStay estimates, and recurring festival dates are marked "Typical dates". The
-        page doesn't show live flight or hotel prices yet.
+        Weather, public holidays and NYC event permits are live public data. Flight and hotel prices, crowd levels and
+        recurring festival dates are EventStay estimates and are labeled that way. Live prices open on Google Flights
+        and Booking.com with the dates, travelers, class and stars filled in. The version evaluated in Build 4 stays
+        available at <a href="prototype/v1/">prototype/v1</a>.
       </p>
       <h3>EventStay AI Prototype</h3>
 
+  <div class="grid-2">
   <img
-    src="prototype-build3.jpg"
-    alt="EventStay AI best travel dates finder showing the top three recommended stays with crowd level, hotel price level and weather"
+    src="v2-your-trip.jpg"
+    alt="Your trip screen: estimated total of $13,590 for a Seoul trip, 9% above usual, with crowd, weather and what's on tiles, why it costs more, and quick ways to save"
     style="width:100%; border-radius:12px; border:1px solid var(--border);"
   />
+  <img
+    src="v2-better-dates.jpg"
+    alt="Better dates screen: three alternatives compared with the traveler's dates, each with savings, crowd change, weather and the reason"
+    style="width:100%; border-radius:12px; border:1px solid var(--border);"
+  />
+  </div>
 
   <p>
     <a class="btn" href="prototype/index.html" onclick="window.posthog && posthog.capture('clicked_open_prototype')">
@@ -242,9 +252,10 @@ holidays, season notes). One click opens flights and hotels for those exact date
 <ul>
   <li>
     <strong>In Scope (Core Workflow):</strong>
-    Choose destination, month, trip length, home airport and priority → see the top three
-    recommended stays with reasons → explore the 12-month crowd chart and day-by-day crowd
-    calendar → open Google Flights and Booking.com with the dates filled in.
+    Enter destination, dates, home airport, travelers, flight class, hotel stars, travel type and
+    date flexibility → see the estimated total and why it costs that much, crowd level and weather per
+    night, and what other classes would cost → compare up to three better dates with yours → open
+    Google Flights and Booking.com with everything filled in.
   </li>
   <li><strong>Destinations:</strong> Ibiza (Spain), Seoul (South Korea), New York City (USA) and Las Vegas (USA, added Dec 1). Going deep on a few cities matters more than adding many.</li>
   <li>
@@ -282,12 +293,15 @@ users whether the reasons convinced them.
 </ul>
 
 <p><strong>Simple Architecture:</strong>
-User picks destination, month, nights and priority
+Traveler enters dates, classes and travel type
 &rarr; Browser fetches weather, holidays (and NYC permits) from public APIs
 &rarr; Daily model: crowd level = city season level + weekend + festival + holiday (+ NYC permit) effects;
-hotel price level = seasonal index × the same effects
-&rarr; Each check-in date gets a score from crowd, price level and weather comfort, weighted by the user's priority
-&rarr; Top three stays, crowd chart, calendar and deep links.
+price index = seasonal index × the same effects
+&rarr; Estimated cost: flights = $100 + $0.10 per km round trip × class multiplier (premium economy 1.8×, business 4.5×,
+first 7.5×) × half the price-index change; hotel = city base rate for the star level × price index per night × rooms
+&rarr; The "why" breakdown splits the difference from the usual price across season, festivals, holidays and weekends
+&rarr; Alternatives within the flexibility window are scored by travel type (crowds, cost, weather, festivals, weekends)
+&rarr; Your trip, better dates, crowd calendar, and deep links.
 </p>
 
 <p><strong>Known limitations:</strong>
@@ -323,7 +337,7 @@ concert or conference. There are no live flight or hotel prices yet.
     <!-- BUILD 4 · TRACK A: OUTPUT QUALITY EVALUATION -->
     <section id="eval">
       <h2>Build 4 · Output Quality Evaluation (Track A)</h2>
-      <p class="meta">Evaluated on Nov 29, 2026 against the live prototype. Same 10 inputs before and after the fixes. The harness is public: <a href="prototype/eval.js">prototype/eval.js</a> drives the real page and scores every case.</p>
+      <p class="meta">Evaluated on Nov 29, 2026 against the live prototype. Same 10 inputs before and after the fixes. The harness is public: <a href="prototype/v1/eval.js">prototype/v1/eval.js</a> drives the evaluated version (<a href="prototype/v1/">prototype/v1</a>) and scores every case. The three-step v2 shipped on Dec 1 reuses the same data engine and fixes. It hasn't been re-scored with this harness yet.</p>
 
       <h3>Rubric: what a good recommendation means</h3>
       <ol>
@@ -468,6 +482,7 @@ concert or conference. There are no live flight or hotel prices yet.
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check &amp; 2-Min Video (Due Dec 7)</h3>
         <ul>
+          <li><strong>Product update (Dec 1):</strong> Shipped v2, the three-step flow from the wireframe: search with dates, flight class, hotel stars, travel type and flexibility → your trip with the cost breakdown, crowds, weather and a class-by-hotel price grid → better dates compared with yours. Added Las Vegas. The Build 4 version stays at prototype/v1 with its eval.</li>
           <li><strong>Launch Ops &amp; Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
           <li><strong>2-Minute Video &amp; Final Polish:</strong> [Link/embed above]</li>
           <li><strong>Cost &amp; time this week:</strong> $[0.00] · [0] hours</li>

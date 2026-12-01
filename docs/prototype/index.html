@@ -11,93 +11,200 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1730">
-  <title>EventStay AI — Best travel dates finder</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>EventStay — Your trip, the crowds, and better dates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--navy:#0b1933;--ink:#14243f;--muted:#65758c;--line:#e0e8f1;--pale:#f3f7fc;--blue:#2869ec;--aqua:#0b948c;--white:#fff;--shadow:0 14px 38px rgba(21,46,89,.08);
-      --q-bg:#d8f3e7;--q-fg:#0d7350;--m-bg:#fbf0c5;--m-fg:#7c5a00;--b-bg:#ffdcc4;--b-fg:#a24a10;--v-bg:#ffcfd2;--v-fg:#a01f2e}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9ac6ff;outline-offset:2px}
-    .hero{background:radial-gradient(circle at 82% 8%,#204779 0%,transparent 31%),linear-gradient(135deg,#0b1933,#102950 85%);color:#fff;padding:25px 24px 108px}.shell{width:min(1160px,100%);margin:auto}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:820;font-size:22px;letter-spacing:-.7px;display:flex;gap:11px;align-items:center}.mark{background:#28c4b6;width:37px;height:37px;display:grid;place-items:center;color:#0b1933;border-radius:12px;font-weight:900}.navnote{color:#bdd1e8;font-size:13px;border:1px solid #46617e;padding:6px 12px;border-radius:99px}
-    .hero-content{margin-top:58px;max-width:760px}.eyebrow{color:#8be7da;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}.hero p{font-size:17px;color:#c9d9eb;max-width:660px;margin:0}.hero strong{color:#fff}
-    main{margin-top:-62px;padding:0 24px 65px}.card{background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
-    .search-card{padding:24px}.search-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}.search-top h2{font-size:17px;margin:0}.tag{font-size:12px;color:#2764a0;background:#eaf3ff;border-radius:100px;padding:6px 11px;font-weight:750}
-    .search-grid{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr 1fr auto;gap:12px;align-items:end}.field label{display:block;font-size:12px;font-weight:780;color:#53627a;margin-bottom:7px}.field select,.field input{width:100%;min-height:48px;border-radius:10px;border:1px solid #cfdceb;background:#fff;padding:0 12px;color:#172b47}.origin-msg{font-size:12px;margin:8px 0 0;color:#8a4a32}.origin-msg.ok{color:var(--muted)}.rec-note{grid-column:1/-1;background:#fff8ec;border:1px solid #f1d9a8;color:#6b4a0c;border-radius:14px;padding:12px 16px;font-size:13px}.rec-note strong{color:#4d3405}.lead{font-weight:750;color:var(--ink)}.crowd-why{font-size:12px;color:#3c4f6b;margin-top:-6px;line-height:1.45}.crowd-why b{color:var(--ink)}.crowd-why span{color:var(--muted)}
-    .primary{border:0;background:var(--blue);color:#fff;padding:0 22px;height:48px;border-radius:10px;font-weight:800;white-space:nowrap}.primary:hover{background:#1555d9}
-    .status{font-size:12px;color:var(--muted);margin:12px 0 0;min-height:18px}.status.warn{color:#a24a10}
-    .section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:36px 0 14px;flex-wrap:wrap}.section-title h2{font-size:23px;margin:0;letter-spacing:-.5px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
-    .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}.legend span{display:inline-flex;align-items:center;gap:5px}.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+    :root{--ink:#1C2430;--ink2:#3A4554;--muted:#5B6677;--line:#DDE3EA;--line2:#EDF1F5;--field:#C5CED9;--bg:#F5F7FA;--card:#FFFFFF;--accent:#2F5BEA;--accent-d:#1E44C4;--accent-bg:#E8EEFF;
+      --q-bg:#DCF2E6;--q-fg:#0E6B47;--m-bg:#FBF0C8;--m-fg:#6B4C00;--b-bg:#FFE0C7;--b-fg:#8A3D0F;--v-bg:#FFD3D6;--v-fg:#9E1F2D;--bar:#E07A5F;--bar-neg:#2E9E6B}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent)}a:hover{color:var(--accent-d)}
+    button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+    :focus-visible{outline:3px solid #9AB6FF;outline-offset:2px}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+    header.top{background:var(--card);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px}
+    .logo span{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+    .steps{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+    .steps a,.steps span.s{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none}
+    .steps i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1px solid #B8C2CF;display:grid;place-items:center;font-size:12px}
+    .steps .cur{color:var(--accent);font-weight:600}.steps .cur i{background:var(--accent);border-color:var(--accent);color:#fff}
+    .steps .done i{background:#DCE5FF;border-color:#DCE5FF;color:var(--accent-d)}
+    .steps .off{opacity:.5;pointer-events:none}
+    .tag{font-size:12px;color:var(--muted);border:1px dashed #B8C2CF;border-radius:99px;padding:4px 10px}
+    main.wrap{padding-top:40px;padding-bottom:72px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+    h1{margin:0;font-size:clamp(30px,4.4vw,44px);line-height:1.12;letter-spacing:-.02em}
+    h2{margin:0;font-size:22px;letter-spacing:-.01em}
+    .eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+    .lede{margin:0;font-size:18px;color:var(--muted);line-height:1.5}
+    .sub{margin:0;font-size:14px;color:var(--muted)}
+    .stack{display:flex;flex-direction:column}
+    .g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}.g32{gap:32px}
+    /* search form */
+    .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+    .fld{display:flex;flex-direction:column;gap:8px}
+    .fld>label,legend{font-size:13px;font-weight:600;color:var(--ink2);padding:0}
+    legend{margin-bottom:10px}legend span{font-weight:400;color:var(--muted)}
+    .fld input,.fld select{height:48px;border:1px solid var(--field);border-radius:10px;padding:0 12px;font-size:16px;background:#fff;width:100%}
+    fieldset{border:0;margin:0;padding:0;min-width:0}
+    .seg{display:flex;flex-wrap:wrap;border:1px solid var(--field);border-radius:10px;overflow:hidden}
+    .seg label{flex:1 1 110px;min-height:48px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font-size:15px;color:var(--ink2);cursor:pointer;background:#fff;text-align:center;padding:4px 6px}
+    .seg label:last-of-type{border-right:0}
+    .opt{position:absolute;opacity:0;width:1px;height:1px}
+    .opt:checked+label{background:var(--accent-bg);color:var(--accent-d);font-weight:600}
+    .opt:focus-visible+label{outline:3px solid #9AB6FF;outline-offset:-3px}
+    .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+    .types label{min-height:72px;padding:12px 14px;border:1px solid var(--field);border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+    .types label b{font-size:15px}.types label span{font-size:13px;color:var(--muted)}
+    .types .opt:checked+label{border:2px solid var(--accent);background:var(--accent-bg);color:var(--accent-d);padding:11px 13px}
+    .pills{display:flex;flex-wrap:wrap;gap:10px}
+    .pills label{min-height:44px;padding:0 18px;border:1px solid var(--field);border-radius:99px;background:#fff;display:flex;align-items:center;font-size:14px;color:var(--ink2);cursor:pointer}
+    .pills .opt:checked+label{border-color:var(--accent);background:var(--accent-bg);color:var(--accent-d);font-weight:600}
+    .formfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:20px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent);color:#fff;border:0;text-decoration:none;font-size:17px;font-weight:600}
+    .btn:hover{background:var(--accent-d);color:#fff}.btn[disabled]{opacity:.6;cursor:wait}
+    .btn2{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--field);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+    .btn2:hover{border-color:var(--accent);color:var(--ink)}
+    .msg{font-size:13px;margin:0;color:#9A3412}.msg.ok{color:var(--muted)}
+    .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+    .how p{margin:0}.how .k{font-size:13px;font-weight:600;color:var(--accent)}.how .t{font-size:16px;font-weight:600}.how .d{font-size:14px;color:var(--muted)}
+    /* results */
+    .bar2{background:#fff;border-bottom:1px solid var(--line)}
+    .bar2 .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;font-size:14px}
+    .bar2 p{margin:0;color:var(--ink2)}
+    .dark{background:var(--ink);color:#fff}
+    .dark .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;font-size:15px}
+    .dark a{color:#fff;font-weight:600;margin-left:auto}
+    .layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+    .maincol{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:24px}
+    .side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px}
+    .verdict{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+    .big{margin:0;font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+    .vpill{font-size:15px;font-weight:600;border-radius:10px;padding:8px 14px;display:inline-block}
+    .up{background:var(--v-bg);color:var(--v-fg)}.down{background:var(--q-bg);color:var(--q-fg)}.even{background:var(--line2);color:var(--ink2)}
+    .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .tile{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+    .tile span{font-size:12px;font-weight:600}.tile b{font-size:18px}
     .lv-q{background:var(--q-bg);color:var(--q-fg)}.lv-m{background:var(--m-bg);color:var(--m-fg)}.lv-b{background:var(--b-bg);color:var(--b-fg)}.lv-v{background:var(--v-bg);color:var(--v-fg)}
-    .recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rec{padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}.rec.best{border:2px solid #15a99a}.rank{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#0b8979}.rec h3{margin:0;font-size:20px;letter-spacing:-.4px}.rec .sub{font-size:12px;color:var(--muted);margin-top:-8px}
-    .score{position:absolute;top:18px;right:18px;font-size:12px;font-weight:850;background:#eafaf7;color:#0b7a6c;border-radius:99px;padding:4px 10px}
-    .crowd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px}.people{display:flex;gap:1px}.people svg{width:16px;height:16px}.crowd b{font-size:14px;white-space:nowrap}.crowd small{font-size:12px;opacity:.85;margin-left:auto;white-space:nowrap}
-    .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fact{background:var(--pale);border-radius:10px;padding:8px 11px}.fact span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.fact b{font-size:15px}.fact .src{font-size:10px;color:#8a99ad;font-weight:600;text-transform:none;letter-spacing:0}
-    .why{margin:0;padding-left:18px;font-size:13px;color:#3c4f6b}.why li{margin:2px 0}
-    .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:11px;font-weight:750;border-radius:6px;padding:3px 8px;background:#f1ecff;color:#5a3fb5}.chip.hol{background:#e8f1ff;color:#2459b8}
-    .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.link{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:800;border-radius:10px;padding:10px 12px;border:1px solid #cfdceb;color:var(--ink);background:#fff;min-width:140px}.link:hover{border-color:var(--blue)}.link.fl{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .year{padding:18px 18px 12px}.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;height:170px}.bar{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;gap:5px}.bar .fill{border-radius:8px 8px 4px 4px;display:flex;align-items:flex-start;justify-content:center;font-size:11px;font-weight:850;padding-top:4px;min-height:22px;transition:transform .15s}.bar:hover .fill{transform:translateY(-3px)}.bar .m{font-size:12px;font-weight:800;text-align:center;color:#3c4f6b}.bar .t{font-size:11px;text-align:center;color:var(--muted)}.bar.sel .m{color:var(--blue)}.bar.sel .fill{outline:3px solid var(--blue);outline-offset:2px}
-    .cal-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}.cal{padding:18px}.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}.cal-head div{font-size:11px;font-weight:800;color:var(--muted);text-align:center;text-transform:uppercase}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-    .day{border:1px solid transparent;border-radius:10px;min-height:64px;padding:6px 7px;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative}.day .n{font-weight:850;font-size:14px}.day .tt{font-size:11px;opacity:.85}.day .dots{display:flex;gap:3px;position:absolute;top:8px;right:7px}.dot{width:7px;height:7px;border-radius:50%;background:#7b5be0}.dot.h{background:#2f6fe0}.day.past{background:#f1f4f8;color:#a7b3c2;cursor:default}.day.blank{visibility:hidden}.day.stay{box-shadow:inset 0 0 0 2px #15a99a}.day.pick{box-shadow:inset 0 0 0 2px var(--blue)}.day .rk{position:absolute;bottom:6px;right:7px;font-size:10px;font-weight:900;background:#15a99a;color:#fff;border-radius:99px;width:17px;height:17px;display:grid;place-items:center}.day:not(.past):hover{border-color:var(--ink)}
-    .detail{padding:20px;display:flex;flex-direction:column;gap:12px}.detail h3{margin:0;font-size:18px}.hint{font-size:13px;color:var(--muted);margin:0}
-    .whatson{padding:6px 20px}.wo{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}.wo:first-child{border-top:0}.wo .d{min-width:118px;font-size:13px;font-weight:800}.wo h4{margin:0;font-size:15px}.wo p{margin:2px 0 0;font-size:12px;color:var(--muted)}.approx{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a6400;background:#fff4d1;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle}.live{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#11735d;background:#e7f7f1;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle}
-    .method{padding:20px 24px;font-size:13px;color:#3c4f6b}.method h3{font-size:15px;margin:0 0 8px}.method ul{margin:0 0 12px;padding-left:18px}.method a{color:var(--blue)}
-    .skel{background:linear-gradient(90deg,#eef3f9,#f8fafd,#eef3f9);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:18px;min-height:260px}@keyframes sh{to{background-position:-200% 0}}
-    .notice{padding:18px 22px;margin-top:26px;box-shadow:none;background:#f9fbff;color:#5e7087;font-size:12px}.notice strong{color:#2d4364}.notice a{color:var(--blue)}.footer{margin-top:30px;font-size:12px;color:#71839b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:980px){.search-grid{grid-template-columns:1fr 1fr 1fr}.primary{width:100%}.recs{grid-template-columns:1fr 1fr}.cal-wrap{grid-template-columns:1fr}}
-    @media(max-width:620px){.hero{padding:22px 16px 96px}.hero-content{margin-top:36px}.navnote{display:none}main{padding:0 16px 35px}.search-card{padding:18px}.search-grid{grid-template-columns:1fr 1fr}.search-grid .field:first-child,.search-grid .primary{grid-column:1/-1}.recs{grid-template-columns:1fr}.bars{gap:3px;height:150px}.bar .fill{font-size:0}.bar .t{font-size:9px}.bar .m{font-size:10px}.cal,.year{padding:12px}.cal-grid,.cal-head{gap:3px}.day{min-height:48px;padding:4px 5px}.day .tt{display:none}.day .n{font-size:13px}.wo{flex-direction:column;gap:4px}}
+    .neutral{background:var(--line2);color:var(--ink)}
+    .brow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 110px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line2)}
+    .brow .l b{display:block;font-size:15px}.brow .l span{font-size:13px;color:var(--muted)}
+    .track{height:12px;background:var(--line2);border-radius:6px;overflow:hidden}.track div{height:12px;border-radius:6px}
+    .amt{font-size:16px;font-weight:700;text-align:right}
+    .btotal{border-top:2px solid var(--ink);padding-top:12px}
+    .whyline{border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.55;color:var(--ink2)}
+    .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+    .day{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+    .day .d1{font-size:13px;font-weight:600}.day .d2{font-size:20px;font-weight:700}.day .d3{font-size:12px;font-weight:600}.day .d4{font-size:12px}
+    .scroll{overflow-x:auto}
+    .cgrid{min-width:560px;display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:8px}
+    .cgrid>div{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;text-align:center}
+    .cgrid .h{background:transparent;font-size:13px;font-weight:600;color:var(--ink2);padding:6px}
+    .cgrid .r{background:var(--bg);text-align:left;justify-content:center}
+    .cgrid b{font-size:15px}.cgrid span{font-size:12px}
+    .save{background:var(--q-bg);color:var(--q-fg)}.more{background:var(--bg);color:var(--muted)}.mine{background:var(--accent-bg);color:var(--accent-d);box-shadow:inset 0 0 0 2px var(--accent)}
+    .teaser{background:var(--ink);color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+    .teaser p{margin:0}.teaser .k{font-size:13px;font-weight:600;color:#B9C8FF}.teaser .t{font-size:21px;font-weight:700;line-height:1.3}
+    .teaser .btn2{border:0}
+    .qs{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2);font-size:14px}.qs b{color:var(--q-fg);white-space:nowrap}
+    .ext{display:flex;align-items:center;justify-content:space-between}
+    /* better dates */
+    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+    .opt-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+    .opt-card.best{border:2px solid var(--accent)}
+    .badge{align-self:flex-start;font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px}
+    .b-best{background:var(--accent-bg);color:var(--accent-d)}.b-cheap{background:var(--q-bg);color:var(--q-fg)}.b-combo{background:var(--m-bg);color:var(--m-fg)}
+    .opt-card h3{margin:0;font-size:22px}
+    .saving{font-size:32px;font-weight:700;color:var(--q-fg)}.saving.neg{color:var(--v-fg)}
+    .kv{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line2);font-size:14px}.kv span:first-child{color:var(--muted)}
+    .chip{border-radius:8px;padding:3px 10px;font-weight:600}
+    .why{margin:0;font-size:14px;line-height:1.5;background:var(--bg);border-radius:10px;padding:12px 14px}
+    .note{background:#FFF8EC;border:1px solid #F1D9A8;color:#5A3E06;border-radius:14px;padding:14px 16px;font-size:14px}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+    .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+    .cal .wd{font-size:12px;font-weight:600;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.06em}
+    .cday{border:0;border-radius:10px;min-height:76px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:left}
+    .cday b{font-size:15px}.cday span{font-size:12px}.cday small{font-size:11px;font-weight:600}
+    .cday.out{background:var(--bg);color:#8C97A6;cursor:default}
+    .cday.you{box-shadow:inset 0 0 0 2px var(--ink)}.cday.rec{box-shadow:inset 0 0 0 2px var(--q-fg)}
+    .cday:not(.out):hover{outline:2px solid var(--accent)}
+    table.cmp{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+    .cmp th,.cmp td{padding:12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+    .cmp thead th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+    .cmp tbody th{color:var(--ink2);font-weight:600}.cmp .hl{background:#F3F6FF}
+    .foot{font-size:12px;color:var(--muted);margin:0}
+    .disc{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .skel{background:linear-gradient(90deg,#eef3f9,#f8fafd,#eef3f9);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:16px;min-height:240px}@keyframes sh{to{background-position:-200% 0}}
+    [hidden]{display:none!important}
+    @media(max-width:720px){.wrap{padding-left:16px;padding-right:16px}main.wrap{padding-top:28px}.card{padding:20px}.tiles{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,1fr) 90px}.brow .track{grid-column:1/-1;grid-row:2}.big{font-size:36px}.steps{gap:12px}.tag{display:none}.cday{min-height:54px;padding:6px}.cday span,.cday small{display:none}.cal{gap:4px}.dark a{margin-left:0}}
   </style>
 </head>
 <body>
-  <div class="hero"><div class="shell"><div class="top"><div class="brand"><div class="mark">E</div>EventStay <span style="color:#6ae3d3">AI</span></div><div class="navnote">Build 2 · Best travel dates finder</div></div>
-    <div class="hero-content"><div class="eyebrow">Travel smarter with event intelligence</div><h1>Find the best week to go.<br>Fewer crowds, lower cost.</h1><p>Pick a destination and a month. EventStay compares <strong>crowd levels, festivals, holidays, weather and hotel price seasons</strong> day by day and recommends the best dates for your trip.</p></div></div></div>
-  <main class="shell">
-    <section class="card search-card" aria-label="Find the best travel dates">
-      <div class="search-top"><h2>Plan your trip</h2><span class="tag">Weather, holidays &amp; NYC events live · crowd and price levels estimated</span></div>
-      <form class="search-grid" id="form">
-        <div class="field"><label for="city">Destination</label><select id="city"><option value="ibiza">Ibiza, Spain</option><option value="seoul">Seoul, South Korea</option><option value="new-york">New York City, USA</option><option value="las-vegas">Las Vegas, USA</option></select></div>
-        <div class="field"><label for="month">Month</label><select id="month"></select></div>
-        <div class="field"><label for="nights">Trip length</label><select id="nights"><option value="3">3 nights</option><option value="4">4 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select></div>
-        <div class="field"><label for="origin">Flying from</label><input id="origin" value="JFK" list="airports" autocomplete="off" placeholder="JFK or London" aria-describedby="originMsg" title="Airport code (JFK) or city (London)"><datalist id="airports"></datalist></div>
-        <div class="field"><label for="priority">What matters most</label><select id="priority"><option value="balanced">Balanced</option><option value="cost">Lowest cost</option><option value="crowds">Fewest crowds</option><option value="festivals">Catch a festival</option></select></div>
-        <button type="submit" class="primary">Find best dates →</button>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#search"><span>E</span>EventStay</a>
+    <nav aria-label="Steps"><ol class="steps">
+      <li><a href="#search" id="nav-search"><i>1</i>Search</a></li>
+      <li><a href="#trip" id="nav-trip"><i>2</i>Your trip</a></li>
+      <li><a href="#dates" id="nav-dates"><i>3</i>Better dates</a></li>
+    </ol></nav>
+    <span class="tag">Prices are estimates</span>
+  </div></header>
+
+  <!-- STEP 1 · SEARCH -->
+  <section id="step-search" aria-label="Search">
+    <main class="wrap stack g32">
+      <div class="stack g12" style="max-width:780px">
+        <p class="eyebrow">Plan your trip</p>
+        <h1>Tell us your dates. We'll show the real cost, the crowds, and better options.</h1>
+        <p class="lede">Pick your flight class, hotel level and travel type. EventStay explains why the price is what it is, and what you'd save with another class or other dates.</p>
+      </div>
+      <form id="form" class="card stack g24" novalidate aria-label="Trip search">
+        <div class="grid5">
+          <div class="fld"><label for="dest">Destination</label><select id="dest"><option value="seoul">Seoul, South Korea</option><option value="ibiza">Ibiza, Spain</option><option value="new-york">New York City, USA</option><option value="las-vegas">Las Vegas, USA</option></select></div>
+          <div class="fld"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div>
+          <div class="fld"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div>
+          <div class="fld"><label for="origin">Flying from</label><input id="origin" list="airports" autocomplete="off" placeholder="JFK or New York" value="JFK" aria-describedby="originMsg"><datalist id="airports"></datalist></div>
+          <div class="fld"><label for="travelers">Travelers</label><select id="travelers"><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></div>
+        </div>
+        <p class="msg" id="originMsg" aria-live="polite" hidden></p>
+        <div class="grid5" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+          <fieldset><legend>Flight class</legend><div class="seg" id="fcGroup"></div></fieldset>
+          <fieldset><legend>Hotel</legend><div class="seg" id="hsGroup"></div></fieldset>
+        </div>
+        <fieldset><legend>Travel type <span>Changes which dates we recommend</span></legend><div class="types" id="ttGroup"></div></fieldset>
+        <fieldset><legend>How flexible are your dates? <span>We'll look for better dates in this range</span></legend><div class="pills" id="flexGroup"></div></fieldset>
+        <div class="formfoot">
+          <p class="msg" id="formMsg" aria-live="polite">Prices are estimates until live flight and hotel prices are connected.</p>
+          <button class="btn" id="go" type="submit">See my trip →</button>
+        </div>
       </form>
-      <p class="origin-msg" id="originMsg" aria-live="polite" hidden></p><p class="status" id="status" aria-live="polite"></p>
-    </section>
+      <section class="how" aria-label="How it works">
+        <div><p class="k">1 · Your trip</p><p class="t">Total cost, and why it's high or low</p><p class="d">Season, festivals, holidays and weekends, each with its own price effect.</p></div>
+        <div><p class="k">2 · Same dates, other classes</p><p class="t">What you'd save with another flight class or hotel level</p><p class="d">Every combination of flight class and hotel stars, side by side.</p></div>
+        <div><p class="k">3 · Better dates</p><p class="t">Up to three better dates, compared with yours</p><p class="d">Savings, crowd level and weather for each, with the reason.</p></div>
+      </section>
+    </main>
+  </section>
 
-    <div class="section-title"><div><h2>Best dates for your trip</h2><p id="recSub">Top check-in dates in your chosen month</p></div></div>
-    <div class="recs" id="recs" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <!-- STEP 2 · YOUR TRIP -->
+  <section id="step-trip" aria-label="Your trip" hidden>
+    <div class="bar2"><div class="wrap"><p id="tripSummary"></p><a href="#search" style="font-weight:600;text-decoration:none">Edit search</a></div></div>
+    <main class="wrap"><div id="tripBody"></div></main>
+  </section>
 
-    <div class="section-title"><div><h2>Crowd level through the year</h2><p id="yearSub">Average crowd level by month · tap a month to explore it</p></div><div class="legend" id="legend1"></div></div>
-    <section class="card year"><div class="bars" id="bars"></div></section>
+  <!-- STEP 3 · BETTER DATES -->
+  <section id="step-dates" aria-label="Better dates" hidden>
+    <div class="dark"><div class="wrap" id="yourBar"></div></div>
+    <main class="wrap"><div id="datesBody"></div></main>
+  </section>
 
-    <div class="section-title"><div><h2>Day-by-day crowd calendar</h2><p id="calSub">Tap a check-in date to see that stay</p></div><div class="legend" id="legend2"></div></div>
-    <div class="cal-wrap"><section class="card cal"><div class="cal-head"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div><div class="cal-grid" id="cal"></div></section><section class="card detail" id="detail" aria-live="polite"><p class="hint">Tap any date in the calendar to see crowd level, weather, events and prices for a stay starting that day.</p></section></div>
+  <div class="wrap"><div class="disc" id="disc"><span>EventStay · Fall 2026 · Weather (Open-Meteo), holidays (Nager.Date) and NYC event permits (NYC Open Data) are live. Flight and hotel prices, crowd levels and festival dates are EventStay estimates, not quotes.</span><span><a href="v1/">Previous version (evaluated in Build 4)</a></span></div></div>
 
-    <div class="section-title"><div><h2>What's on</h2><p id="woSub">Festivals and public holidays in your month</p></div></div>
-    <section class="card whatson" id="whatson"></section>
-
-    <div class="section-title"><div><h2>How we score dates</h2></div></div>
-    <section class="card method">
-      <h3>Data sources</h3>
-      <ul>
-        <li><strong>Weather (live):</strong> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Dates within 16 days use the forecast. Later dates use the 10-year average for that week (2016–2025).</li>
-        <li><strong>Public holidays (live):</strong> <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a>, including regional Balearic holidays for Ibiza and Lunar New Year and Chuseok for Seoul. Las Vegas and New York use US holidays.</li>
-        <li><strong>NYC events (live):</strong> <a href="https://data.cityofnewyork.us/d/tvpp-9vvx" target="_blank" rel="noopener">NYC Open Data permitted events</a> for the next month, and the <a href="https://data.cityofnewyork.us/d/bkfu-528j" target="_blank" rel="noopener">historical permits</a> from the same week last year for later dates.</li>
-        <li><strong>Festivals and conventions:</strong> a curated list of recurring festivals, and for Las Vegas the big conventions (such as CES and SEMA) that move hotel prices most. Las Vegas has no public events API without a key. Dates marked <span class="approx">Typical dates</span> follow the usual pattern and change every year, so confirm before booking.</li>
-        <li><strong>Flights and hotels:</strong> live prices open on Google Flights and Booking.com with your dates filled in. EventStay doesn't show real prices on this page yet.</li>
-      </ul>
-      <h3>Scores</h3>
-      <ul>
-        <li><strong>Crowd level (0–100):</strong> a typical tourism-season level for the city, plus weekends, festivals, public holidays and, in New York, permit counts. Quiet &lt; 35 · Moderate &lt; 55 · Busy &lt; 75 · Very busy 75+.</li>
-        <li><strong>Hotel price level:</strong> an estimated seasonal index × weekend, festival and holiday effects, shown against the 12-month average. It is not a quote.</li>
-        <li><strong>Best-dates score:</strong> combines crowd, price level and weather comfort, weighted by what matters most to you.</li>
-      </ul>
-    </section>
-
-    <div class="notice card"><strong>Prototype disclaimer.</strong> Crowd levels, hotel price levels and festival dates are EventStay estimates based on typical seasons and recurring events, not guarantees. Weather, holidays and NYC permit data come live from public APIs with no API key. Prices open on third-party sites. EventStay doesn't take bookings or collect personal information.</div>
-    <div class="footer"><span>EventStay AI · Build 2 · Fall 2026</span><span>Customer-facing proof of concept</span></div>
-  </main>
   <script>
   'use strict';
   // ---------- City profiles ----------
@@ -253,136 +360,246 @@
       t:ws.length?avg(ws.map(d=>d.w.t)):null,rain:ws.length?avg(ws.map(d=>d.w.rain)):null,wsrc:ws.some(d=>d.w.src==='forecast')?'forecast':'10-yr avg',fests,hols,
       permits:days.some(d=>d.permit)?{n:days.reduce((s,d)=>s+(d.permit?d.permit.n:0),0),src:days.some(d=>d.permit&&d.permit.src==='live')?'live':'last year'}:null}}
 
+
+  // ---------- Trip options ----------
+  const CLASSES={economy:{label:'Economy',mult:1,q:'economy'},premium:{label:'Premium economy',mult:1.8,q:'premium economy'},business:{label:'Business',mult:4.5,q:'business class'},first:{label:'First',mult:7.5,q:'first class'}};
+  const STARS={3:'3-star',4:'4-star',5:'5-star'};
+  // Typical nightly rate on an average date (USD, one room), by city and star level. EventStay estimates.
+  const HOTEL_BASE={'seoul':{3:90,4:160,5:330},'ibiza':{3:140,4:230,5:420},'new-york':{3:210,4:320,5:600},'las-vegas':{3:90,4:150,5:320}};
+  const TYPES={
+    leisure:{label:'Leisure',desc:'Balanced: fair prices, fewer crowds',w:{c:.35,p:.4,w:.25}},
+    festival:{label:'Festival and events',desc:'Finds dates when festivals are on',w:{c:.05,p:.3,w:.15,f:.5}},
+    relax:{label:'Relaxing vacation',desc:'Quiet dates and the best weather',w:{c:.5,p:.2,w:.3}},
+    tour:{label:'Sightseeing tour',desc:'Mild, dry days for walking around',w:{c:.2,p:.3,w:.5}},
+    nightlife:{label:'Nightlife and shows',desc:'Weekends and big nights out',w:{c:0,p:.4,w:.1,wk:.3,f:.2}}};
+  const FLEX={0:'Exact dates',3:'± 3 days',7:'± 1 week',14:'± 2 weeks'};
+  // Approximate airport coordinates, for distance-based flight estimates.
+  const LL={JFK:[40.64,-73.78],EWR:[40.69,-74.17],LGA:[40.78,-73.87],NYC:[40.71,-74],ICN:[37.46,126.44],GMP:[37.56,126.8],SEL:[37.5,126.9],IBZ:[38.87,1.37],LAS:[36.08,-115.15],LAX:[33.94,-118.41],SFO:[37.62,-122.38],ORD:[41.98,-87.9],CHI:[41.88,-87.63],BOS:[42.36,-71.01],MIA:[25.8,-80.29],SEA:[47.45,-122.31],ATL:[33.64,-84.43],DFW:[32.9,-97.04],IAD:[38.95,-77.46],WAS:[38.9,-77.04],YYZ:[43.68,-79.63],LHR:[51.47,-.45],LGW:[51.15,-.19],LON:[51.5,-.12],CDG:[49.01,2.55],PAR:[48.86,2.35],AMS:[52.31,4.76],FRA:[50.04,8.56],MUC:[48.35,11.79],MAD:[40.49,-3.57],BCN:[41.3,2.08],PMI:[39.55,2.73],FCO:[41.8,12.25],MXP:[45.63,8.72],ZRH:[47.46,8.55],DXB:[25.25,55.36],IST:[41.26,28.74],SIN:[1.36,103.99],HKG:[22.31,113.91],TPE:[25.08,121.23],BKK:[13.69,100.75],NRT:[35.77,140.39],HND:[35.55,139.78],TYO:[35.68,139.76],KIX:[34.43,135.23],PUS:[35.18,128.94],CJU:[33.51,126.49],PVG:[31.14,121.81],PEK:[40.08,116.58],SYD:[-33.94,151.18]};
+  function km(a,b){const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+  // Round-trip economy fare per person on an average date: $100 + $0.10 per km (EventStay estimate).
+  function fareBase(code,city){const o=LL[code];if(!o)return null;return 100+.1*km(o,[city.lat,city.lon])}
+  const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const signed=n=>(n>=0?'+':'−')+money(Math.abs(n));
+  const nightsBetween=(a,b)=>Math.round((toDate(b)-toDate(a))/864e5);
+  const lvBox=c=>'lv-'+level(c).k;
+
   // ---------- State ----------
-  let ctx=null,pick=null,runId=0;
-  const months=[];for(let i=0;i<12;i++){const d=new Date(Date.UTC(now.getFullYear(),now.getMonth()+i,1,12));months.push(iso(d).slice(0,7))}
-  $('month').innerHTML=months.map(m=>`<option value="${m}">${fmt(m+'-01',{month:'short',year:'numeric'})}</option>`).join('');
-  $('month').value=months[1];
-  const legend=LEVELS.map(l=>`<span><i class="sw lv-${l.k}"></i>${l.label}</span>`).join('')+'<span><i class="dot"></i>Festival</span><span><i class="dot h"></i>Holiday</span>';
-  $('airports').innerHTML=Object.entries(AIRPORTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  $('legend1').innerHTML=LEVELS.map(l=>`<span><i class="sw lv-${l.k}"></i>${l.label}</span>`).join('');$('legend2').innerHTML=legend;
+  let inp=null,D=null,runId=0;
+  function radios(id,name,opts,val,cls){$(id).innerHTML=Object.entries(opts).map(([k,v],i)=>`<input class="opt" type="radio" name="${name}" id="${name}-${k}" value="${k}"${String(k)===String(val)?' checked':''}><label for="${name}-${k}">${cls==='types'?`<b>${esc(v.label)}</b><span>${esc(v.desc)}</span>`:esc(typeof v==='string'?v:v.label)}</label>`).join('')}
+  const picked=name=>(document.querySelector(`input[name="${name}"]:checked`)||{}).value;
+  function defaults(){const ci=shift(TODAY,45);return {dest:'seoul',checkin:ci,checkout:shift(ci,5),origin:'JFK',travelers:2,fc:'economy',hs:4,tt:'leisure',flex:7}}
+  function fromURL(){const q=new URLSearchParams(location.search),d=defaults(),g=(k,f)=>q.has(k)?q.get(k):f;
+    return {dest:CITIES[g('d',d.dest)]?g('d',d.dest):d.dest,checkin:g('in',d.checkin),checkout:g('out',d.checkout),origin:g('from',d.origin),travelers:clamp(+g('n',d.travelers)||2,1,6),fc:CLASSES[g('fc',d.fc)]?g('fc',d.fc):d.fc,hs:STARS[g('hs',d.hs)]?+g('hs',d.hs):d.hs,tt:TYPES[g('tt',d.tt)]?g('tt',d.tt):d.tt,flex:FLEX[g('flex',d.flex)]!==undefined?+g('flex',d.flex):d.flex}}
+  function toURL(i){const q=new URLSearchParams({d:i.dest,in:i.checkin,out:i.checkout,from:i.origin,n:i.travelers,fc:i.fc,hs:i.hs,tt:i.tt,flex:i.flex});history.replaceState(null,'','?'+q+location.hash)}
+  function fillForm(i){$('dest').value=i.dest;$('checkin').value=i.checkin;$('checkout').value=i.checkout;$('origin').value=i.origin;$('travelers').value=i.travelers;
+    radios('fcGroup','fc',CLASSES,i.fc);radios('hsGroup','hs',STARS,i.hs);radios('ttGroup','tt',TYPES,i.tt,'types');radios('flexGroup','flex',FLEX,i.flex)}
+  function readForm(){return {dest:$('dest').value,checkin:$('checkin').value,checkout:$('checkout').value,origin:$('origin').value,travelers:+$('travelers').value,fc:picked('fc'),hs:+picked('hs'),tt:picked('tt'),flex:+picked('flex')}}
+  // Honest validation: say what's wrong instead of guessing.
+  function validate(i){const re=/^\d{4}-\d{2}-\d{2}$/;
+    if(!re.test(i.checkin)||!re.test(i.checkout))return 'Pick a check-in and a check-out date.';
+    if(i.checkin<=TODAY)return 'Check-in has to be after today.';
+    if(i.checkout<=i.checkin)return 'Check-out has to be after check-in.';
+    const n=nightsBetween(i.checkin,i.checkout);if(n>21)return 'EventStay compares trips of up to 21 nights. Shorten the stay.';
+    if(i.checkin>shift(TODAY,540))return 'Pick a check-in within the next 18 months.';
+    return null}
 
-  function inputs(){return {key:$('city').value,month:$('month').value,nights:+$('nights').value,origin:$('origin').value,priority:$('priority').value}}
-  function monthDays(m){const out=[];let d=m+'-01';while(d.startsWith(m)){out.push(d);d=shift(d,1)}return out}
-
-  async function run(){const inp=inputs(),c=CITIES[inp.key],my=++runId;pick=null;
-    const years=[...new Set([now.getFullYear(),now.getFullYear()+1])];
-    $('status').className='status';$('status').textContent=`Loading weather, holidays${inp.key==='new-york'?' and NYC permit data':''} for ${c.name}…`;
-    $('recs').innerHTML='<div class="skel"></div>'.repeat(3);
-    const base=cache[inp.key]||(cache[inp.key]={});const problems=[];
-    const need=[];
-    if(!base.holidays)need.push(loadHolidays(c,years).then(v=>base.holidays=v).catch(e=>{problems.push('holidays');base.holidaysErr=e}));
+  // ---------- Loading (keyless public APIs) ----------
+  async function load(i){const c=CITIES[i.dest],first=shift(i.checkin,-Math.max(i.flex,7)),last=shift(i.checkout,Math.max(i.flex,7));
+    const years=[...new Set([now.getFullYear(),now.getFullYear()+1,+first.slice(0,4),+last.slice(0,4)])].sort();
+    const base=cache[i.dest]||(cache[i.dest]={}),problems=[],need=[];
+    const yk='hol'+years.join();if(!base[yk])need.push(loadHolidays(c,years).then(v=>base[yk]=v).catch(()=>problems.push('holidays')));
     if(!base.climate)need.push(loadClimate(c).then(v=>base.climate=v).catch(()=>problems.push('weather history')));
     if(!base.forecast)need.push(loadForecast(c).then(v=>base.forecast=v).catch(()=>problems.push('forecast')));
-    let permits=null;const days=monthDays(inp.month);
-    if(inp.key==='new-york'){const pk='permits'+inp.month;need.push((base[pk]?Promise.resolve(base[pk]):loadPermits(days[0],days[days.length-1]).then(v=>base[pk]=v)).then(v=>permits=v).catch(()=>problems.push('NYC permits')))}
-    await Promise.all(need);if(my!==runId)return;
-    const holidays=base.holidays||[];
-    ctx={key:inp.key,city:c,inp,holidays,festivals:expandFestivals(c,years,holidays),climate:base.climate,forecast:base.forecast,permits};
-    $('status').className='status'+(problems.length?' warn':'');
-    $('status').textContent=problems.length?`Some live data could not be loaded (${problems.join(', ')}). Results use estimates for those parts.`:`Live data loaded for ${c.full}: weather, public holidays${permits?' and NYC permit counts':''}.`;
-    render();
-    track('best_dates_search',{city:c.name,month:inp.month,nights:inp.nights,priority:inp.priority});
-  }
+    let permits=null;if(i.dest==='new-york'){const pk='p'+first+last;need.push((base[pk]?Promise.resolve(base[pk]):loadPermits(first,last).then(v=>base[pk]=v)).then(v=>permits=v).catch(()=>problems.push('NYC permits')))}
+    await Promise.all(need);
+    const holidays=base[yk]||[],x={city:c,key:i.dest,holidays,festivals:expandFestivals(c,years,holidays),climate:base.climate,forecast:base.forecast,permits,problems};
+    let s=0;for(let k=0;k<365;k++)s+=dayInfo({...x,permits:null},shift(TODAY,k)).price;x.yearMean=s/365;
+    return x}
 
-  function render(){const {city:c,inp}=ctx;
-    // Year strip (baseline model without NYC permits)
-    const yearCtx={...ctx,permits:null};
-    const stats=months.map(m=>{const ds=monthDays(m).map(d=>dayInfo(yearCtx,d));return {m,crowd:avg(ds.map(d=>d.crowd)),price:avg(ds.map(d=>d.price)),t:avg(ds.filter(d=>d.w).map(d=>d.w.t))}});
-    const yearMean=avg(stats.map(s=>s.price));ctx.yearMean=yearMean;
-    $('yearSub').textContent=`${c.full} · average crowd level by month · tap a month to explore it`;
-    $('bars').innerHTML=stats.map(s=>{const l=level(s.crowd);return `<button type="button" class="bar${s.m===inp.month?' sel':''}" data-month="${s.m}" aria-label="${fmt(s.m+'-01',{month:'long'})}: ${l.label}, hotel prices ${pct(s.price/yearMean-1)} vs average"><div class="fill lv-${l.k}" style="height:${Math.max(14,s.crowd)}%">${Math.round(s.crowd)}</div><div class="m">${fmt(s.m+'-01',{month:'short'})}</div><div class="t">${Math.round(s.t)}° · ${pct(s.price/yearMean-1)}</div></button>`}).join('');
+  // ---------- Pricing (estimates) ----------
+  function priceFactors(x,day){const c=x.city,s=day.date,f=[],seas=seasonAt(c.price,s)/x.yearMean;f.push(['season',Math.log(seas)]);
+    const we=c.weekend||{crowd:6,price:.08},wd=dow(s);if(wd===5||wd===6)f.push(['weekend',Math.log(1+we.price)]);
+    for(const fe of day.fests)f.push(['fest:'+fe.name,Math.log(1+fe.price)]);
+    if(day.hols.length)f.push(['hol:'+day.hols.map(h=>h.name).join(' / '),Math.log(1+c.hol.price)]);return f}
+  function price(x,i,start,nights,fc,hs){const st=stay(x,start,nights),c=x.city,rooms=Math.ceil(i.travelers/2),hb=HOTEL_BASE[x.key][hs];
+    const code=resolveOrigin(i.origin,i.dest).code,fb=code?fareBase(code,c):null,F=fb!=null?fb*CLASSES[fc].mult*i.travelers:0;
+    let hotel=0;const rows={};const ratio=st.days.map(d=>d.price/x.yearMean);
+    st.days.forEach((d,k)=>{const r=ratio[k];hotel+=hb*rooms*r;const extra=(hb*rooms+F*.5/nights)*(r-1),lr=Math.log(r);
+      if(Math.abs(lr)>1e-9)for(const [name,v] of priceFactors(x,d))rows[name]=(rows[name]||0)+extra*v/lr});
+    const flight=F*(1+.5*(avg(ratio)-1)),usual=F+hb*rooms*nights;
+    return {start,end:shift(start,nights),nights,fc,hs,st,flight,hotel,total:flight+hotel,usual,rows,hasFlight:fb!=null,code,
+      weekendShare:st.days.filter(d=>{const w=dow(d.date);return w===5||w===6}).length/nights}}
+  function breakdown(p,x){const out=[];const seasAvg=avg(p.st.days.map(d=>seasonAt(x.city.price,d.date)/x.yearMean));
+    const sl=seasAvg>1.15?'Peak season':seasAvg>1.03?'Busier season':seasAvg<.85?'Low season':seasAvg<.97?'Quieter season':'Average season';
+    for(const [k,v] of Object.entries(p.rows)){if(Math.abs(v)<1)continue;
+      if(k==='season')out.push({label:sl,detail:`${x.city.name} in ${fmt(p.start,{month:'long'})}`,v});
+      else if(k==='weekend')out.push({label:'Weekend nights',detail:x.key==='las-vegas'?'Las Vegas weekends cost far more than weeknights':'Fri and Sat nights',v});
+      else if(k.startsWith('fest:')){const fe=p.st.fests.find(f=>f.name===k.slice(5));out.push({label:k.slice(5),detail:fe?`${fe.where}${fe.approx?' · typical dates':''}`:'',v})}
+      else if(k.startsWith('hol:'))out.push({label:k.slice(4),detail:'Public holiday',v})}
+    return out.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))}
 
-    // Candidates in chosen month
-    const days=monthDays(inp.month),cands=days.filter(d=>d>TODAY).map(d=>stay(ctx,d,inp.nights));
-    const noFest=inp.priority==='festivals'&&!cands.some(s=>s.fests.length);
-    const w=WEIGHTS[noFest?'balanced':inp.priority],ps=cands.map(s=>s.price),pmin=Math.min(...ps),pmax=Math.max(...ps);
-    for(const s of cands){const pScore=pmax>pmin?100*(pmax-s.price)/(pmax-pmin):70;s.score=Math.round(w.c*(100-s.crowd)+w.p*pScore+w.w*s.comfort+w.f*(s.fests.length?100:0))}
-    const ranked=[...cands].sort((a,b)=>b.score-a.score),top=[];
-    for(const s of ranked){if(top.every(t=>Math.abs(toDate(t.start)-toDate(s.start))/864e5>=Math.max(3,Math.floor(inp.nights/2)+1)))top.push(s);if(top.length===3)break}
-    ctx.top=top;ctx.monthCrowd=avg(cands.map(s=>s.crowd));ctx.monthMinPrice=pmin;ctx.noFest=noFest;
-    ctx.cand={n:cands.length,minPrice:pmin,minCrowd:Math.min(...cands.map(s=>s.crowd))};
-    ctx.origin=resolveOrigin(inp.origin,inp.key);
-    const om=$('originMsg');om.hidden=!ctx.origin.msg;om.textContent=ctx.origin.msg||'';om.className='origin-msg'+(ctx.origin.ok?' ok':'');
-    const monthName=fmt(inp.month+'-01',{month:'long',year:'numeric'});
-    $('recSub').textContent=`${c.full} · ${monthName} · ${inp.nights} nights · ranked for “${$('priority').selectedOptions[0].text}”`;
-    const notes=[];
-    if(noFest){const nx=ctx.festivals.filter(f=>f.start>days[days.length-1]).sort((a,b)=>a.start.localeCompare(b.start))[0];
-      notes.push(`<strong>No listed festivals in ${esc(c.name)} in ${esc(monthName)}.</strong> Showing the best balanced dates instead.${nx?` The next one is ${esc(nx.name)} around ${fmt(nx.start,{month:'long',day:'numeric'})}.`:''}`)}
-    if(cands.length&&cands.length<3)notes.push(`<strong>Only ${cands.length} check-in date${cands.length>1?'s':''} left in ${esc(monthName)}.</strong> Pick a later month for more options.`);
-    $('recs').innerHTML=notes.map(n=>`<div class="rec-note">${n}</div>`).join('')+(top.length?top.map((s,i)=>stayCard(s,i)).join(''):'<div class="card rec">No future check-in dates left in this month. Pick a later month.</div>');
-
-    // Calendar
-    const first=dow(days[0]),lead=(first+6)%7;let cells='';for(let i=0;i<lead;i++)cells+='<div class="day blank"></div>';
-    const stayDays=new Set();if(top[0])for(let i=0;i<inp.nights;i++)stayDays.add(shift(top[0].start,i));
-    for(const d of days){const info=dayInfo(ctx,d),l=level(info.crowd),past=d<=TODAY,rk=top.findIndex(t=>t.start===d);
-      const label=`${fmt(d,{weekday:'long',month:'long',day:'numeric'})}: ${l.label}${info.w?`, ${Math.round(info.w.t)}°C`:''}${info.fests.length?', '+info.fests.map(f=>f.name).join(', '):''}${info.hols.length?', '+info.hols.map(h=>h.name).join(', '):''}`;
-      cells+=`<button type="button" class="day ${past?'past':'lv-'+l.k}${stayDays.has(d)?' stay':''}${pick===d?' pick':''}" data-date="${d}" ${past?'disabled':''} aria-label="${esc(label)}" title="${esc(label)}"><span class="n">${+d.slice(8)}</span>${info.w&&!past?`<span class="tt">${Math.round(info.w.t)}°</span>`:''}<span class="dots">${info.fests.length?'<i class="dot"></i>':''}${info.hols.length?'<i class="dot h"></i>':''}</span>${rk>=0&&!past?`<span class="rk">${rk+1}</span>`:''}</button>`}
-    $('cal').innerHTML=cells;
-    $('calSub').textContent=`${monthName} · color = crowd level · green outline = best stay · tap a date to see that stay`;
-    if(pick)showDetail(pick);else $('detail').innerHTML=`<p class="hint">Tap any date in the calendar to see crowd level, weather, events and prices for a ${inp.nights}-night stay starting that day.</p>${c.notes[+inp.month.slice(5)-1]?`<p class="hint"><strong>${esc(monthName)}:</strong> ${esc(c.notes[+inp.month.slice(5)-1])}</p>`:''}`;
-
-    // What's on
-    const mf=ctx.festivals.filter(f=>f.end>=days[0]&&f.start<=days[days.length-1]),mh=holidays().filter(h=>h.date.startsWith(inp.month));
-    const items=[...mf.map(f=>({d:f.start,html:`<div class="d">${f.start===f.end?fmt(f.start):fmt(f.start)+' – '+fmt(f.end)}</div><div><h4>🎉 ${esc(f.name)}${f.approx?'<span class="approx">Typical dates</span>':''}</h4><p>${esc(f.where)} · ${esc(f.note)} · crowd +${f.boost}${f.price?`, hotel prices +${Math.round(f.price*100)}%`:''}</p></div>`})),
-      ...mh.map(h=>({d:h.date,html:`<div class="d">${fmt(h.date,{weekday:'short',month:'short',day:'numeric'})}</div><div><h4>🏛 ${esc(h.name)}<span class="live">Live</span></h4><p>Public holiday${/Lunar New Year|Chuseok/.test(h.name)?' · many shops close, and trains and domestic flights sell out':''}</p></div>`}))].sort((a,b)=>a.d.localeCompare(b.d));
-    if(ctx.permits&&ctx.permits.size){const vals=[...ctx.permits.entries()].filter(([d])=>d.startsWith(inp.month)),tot=vals.reduce((s,[,v])=>s+v.n,0),busiest=vals.sort((a,b)=>b[1].n-a[1].n)[0],live=vals.some(([,v])=>v.src==='live');
-      if(tot)items.push({d:'9999',html:`<div class="d">All month</div><div><h4>🚧 NYC permitted events<span class="live">${live?'Live + last year':'Last year'}</span></h4><p>${tot} permits with street closures or large public formats (NYC Open Data${live?', live for the next month and last year\'s same week after that':', same weeks last year'}). Busiest day: ${fmt(busiest[0],{weekday:'short',month:'short',day:'numeric'})} (${busiest[1].n} permits).</p></div>`})}
-    if(c.notes[+inp.month.slice(5)-1])items.unshift({d:'0',html:`<div class="d">Season note</div><div><h4>ℹ️ ${esc(c.notes[+inp.month.slice(5)-1])}</h4></div>`});
-    $('woSub').textContent=`${c.full} · ${monthName}`;
-    $('whatson').innerHTML=items.length?items.map(i=>`<div class="wo">${i.html}</div>`).join(''):'<div class="wo"><div><h4>No listed festivals or public holidays this month</h4><p>A good sign for quieter travel.</p></div></div>';
-  }
-  function holidays(){return ctx.holidays}
-
-  function lead(s){const p=ctx.noFest?'balanced':ctx.inp.priority,n=ctx.cand.n,m=fmt(ctx.inp.month+'-01',{month:'long'});
-    if(p==='cost')return s.price<=ctx.cand.minPrice*1.005?`Lowest estimated hotel prices of all ${n} check-in dates in ${m}`:`Within ${Math.round((s.price/ctx.cand.minPrice-1)*100)}% of the cheapest check-in date in ${m}`;
-    if(p==='crowds')return s.crowd<=ctx.cand.minCrowd+.5?`Quietest of all ${n} check-in dates in ${m}`:`Close to the quietest dates in ${m}`;
-    if(p==='festivals'&&s.fests.length)return `Lets you catch ${s.fests.map(f=>f.name).join(' and ')}`;
-    return `Best balance of crowds, price and weather in ${m}`}
-  function why(s){const out=[],l=level(s.crowd),diff=s.crowd-ctx.monthCrowd;
-    out.push(`${l.label} crowds${Math.abs(diff)>=3?` (${diff<0?'quieter':'busier'} than this month's average)`:''}`);
-    const pp=s.price/ctx.yearMean-1;out.push(`Hotel prices ${Math.abs(pp)<.03?'around':pp<0?'about '+Math.round(-pp*100)+'% below':'about '+Math.round(pp*100)+'% above'} the yearly average`);
-    if(s.t!=null)out.push(`Around ${Math.round(s.t)}°C, ${s.wsrc==='forecast'?Math.round(s.rain)+'% max rain chance (forecast)':'rain on '+Math.round(s.rain)+'% of days (10-yr avg)'}`);
-    const monthF=ctx.festivals.filter(f=>f.start.startsWith(ctx.inp.month)||f.end.startsWith(ctx.inp.month));
-    if(s.fests.length)out.push(`Overlaps ${s.fests.map(f=>f.name).join(', ')}`);
-    else if(monthF.length)out.push(`Avoids ${monthF.map(f=>f.name).join(', ')}`);
-    return out}
-  // Why the crowd level is what it is: the parts that add up to it, in plain words.
-  function crowdWhy(s){const c=ctx.city,p=s.parts,m=+s.start.slice(5,7)-1,sv=p.season,out=[];
+  // ---------- Crowds ----------
+  function crowdWhy(s,x){const c=x.city,p=s.parts,sv=p.season,out=[];
     const season=sv<25?'Low season':sv<45?'Shoulder season':sv<60?'High season':'Peak season';
-    out.push(`${season} in ${c.name} for ${fmt(s.start,{month:'long'})} (${Math.round(sv)})`);
+    out.push(`${season} in ${c.name} (${Math.round(sv)})`);
     const add=(v,label)=>{const r=Math.round(v);if(r)out.push(`${label} ${r>0?'+':'−'}${Math.abs(r)}`)};
-    add(p.weekend,'Weekend nights');
-    add(p.fest,s.fests.length?s.fests.map(f=>f.name).join(', '):'Festivals');
-    add(p.hol,s.hols.length?s.hols.map(h=>h.name).join(', '):'Holidays');
-    add(p.permit,'NYC event permits');
-    if(out.length===1)out.push('No festivals or holidays during your stay');
-    const note=c.notes[m];
-    return `<div class="crowd-why"><b>Why ${level(s.crowd).label.toLowerCase()}:</b> ${out.map(esc).join(' · ')} = ${Math.round(s.crowd)}/100${note?`<br><span>${esc(note)}</span>`:''}</div>`}
-  function stayCard(s,i,isPick){const c=ctx.city,inp=ctx.inp,origin=ctx.origin.code;
-    const book=`https://www.booking.com/searchresults.html?${new URLSearchParams({ss:c.booking,checkin:s.start,checkout:s.end,group_adults:'2',no_rooms:'1'})}`;
-    const fl=origin?`https://www.google.com/travel/flights?${new URLSearchParams({q:`Flights from ${origin} to ${c.airport} on ${s.start} through ${s.end}`})}`:null;
-    const pp=s.price/ctx.yearMean-1;
-    return `<article class="card rec${i===0&&!isPick?' best':''}">${isPick?'':`<span class="score">Score ${s.score}</span>`}
-      <div class="rank">${isPick?'Your selected stay':i===0?'★ Best dates':'Option '+(i+1)}</div>
-      <h3>${fmt(s.start,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(s.end,{weekday:'short',month:'short',day:'numeric'})}</h3><div class="sub">${s.nights} nights · ${esc(c.full)}</div>
-      ${crowdBadge(s.crowd)}${crowdWhy(s)}
-      <div class="facts"><div class="fact"><span>Hotel price level</span><b>${pct(pp)}</b> <span class="src">vs 12-month avg (estimate)</span></div><div class="fact"><span>Weather</span><b>${s.t!=null?Math.round(s.t)+'°C · '+Math.round(s.rain)+'% rain':'—'}</b> <span class="src">${s.wsrc}</span></div></div>
-      ${s.fests.length||s.hols.length?`<div class="chips">${s.fests.map(f=>`<span class="chip">🎉 ${esc(f.name)}</span>`).join('')}${s.hols.map(h=>`<span class="chip hol">🏛 ${esc(h.name)}</span>`).join('')}</div>`:''}
-      ${isPick?'':`<div class="lead">${esc(lead(s))}</div>`}<ul class="why">${why(s).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="links"><a class="link" href="${esc(book)}" target="_blank" rel="noopener" data-out="hotels">Hotel prices ↗</a>${fl?`<a class="link fl" href="${esc(fl)}" target="_blank" rel="noopener" data-out="flights">Flights from ${esc(origin)} ↗</a>`:`<span class="hint">${esc(ctx.origin.msg)}</span>`}</div>
-      <p class="hint" style="font-size:11px">${esc(c.flightNote)}</p></article>`}
-  function showDetail(d){pick=d;document.querySelectorAll('.day.pick').forEach(e=>e.classList.remove('pick'));const el=document.querySelector(`.day[data-date="${d}"]`);if(el)el.classList.add('pick');
-    const s=stay(ctx,d,ctx.inp.nights);$('detail').innerHTML=stayCard(s,0,true).replace('<article class="card rec','<article class="rec').replace(/^/,'');}
+    add(p.weekend,'weekend nights');add(p.fest,s.fests.map(f=>f.name).join(', ')||'festivals');add(p.hol,s.hols.map(h=>h.name).join(', ')||'holidays');add(p.permit,'NYC event permits');
+    if(out.length===1)out.push('no festivals or holidays');
+    return `${out.join(' · ')} = ${Math.round(s.crowd)}/100`}
+  const wx=s=>s.t!=null?`${Math.round(s.t)}°C · rain ${Math.round(s.rain)}%`:'—';
 
-  // ---------- Events ----------
-  $('form').addEventListener('submit',e=>{e.preventDefault();run()});
-  ['city','month','nights','priority'].forEach(id=>$(id).addEventListener('change',run));
-  $('origin').addEventListener('change',()=>{if(ctx){ctx.inp=inputs();render()}});
-  $('bars').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(!b)return;$('month').value=b.dataset.month;run()});
-  $('cal').addEventListener('click',e=>{const b=e.target.closest('.day[data-date]');if(!b||b.disabled)return;showDetail(b.dataset.date);if(innerWidth<980)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
-  document.addEventListener('click',e=>{const a=e.target.closest('a[data-out]');if(a&&ctx)track('outbound_click',{type:a.dataset.out,city:ctx.city.name})});
-  run();
+  // ---------- Better dates ----------
+  function alternatives(x,i,mine){const n=nightsBetween(i.checkin,i.checkout),flex=i.flex,cands=[];
+    for(let k=-flex;k<=flex;k++){if(!k)continue;const d=shift(i.checkin,k);if(d<=TODAY)continue;cands.push(price(x,i,d,n,i.fc,i.hs))}
+    if(!cands.length)return {cands,best:null,cheap:null,combo:null};
+    const all=[mine,...cands],ts=all.map(p=>p.total),tmin=Math.min(...ts),tmax=Math.max(...ts),W=TYPES[i.tt].w;
+    for(const p of all){const ps=tmax>tmin?100*(tmax-p.total)/(tmax-tmin):70;
+      p.score=Math.round((W.c||0)*(100-p.st.crowd)+(W.p||0)*ps+(W.w||0)*p.st.comfort+(W.f||0)*(p.st.fests.length?100:0)+(W.wk||0)*p.weekendShare*100)}
+    const gap=Math.max(3,Math.floor(n/2)+1),far=(a,b)=>Math.abs(nightsBetween(a.start,b.start))>=gap;
+    const byScore=[...cands].sort((a,b)=>b.score-a.score),best=byScore[0];
+    const byCost=[...cands].sort((a,b)=>a.total-b.total),bestIsCheapest=best.total<=byCost[0].total+.5,cheap=byCost.find(p=>p!==best&&far(p,best))||null;
+    let combo=null;const base=cheap&&cheap.total<best.total?cheap:best;
+    if(i.hs>3)combo={...price(x,i,base.start,n,i.fc,i.hs-1),change:`${STARS[i.hs-1]} hotel instead of ${STARS[i.hs]}`,keep:`Keeps ${CLASSES[i.fc].label.toLowerCase()} class`};
+    else if(i.fc!=='economy'){const order=Object.keys(CLASSES),lower=order[order.indexOf(i.fc)-1];combo={...price(x,i,base.start,n,lower,i.hs),change:`${CLASSES[lower].label} instead of ${CLASSES[i.fc].label.toLowerCase()}`,keep:`Keeps the ${STARS[i.hs]} hotel`}}
+    return {cands,best,cheap,combo,bestIsCheapest}}
+  function whyAlt(a,mine,i){const out=[];const avoided=mine.st.fests.filter(f=>!a.st.fests.some(g=>g.name===f.name)).map(f=>f.name),caught=a.st.fests.map(f=>f.name),
+      holAv=mine.st.hols.filter(h=>!a.st.hols.some(g=>g.name===h.name)).map(h=>h.name);
+    if(i.tt==='festival'&&caught.length)out.push(`Lets you catch ${caught.join(' and ')}.`);
+    else if(avoided.length||holAv.length)out.push(`Avoids ${[...avoided,...holAv].join(' and ')}.`);
+    if(i.tt==='nightlife'&&a.weekendShare>mine.weekendShare)out.push('More weekend nights.');
+    const dc=Math.round(mine.st.crowd-a.st.crowd);if(dc>=5)out.push(`${dc} points quieter.`);else if(dc<=-5)out.push(`${-dc} points busier.`);
+    if(a.st.rain!=null&&mine.st.rain!=null&&mine.st.rain-a.st.rain>=8)out.push('Drier on average.');
+    if(!out.length)out.push(crowdWhy(a.st,D.x).split(' = ')[0]+'.');
+    return out.join(' ')}
+
+  // ---------- Rendering ----------
+  function showStep(step){for(const s of ['search','trip','dates'])$('step-'+s).hidden=s!==step;
+    const has=!!D,order=['search','trip','dates'];
+    order.forEach((s,k)=>{const a=$('nav-'+s);a.className=s===step?'cur':(k<order.indexOf(step)?'done':'');if(!has&&s!=='search')a.classList.add('off');a.querySelector('i').textContent=(k<order.indexOf(step))?'✓':String(k+1);if(s===step)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+    window.scrollTo({top:0,behavior:'instant'})}
+  function summary(i){const n=nightsBetween(i.checkin,i.checkout);return `<strong style="color:var(--ink)">${esc(CITIES[i.dest].name)}</strong> · ${fmt(i.checkin,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(i.checkout,{weekday:'short',month:'short',day:'numeric',year:'numeric'})} · ${n} night${n>1?'s':''} · ${esc(TYPES[i.tt].label)} trip · ${esc(CLASSES[i.fc].label)} · ${STARS[i.hs]} hotel · ${i.travelers} adult${i.travelers>1?'s':''}${D&&D.mine.code?' · from '+esc(D.mine.code):''}`}
+  function links(p,i){const c=CITIES[i.dest];const book='https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:c.booking,checkin:p.start,checkout:p.end,group_adults:String(i.travelers),no_rooms:String(Math.ceil(i.travelers/2)),nflt:'class='+p.hs});
+    const fl=p.code?'https://www.google.com/travel/flights?'+new URLSearchParams({q:`Flights from ${p.code} to ${c.airport} on ${p.start} through ${p.end} ${CLASSES[p.fc].q} ${i.travelers} passengers`}):null;return {book,fl}}
+
+  function renderTrip(){const i=inp,x=D.x,p=D.mine,c=x.city,diff=p.total/p.usual-1,o=resolveOrigin(i.origin,i.dest);
+    $('tripSummary').innerHTML=summary(i);
+    const verdict=Math.abs(diff)<.03?['even','About usual for these classes']:diff>0?['up',`${Math.round(diff*100)}% above usual for these classes`]:['down',`${Math.round(-diff*100)}% below usual for these classes`];
+    const rows=breakdown(p,x),maxAbs=Math.max(1,...rows.map(r=>Math.abs(r.v)));
+    const brows=rows.map(r=>`<div class="brow"><div class="l"><b>${esc(r.label)}</b><span>${esc(r.detail)}</span></div><div class="track"><div style="width:${Math.max(3,Math.round(Math.abs(r.v)/maxAbs*100))}%;background:${r.v>0?'var(--bar)':'var(--bar-neg)'}"></div></div><span class="amt">${signed(r.v)}</span></div>`).join('');
+    const lvl=level(p.st.crowd),fCount=p.st.fests.length,hCount=p.st.hols.length;
+    const dayCells=p.st.days.map(d=>`<div class="day ${lvBox(d.crowd)}"><span class="d1">${fmt(d.date,{weekday:'short',month:'short',day:'numeric'})}</span><span class="d2">${d.w?Math.round(d.w.t)+'°':'—'}</span><span class="d3">${level(d.crowd).label} · ${Math.round(d.crowd)}</span><span class="d4">${esc([...d.fests.map(f=>f.name),...d.hols.map(h=>h.name)].join(', ')||((dow(d.date)===5||dow(d.date)===6)?'Weekend night':''))}</span></div>`).join('');
+    // class grid
+    const order=Object.keys(CLASSES);let grid='<div class="h"></div>'+[3,4,5].map(h=>`<div class="h">${STARS[h]} hotel</div>`).join('');
+    const combos={};for(const fc of order){grid+=`<div class="r"><b>${esc(CLASSES[fc].label)}</b><span>${p.hasFlight?money(price(x,i,p.start,p.nights,fc,i.hs).flight)+' for '+i.travelers:'add your airport'}</span></div>`;
+      for(const h of [3,4,5]){const q=fc===i.fc&&h===i.hs?p:price(x,i,p.start,p.nights,fc,h);combos[fc+h]=q;const d=p.total-q.total;
+        grid+=fc===i.fc&&h===i.hs?`<div class="mine"><b>${money(q.total)}</b><span>Your pick</span></div>`:`<div class="${d>0?'save':'more'}"><b>${money(q.total)}</b><span>${d>0?'save '+money(d):money(-d)+' more'}</span></div>`}}
+    // quick saves
+    const qs=[];const li=order.indexOf(i.fc);
+    if(li>0&&p.hasFlight){const q=combos[order[li-1]+i.hs];qs.push([`${CLASSES[order[li-1]].label}, same hotel`,p.total-q.total])}
+    if(i.hs>3){const q=combos[i.fc+(i.hs-1)];qs.push([`${STARS[i.hs-1]} hotel, same flights`,p.total-q.total])}
+    const A=D.alts,bestSave=A.cands.length?Math.max(...A.cands.map(a=>p.total-a.total)):0;
+    if(A.cands.length&&bestSave>0)qs.push(['Other dates, same classes',bestSave,'up to ']);
+    const L=links(p,i);
+    let teaser;if(A.best&&p.total-A.best.total>0)teaser=`Moving to ${fmt(A.best.start)}–${fmt(A.best.end)} saves about ${money(p.total-A.best.total)}${A.best.st.crowd<p.st.crowd-4?' and avoids some of the crowds':''}.`;
+    else if(A.best)teaser='Your dates are already among the best value in your range. See how they compare.';
+    else teaser=i.flex?'No other start dates are available in your range.':'You chose exact dates. Widen your flexibility to compare other dates.';
+    $('tripBody').innerHTML=`${x.problems.length?`<p class="note" style="margin:0 0 20px">Some live data couldn't be loaded (${esc(x.problems.join(', '))}). Those parts use estimates.</p>`:''}
+    <div class="layout"><div class="maincol">
+      <section class="card stack g16" aria-label="Price verdict">
+        <div class="verdict"><div class="stack g8"><p class="sub">Estimated total for ${i.travelers} traveler${i.travelers>1?'s':''}</p><p class="big">${money(p.total)}</p>
+          <p class="sub">${p.hasFlight?'Flights '+money(p.flight)+' · ':''}Hotel ${money(p.hotel)} (${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''}) · estimate, not a quote</p></div>
+          <div class="stack g8" style="align-items:flex-end"><span class="vpill ${verdict[0]}">${verdict[1]}</span><span class="sub">Usual for ${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]}: about ${money(p.usual)}</span></div></div>
+        ${!p.hasFlight?`<p class="note" style="margin:0">${esc(o.msg||'Add the airport you fly from to include flights.')} The total covers the hotel only.</p>`:''}
+        <div class="tiles"><div class="tile ${lvBox(p.st.crowd)}"><span>Crowds</span><b>${lvl.label} · ${Math.round(p.st.crowd)}/100</b></div><div class="tile neutral"><span>Weather</span><b>${wx(p.st)}</b></div><div class="tile ${fCount||hCount?'lv-m':'neutral'}"><span>What's on</span><b>${fCount} festival${fCount===1?'':'s'} · ${hCount} holiday${hCount===1?'':'s'}</b></div></div>
+      </section>
+      <section class="card stack g12" aria-labelledby="why-h"><h2 id="why-h">${diff>=0?'Why it costs more':'Why it costs less'}</h2><p class="sub">How your dates move the usual price</p>
+        <div class="brow"><div class="l"><b>Usual price</b><span>${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]} hotel, average dates</span></div><div class="track"><div style="width:100%;background:#B8C2CF"></div></div><span class="amt">${money(p.usual)}</span></div>
+        ${brows||'<p class="sub">Nothing special changes the price on these dates.</p>'}
+        <div class="brow btotal"><b>Your estimated total</b><span></span><span class="amt" style="font-size:18px">${money(p.total)}</span></div></section>
+      <section class="card stack g16" aria-labelledby="crowd-h"><h2 id="crowd-h">Crowds and weather during your stay</h2>
+        <div class="whyline ${lvBox(p.st.crowd)}"><strong>Why ${lvl.label.toLowerCase()}:</strong> ${esc(crowdWhy(p.st,x))}${c.notes[+p.start.slice(5,7)-1]?'. '+esc(c.notes[+p.start.slice(5,7)-1]):''}</div>
+        <div class="days">${dayCells}</div>
+        <p class="foot">Weather: ${p.st.wsrc==='forecast'?'forecast for the next 16 days':'10-year average for these dates'}. Crowd level: EventStay estimate (0–100).</p></section>
+      <section class="card stack g12" aria-labelledby="class-h"><h2 id="class-h">Same dates, different class</h2><p class="sub">Total for ${i.travelers} traveler${i.travelers>1?'s':''}, and the difference from your pick</p>
+        <div class="scroll"><div class="cgrid">${grid}</div></div></section>
+    </div>
+    <aside class="side" aria-label="Next steps">
+      <section class="teaser"><p class="k">Could you pay less?</p><p class="t">${esc(teaser)}</p><a class="btn2" href="#dates">See better dates →</a></section>
+      ${qs.length?`<section class="card stack" style="padding:20px;gap:4px"><p style="margin:0 0 8px;font-weight:700">Quick ways to save</p>${qs.map(q=>`<div class="qs"><span>${esc(q[0])}</span><b>${q[2]||''}−${money(q[1])}</b></div>`).join('')}</section>`:''}
+      <section class="card stack g8" style="padding:20px"><p style="margin:0;font-weight:700">Check live prices</p>
+        ${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:`<p class="sub">${esc(o.msg||'')}</p>`}
+        <a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">${STARS[i.hs]} hotels in ${esc(c.name)} <span aria-hidden="true">↗</span></a>
+        <p class="foot">Opens with your dates and travelers filled in. ${esc(c.flightNote)}</p></section>
+    </aside></div>`}
+
+  function renderDates(){const i=inp,x=D.x,mine=D.mine,A=D.alts,n=mine.nights;
+    $('yourBar').innerHTML=`<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B9C8FF">Your dates</span><strong>${fmt(mine.start,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(mine.end,{weekday:'short',month:'short',day:'numeric'})}</strong><span>${money(mine.total)}</span><span class="chip ${lvBox(mine.st.crowd)}">${level(mine.st.crowd).label} · ${Math.round(mine.st.crowd)}</span><span>${wx(mine.st)}</span><a href="#trip">Back to your trip</a>`;
+    const head=`<section class="stack g8" style="margin-bottom:24px"><h1 style="font-size:34px">Better dates for your ${esc(x.city.name)} trip</h1><p class="sub" style="font-size:16px">Ranked for a ${esc(TYPES[i.tt].label.toLowerCase())} trip (${esc(TYPES[i.tt].desc.toLowerCase())}) · within ${esc(FLEX[i.flex].toLowerCase())} of your dates · same ${esc(CLASSES[i.fc].label.toLowerCase())} and ${STARS[i.hs]} hotel unless noted</p></section>`;
+    if(!A.cands.length){$('datesBody').innerHTML=head+`<div class="note">${i.flex?'No other start dates are available in your range.':'You chose exact dates, so there are no other dates to compare.'} <button class="btn2" style="display:inline-flex;margin-left:8px" id="widen" type="button">Look ± 1 week</button></div>`;return}
+    const notes=[];if(i.tt==='festival'&&!A.cands.some(a=>a.st.fests.length)&&!mine.st.fests.length)notes.push(`No listed festivals in ${esc(x.city.name)} within ${esc(FLEX[i.flex].toLowerCase())} of your dates. Showing the best balanced dates instead.`);
+    if(A.best&&A.best.score<=mine.score)notes.push('Your dates already score as well as any other start date in your range for this travel type. The options below show the trade-offs.');
+    const cards=[];
+    if(A.best)cards.push({p:A.best,badge:['b-best',A.bestIsCheapest?'Best overall · cheapest':'Best overall'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`,best:true});
+    if(A.cheap)cards.push({p:A.cheap,badge:['b-cheap',!A.bestIsCheapest?'Cheapest':mine.total>A.cheap.total?'Also cheaper':'Another option'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`});
+    if(A.combo)cards.push({p:A.combo,badge:['b-combo','Biggest saving'],what:A.combo.change,keep:A.combo.keep,combo:true});
+    D.cards=cards;
+    const card=(k,o)=>{const p=o.p,sv=mine.total-p.total;return `<article class="opt-card${o.best?' best':''}"><span class="badge ${o.badge[0]}">${o.badge[1]}</span>
+      <div class="stack" style="gap:2px"><h3>${fmt(p.start,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(p.end,{weekday:'short',month:'short',day:'numeric'})}</h3><p class="sub">${esc(o.what)}${o.keep?' · '+esc(o.keep):''}</p></div>
+      <div class="stack" style="gap:2px"><span class="saving${sv<0?' neg':''}">${sv>=0?'Save '+money(sv):money(-sv)+' more'}</span><span class="sub">${money(p.total)} total · estimate</span></div>
+      <div class="stack g8"><div class="kv"><span>Crowds</span><span class="chip ${lvBox(p.st.crowd)}">${level(mine.st.crowd).label} ${Math.round(mine.st.crowd)} → ${level(p.st.crowd).label} ${Math.round(p.st.crowd)}</span></div>
+        <div class="kv"><span>Weather</span><strong>${mine.st.t!=null&&p.st.t!=null?Math.round(mine.st.t)+'° → '+Math.round(p.st.t)+'°C · rain '+Math.round(p.st.rain)+'%':'—'}</strong></div></div>
+      <p class="why"><strong>Why:</strong> ${esc(whyAlt(p,mine,i))}</p>
+      <button class="${o.best?'btn':'btn2'}" type="button" data-choose="${k}" style="width:100%">${o.combo?'Choose this combination':'Choose these dates'}</button></article>`};
+    // calendar
+    const span=Math.max(i.flex,7),from=shift(i.checkin,-span),to=shift(i.checkin,span),startCal=shift(from,-((dow(from)+6)%7)),endCal=shift(to,6-((dow(to)+6)%7));
+    const yours=new Set(),rec=new Set();for(let k=0;k<n;k++){yours.add(shift(mine.start,k));if(A.best)rec.add(shift(A.best.start,k))}
+    let cal=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="wd">${w}</div>`).join('');
+    for(let d=startCal;d<=endCal;d=shift(d,1)){const inR=d>=from&&d<=to&&d>TODAY,info=dayInfo(x,d),tag=[...info.fests.map(f=>f.name),...info.hols.map(h=>h.name)][0]||'';
+      const cls=!inR?'out':lvBox(info.crowd)+(yours.has(d)?' you':rec.has(d)?' rec':'');
+      cal+=inR?`<button type="button" class="cday ${cls}" data-day="${d}" aria-label="Start on ${fmt(d,{weekday:'long',month:'long',day:'numeric'})}: ${level(info.crowd).label}${info.w?', '+Math.round(info.w.t)+'°C':''}${tag?', '+esc(tag):''}"><b>${+d.slice(8)===1||d===startCal?fmt(d):+d.slice(8)}</b><span>${info.w?Math.round(info.w.t)+'°':''}</span><small>${esc(tag.length>16?tag.slice(0,15)+'…':tag)}</small></button>`:`<div class="cday out"><b>${+d.slice(8)}</b></div>`}
+    const cols=[{h:`Your dates · ${fmt(mine.start)}–${fmt(mine.end)}`,p:mine,mine:true},...cards.map(o=>({h:`${o.badge[1]} · ${fmt(o.p.start)}–${fmt(o.p.end)}${o.combo?' · '+STARS[o.p.hs]:''}`,p:o.p,hl:o.best}))];
+    const row=(label,fn)=>`<tr><th scope="row">${label}</th>${cols.map(c=>`<td${c.hl?' class="hl"':''}>${fn(c)}</td>`).join('')}</tr>`;
+    const table=`<table class="cmp"><thead><tr><th scope="col"></th>${cols.map(c=>`<th scope="col"${c.hl?' style="color:var(--accent-d)"':''}>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>
+      ${row(`Total for ${i.travelers}`,c=>money(c.p.total)+(c.mine?'':` · ${mine.total-c.p.total>=0?'save '+money(mine.total-c.p.total):money(c.p.total-mine.total)+' more'}`))}
+      ${row('Crowds',c=>`${level(c.p.st.crowd).label} · ${Math.round(c.p.st.crowd)}`)}
+      ${row('Weather',c=>wx(c.p.st))}
+      ${row('Festivals and holidays',c=>esc([...c.p.st.fests.map(f=>f.name),...c.p.st.hols.map(h=>h.name)].join(' · ')||'None'))}
+      ${row('Flight · hotel',c=>`${esc(CLASSES[c.p.fc].label)} · ${STARS[c.p.hs]}`)}</tbody></table>`;
+    $('datesBody').innerHTML=head+(notes.length?`<div class="stack g8" style="margin-bottom:20px">${notes.map(t=>`<p class="note" style="margin:0">${t}</p>`).join('')}</div>`:'')+
+      `<section class="opts" aria-label="Recommended dates">${cards.map((o,k)=>card(k,o)).join('')}</section>
+      <section class="card stack g16" style="margin-top:28px" aria-labelledby="cal-h"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div class="stack" style="gap:4px"><h2 id="cal-h">Crowd calendar · ${fmt(from)} – ${fmt(to)}</h2><p class="sub">Tap a day to start a ${n}-night trip there. Temperatures are ${x.forecast?'forecasts or ':''}10-year averages.</p></div>
+        <div class="legend"><span><i class="lv-q"></i>Quiet</span><span><i class="lv-m"></i>Moderate</span><span><i class="lv-b"></i>Busy</span><span><i class="lv-v"></i>Very busy</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>Your dates</span><span><i style="box-shadow:inset 0 0 0 2px var(--q-fg)"></i>Best overall</span></div></div>
+        <div class="cal">${cal}</div></section>
+      <section class="card stack g12" style="margin-top:28px" aria-labelledby="cmp-h"><h2 id="cmp-h">Side by side</h2><div class="scroll">${table}</div><p class="foot">All prices are EventStay estimates for ${i.travelers} traveler${i.travelers>1?'s':''}. Check live prices before booking.</p></section>`}
+
+  // ---------- Flow ----------
+  async function search(i,goTo){originMsg();const err=validate(i);if(err){$('formMsg').textContent=err;$('formMsg').className='msg';if(location.hash&&location.hash!=='#search')history.replaceState(null,'','#search');showStep('search');$('formMsg').scrollIntoView({block:'center'});return false}
+    const my=++runId;$('go').disabled=true;$('go').textContent='Loading live data…';$('formMsg').className='msg ok';$('formMsg').textContent=`Loading weather and holidays${i.dest==='new-york'?' and NYC event permits':''} for ${CITIES[i.dest].name}…`;
+    try{const x=await load(i);if(my!==runId)return false;inp=i;const n=nightsBetween(i.checkin,i.checkout),mine=price(x,i,i.checkin,n,i.fc,i.hs);
+      D={x,mine,alts:null};D.alts=alternatives(x,i,mine);toURL(i);
+      $('formMsg').textContent='Prices are estimates until live flight and hotel prices are connected.';
+      track('trip_search',{city:x.city.name,nights:n,flight_class:i.fc,hotel_stars:i.hs,travel_type:i.tt,flex:i.flex});
+      renderTrip();renderDates();if(goTo){if(location.hash==='#'+goTo)showStep(goTo);else location.hash=goTo}return true}
+    catch(e){console.error(e);$('formMsg').className='msg';$('formMsg').textContent='Something went wrong loading data. Try again.';return false}
+    finally{if(my===runId){$('go').disabled=false;$('go').textContent='See my trip →'}}}
+  function originMsg(){const o=resolveOrigin($('origin').value,$('dest').value),m=$('originMsg');m.hidden=!o.msg;m.textContent=o.msg||'';m.className='msg'+(o.ok?' ok':'')}
+  function route(){const h=(location.hash||'#search').slice(1);
+    if((h==='trip'||h==='dates')&&!D){const i=fromURL();if(!validate(i)){fillForm(i);originMsg();search(i,h)}else{location.hash='search'}return}
+    if(h==='dates')track('view_better_dates',{city:inp&&CITIES[inp.dest].name});
+    showStep(['search','trip','dates'].includes(h)?h:'search')}
+  $('form').addEventListener('submit',e=>{e.preventDefault();search(readForm(),'trip')});
+  $('origin').addEventListener('input',originMsg);$('dest').addEventListener('change',originMsg);
+  $('checkin').addEventListener('change',()=>{const ci=$('checkin').value,co=$('checkout').value;if(ci&&(!co||co<=ci))$('checkout').value=shift(ci,inp?nightsBetween(inp.checkin,inp.checkout):5)});
+  $('datesBody').addEventListener('click',e=>{const b=e.target.closest('[data-choose]'),d=e.target.closest('[data-day]'),w=e.target.closest('#widen');
+    if(w){const i={...inp,flex:7};fillForm(i);search(i,'dates');return}
+    let i=null;if(b){const o=D.cards[+b.dataset.choose],p=o.p;i={...inp,checkin:p.start,checkout:p.end,fc:p.fc,hs:p.hs};track('choose_alternative',{kind:o.badge[1],saving:Math.round(D.mine.total-p.total)})}
+    if(d){const n=nightsBetween(inp.checkin,inp.checkout);i={...inp,checkin:d.dataset.day,checkout:shift(d.dataset.day,n)};track('choose_calendar_day',{})}
+    if(i){fillForm(i);search(i,'trip')}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-out]');if(a&&inp)track('outbound_click',{type:a.dataset.out,city:CITIES[inp.dest].name})});
+  window.addEventListener('hashchange',route);
+  $('airports').innerHTML=Object.entries(AIRPORTS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('checkin').min=shift(TODAY,1);$('checkout').min=shift(TODAY,2);
+  fillForm(fromURL());originMsg();route();
   </script>
 </body>
 </html>
