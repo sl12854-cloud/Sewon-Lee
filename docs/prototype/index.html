@@ -102,7 +102,7 @@
     .day{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
     .day .d1{font-size:13px;font-weight:600}.day .d2{font-size:20px;font-weight:700}.day .d3{font-size:12px;font-weight:600}.day .d4{font-size:12px}
     .scroll{overflow-x:auto}
-    .cgrid{min-width:560px;display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:8px}
+    .cgrid{min-width:760px;display:grid;grid-template-columns:160px repeat(5,minmax(0,1fr));gap:8px}
     .cgrid>div{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;text-align:center}
     .cgrid .h{background:transparent;font-size:13px;font-weight:600;color:var(--ink2);padding:6px}
     .cgrid .r{background:var(--bg);text-align:left;justify-content:center}
@@ -158,8 +158,17 @@
     .quick button:hover{background:var(--accent-bg)}.quick button[disabled]{opacity:.5;cursor:default}
     .demo{font-size:12px;font-weight:700;color:#7A5600;background:#FFF4D1;border-radius:6px;padding:3px 8px}
     @media print{header.top,.side .bot-card,.disc,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+    .checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:99px;background:#fff;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);cursor:pointer}
+    .checks input{width:18px;height:18px;accent-color:var(--accent)}.checks label:has(input:checked){border-color:var(--accent);background:var(--accent-bg);color:var(--accent-d);font-weight:600}
+    .opts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .prop{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}.prop b{font-size:15px}.prop p{margin:0;font-size:13px;color:var(--muted)}.prop .pr{font-size:18px;font-weight:700;color:var(--ink)}
+    .leg{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line2)}.leg:first-of-type{border-top:0}.leg b{font-size:15px}.leg p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+    .dur{display:grid;grid-template-columns:110px minmax(0,1fr) 110px 110px 90px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line2);font-size:14px}
+    .dur.cur{background:var(--accent-bg);border-radius:10px;padding:10px 10px;border-top-color:transparent}.dur .track div{background:var(--accent)}.dur .best{color:var(--q-fg);font-weight:700;font-size:12px}
+    .dur button{min-height:36px;border-radius:10px;border:1px solid var(--field);background:#fff;font-weight:600;font-size:13px}
+    .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.pick h3{margin:0 0 6px;font-size:15px}.pick ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.pick li{font-size:14px}.pick li span{display:block;font-size:12px;color:var(--muted)}
     [hidden]{display:none!important}
-    @media(max-width:720px){.iday{grid-template-columns:1fr;gap:6px}.ev{flex-wrap:wrap}.ev .when{min-width:0;width:100%}.wrap{padding-left:16px;padding-right:16px}main.wrap{padding-top:28px}.card{padding:20px}.tiles{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,1fr) 90px}.brow .track{grid-column:1/-1;grid-row:2}.big{font-size:36px}.steps{gap:12px}.tag{display:none}.cday{min-height:54px;padding:6px}.cday span,.cday small{display:none}.cal{gap:4px}.dark a{margin-left:0}}
+    @media(max-width:720px){.dur{grid-template-columns:1fr 1fr;row-gap:4px}.dur .track{grid-column:1/-1}.iday{grid-template-columns:1fr;gap:6px}.ev{flex-wrap:wrap}.ev .when{min-width:0;width:100%}.wrap{padding-left:16px;padding-right:16px}main.wrap{padding-top:28px}.card{padding:20px}.tiles{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,1fr) 90px}.brow .track{grid-column:1/-1;grid-row:2}.big{font-size:36px}.steps{gap:12px}.tag{display:none}.cday{min-height:54px;padding:6px}.cday span,.cday small{display:none}.cal{gap:4px}.dark a{margin-left:0}}
   </style>
 </head>
 <body>
@@ -193,8 +202,9 @@
         <p class="msg" id="originMsg" aria-live="polite" hidden></p>
         <div class="grid5" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
           <fieldset><legend>Flight class</legend><div class="seg" id="fcGroup"></div></fieldset>
-          <fieldset><legend>Hotel</legend><div class="seg" id="hsGroup"></div></fieldset>
+          <fieldset><legend>Where to stay <span>Hotels or homes (Airbnb-style)</span></legend><div class="seg" id="hsGroup"></div></fieldset>
         </div>
+        <fieldset><legend>What do you enjoy? <span>We'll suggest places and fill your free days</span></legend><div class="checks" id="itGroup"></div></fieldset>
         <fieldset><legend>Travel type <span>Changes which dates we recommend</span></legend><div class="types" id="ttGroup"></div></fieldset>
         <fieldset><legend>How flexible are your dates? <span>We'll look for better dates in this range</span></legend><div class="pills" id="flexGroup"></div></fieldset>
         <div class="formfoot">
@@ -388,7 +398,63 @@
 
   // ---------- Trip options ----------
   const CLASSES={economy:{label:'Economy',mult:1,q:'economy'},premium:{label:'Premium economy',mult:1.8,q:'premium economy'},business:{label:'Business',mult:4.5,q:'business class'},first:{label:'First',mult:7.5,q:'first class'}};
-  const STARS={3:'3-star',4:'4-star',5:'5-star'};
+  const STARS={3:'3-star',4:'4-star',5:'5-star',room:'Private room',home:'Entire home'};
+  const isHotel=h=>h===3||h===4||h===5;
+  const stayName=h=>isHotel(h)?STARS[h]+' hotel':h==='room'?'private room in a home':'entire home';
+  const aStay=h=>(isHotel(h)?'a ':h==='room'?'a ':'an ')+stayName(h);
+  const parseStay=v=>v==='room'||v==='home'?v:(+v===3||+v===4||+v===5?+v:4);
+  // Airbnb-style homes (Airbnb has no public API): typical nightly rate on an average date, plus a one-time cleaning fee per unit. EventStay estimates.
+  const HOME_BASE={'seoul':{room:55,home:120},'ibiza':{room:110,home:280},'new-york':{room:120,home:250},'las-vegas':{room:75,home:180}};
+  const HOME_FEE={room:25,home:80};
+  const units=(h,n)=>h==='home'?Math.ceil(n/4):Math.ceil(n/2);
+  const unitWord=(h,u)=>h==='home'?(u>1?u+' homes':'1 home'):(u>1?u+' rooms':'1 room');
+  // Example properties by city and star level. Ratings, prices and availability change; the page labels them as examples to check.
+  const HOTELS={
+    'seoul':{3:[['ibis Styles Ambassador Seoul Myeongdong','Myeong-dong · walk to shopping streets'],['Shilla Stay Gwanghwamun','Gwanghwamun · near Gyeongbokgung Palace']],
+      4:[['L7 Myeongdong by Lotte','Myeong-dong · rooftop bar'],['Shilla Stay Mapo','Mapo · close to Hongdae nightlife']],
+      5:[['Lotte Hotel Seoul','Euljiro · next to Myeong-dong'],['The Shilla Seoul','Jangchung-dong · gardens and spa'],['Four Seasons Hotel Seoul','Gwanghwamun · central']]},
+    'ibiza':{3:[['A 3-star hostal in Ibiza Town','Vara de Rey · walk to the old town']],
+      4:[['Ocean Drive Ibiza','Marina Botafoch · harbour views'],['A 4-star hotel in Playa d\'en Bossa','Beach strip · near the clubs']],
+      5:[['ME Ibiza','Santa Eulària · rooftop pool'],['Nobu Hotel Ibiza Bay','Talamanca Bay · on the beach']]},
+    'new-york':{3:[['Pod Times Square','Midtown West · compact rooms'],['Moxy NYC Times Square','Midtown · rooftop bar']],
+      4:[['citizenM New York Times Square','Theater District'],['Arlo SoHo','SoHo · shops and cafés nearby']],
+      5:[['The Plaza','Fifth Avenue · Central Park'],['The Peninsula New York','Fifth Avenue · Midtown']]},
+    'las-vegas':{3:[['The LINQ Hotel','Center Strip · High Roller'],['Flamingo Las Vegas','Center Strip · pool and gardens']],
+      4:[['Park MGM','South Strip · quieter, no smoking'],['Caesars Palace','Center Strip · Forum Shops']],
+      5:[['Bellagio','Center Strip · fountains'],['Wynn Las Vegas','North Strip · spa and golf']]}};
+  const HOMES={'seoul':{room:'Private room in a Hongdae or Seongsu apartment',home:'Entire apartment in Mapo or Seongsu (sleeps up to 4)'},
+    'ibiza':{room:'Private room in an Ibiza Town flat',home:'Entire villa or apartment near Santa Eulària or San Antonio (sleeps up to 4)'},
+    'new-york':{room:'Private room in Brooklyn or Queens',home:'Entire apartment in Brooklyn (sleeps up to 4)'},
+    'las-vegas':{room:'Private room off the Strip',home:'Entire house or condo off the Strip (sleeps up to 4)'}};
+  // Airlines that typically fly each route (examples; schedules and partners change).
+  const REG={US:['JFK','EWR','LGA','NYC','LAX','SFO','ORD','CHI','BOS','MIA','SEA','ATL','DFW','IAD','WAS','LAS'],CA:['YYZ'],UK:['LHR','LGW','LON'],ES:['MAD','BCN','PMI','IBZ'],EU:['CDG','PAR','AMS','FRA','MUC','FCO','MXP','ZRH'],KR:['ICN','GMP','SEL','PUS','CJU'],ASIA:['NRT','HND','TYO','KIX','PVG','PEK','HKG','TPE','BKK','SIN'],ME:['DXB','IST'],OC:['SYD']};
+  const regionOf=code=>Object.keys(REG).find(r=>REG[r].includes(code))||'OTHER';
+  function carriers(code,dest){const r=regionOf(code);
+    const T={
+      'seoul':{US:['Korean Air · Asiana Airlines · Delta','nonstop from major hubs'],CA:['Korean Air · Air Canada','nonstop'],KR:['Domestic: Korean Air · Jeju Air','short hop'],ASIA:['Korean Air · Asiana Airlines','nonstop'],UK:['Korean Air · British Airways','nonstop or 1 stop'],EU:['Korean Air · Lufthansa · Air France','nonstop or 1 stop'],ES:['Korean Air · Iberia (seasonal nonstop from Madrid)','nonstop or 1 stop'],ME:['Emirates · Turkish Airlines','nonstop'],OC:['Korean Air · Qantas','nonstop'],OTHER:['Korean Air and partners','1 stop']},
+      'ibiza':{UK:['British Airways · easyJet · Jet2','nonstop, mostly seasonal'],ES:['Iberia · Vueling · Air Europa','nonstop'],EU:['Vueling · easyJet · Ryanair','nonstop, mostly seasonal'],US:['Iberia via Madrid · Vueling via Barcelona','1 stop'],OTHER:['Iberia via Madrid · Vueling via Barcelona','1 or 2 stops']},
+      'new-york':{US:['Delta · JetBlue · American · United','nonstop'],CA:['Air Canada · Delta','nonstop'],KR:['Korean Air · Asiana Airlines · Delta','nonstop'],ASIA:['Japan Airlines · ANA · Cathay Pacific · Singapore Airlines','nonstop or 1 stop'],UK:['British Airways · Virgin Atlantic · Delta','nonstop'],EU:['Air France · Lufthansa · KLM · Delta','nonstop'],ES:['Iberia · Delta','nonstop'],ME:['Emirates · Turkish Airlines','nonstop'],OTHER:['Major international airlines','1 stop']},
+      'las-vegas':{US:['Southwest · Delta · American · JetBlue','nonstop from most cities'],CA:['Air Canada · WestJet','nonstop'],KR:['Korean Air','nonstop'],UK:['British Airways · Virgin Atlantic','nonstop'],ASIA:['Japan Airlines or Korean Air with a US connection','1 stop'],EU:['Condor · Edelweiss (seasonal) or via a US hub','nonstop or 1 stop'],ES:['Iberia or Delta via a US hub','1 stop'],OTHER:['Major airlines via a US hub','1 stop']}};
+    const t=(T[dest]||{})[r]||(T[dest]||{}).OTHER||['Major airlines','check the live search'];return {airlines:t[0],stops:t[1],first:t[0].split(' · ')[0].replace(/^Domestic: /,'').replace(/ via .*/,'')}}
+  // Well-known places by interest (examples to explore, not endorsements).
+  const INTERESTS={shopping:'Shopping',eating:'Eating',nightlife:'Nightlife and drinks',coffee:'Coffee'};
+  const PICKS={
+    'seoul':{shopping:[['Myeong-dong','Cosmetics shops and street food stalls'],['Hongdae','Indie fashion and street performers'],['Garosu-gil, Sinsa','Boutiques and designer stores'],['The Hyundai Seoul','Department store in Yeouido']],
+      eating:[['Gwangjang Market','Bindaetteok and yukhoe at market stalls'],['Mapo galbi alley','Korean barbecue'],['Noryangjin Fish Market','Pick seafood downstairs, eat upstairs']],
+      nightlife:[['Itaewon','International bars and lounges'],['Hongdae','Clubs and live music'],['Euljiro','Retro pubs in old print-shop alleys']],
+      coffee:[['Seongsu-dong','Warehouse cafés and roasters'],['Ikseon-dong','Cafés in hanok alleys'],['Yeonnam-dong','Quiet cafés near Gyeongui Line Forest Park']]},
+    'ibiza':{shopping:[['Las Dalias market','Hippy market in Sant Carles, mainly Saturdays'],['Dalt Vila and Vara de Rey','Old-town boutiques'],['Punta Arabí market','Hippy market in Es Canar, seasonal']],
+      eating:[['Ibiza Town (Vara de Rey)','Tapas and terraces'],['Santa Gertrudis','Village restaurants inland'],['Beach chiringuitos','Seafood by the water, mostly May–October']],
+      nightlife:[['Ibiza Town marina','Bars before the clubs'],['San Antonio sunset strip','Sunset bars on the bay'],['Superclubs (Pacha, Amnesia, Hï)','Mostly late May to mid October']],
+      coffee:[['Santa Gertrudis','Village cafés'],['Ibiza Town','Cafés around Vara de Rey']]},
+    'new-york':{shopping:[['Fifth Avenue','Flagship stores'],['SoHo','Boutiques and brands'],['Williamsburg, Brooklyn','Vintage and independent shops']],
+      eating:[['Chelsea Market','Food hall'],['Chinatown and Flushing','Dumplings and noodles'],['Smorgasburg, Brooklyn','Outdoor food market, weekends in season']],
+      nightlife:[['West Village','Jazz clubs and cocktail bars'],['Lower East Side','Bars and late-night spots'],['Broadway','Shows in the Theater District']],
+      coffee:[['West Village','Neighborhood cafés'],['Williamsburg','Roasters and cafés']]},
+    'las-vegas':{shopping:[['The Forum Shops at Caesars','Mall on the Strip'],['Fashion Show','Large mall on the Strip'],['Las Vegas North Premium Outlets','Outlet shopping']],
+      eating:[['Strip resort restaurants and buffets','Celebrity chefs and buffets'],['Chinatown (Spring Mountain Road)','Asian restaurants off the Strip'],['Arts District','Local restaurants downtown']],
+      nightlife:[['Strip nightclubs and shows','Resort clubs and residencies'],['Fremont Street Experience','Downtown light canopy and bars']],
+      coffee:[['Arts District','Independent cafés'],['Chinatown','Bakeries and tea and coffee shops']]}};
   // Typical nightly rate on an average date (USD, one room), by city and star level. EventStay estimates.
   const HOTEL_BASE={'seoul':{3:90,4:160,5:330},'ibiza':{3:140,4:230,5:420},'new-york':{3:210,4:320,5:600},'las-vegas':{3:90,4:150,5:320}};
   const TYPES={
@@ -412,13 +478,13 @@
   let inp=null,D=null,runId=0;
   function radios(id,name,opts,val,cls){$(id).innerHTML=Object.entries(opts).map(([k,v],i)=>`<input class="opt" type="radio" name="${name}" id="${name}-${k}" value="${k}"${String(k)===String(val)?' checked':''}><label for="${name}-${k}">${cls==='types'?`<b>${esc(v.label)}</b><span>${esc(v.desc)}</span>`:esc(typeof v==='string'?v:v.label)}</label>`).join('')}
   const picked=name=>(document.querySelector(`input[name="${name}"]:checked`)||{}).value;
-  function defaults(){const ci=shift(TODAY,45);return {dest:'seoul',checkin:ci,checkout:shift(ci,5),origin:'JFK',travelers:2,fc:'economy',hs:4,tt:'leisure',flex:7}}
+  function defaults(){const ci=shift(TODAY,45);return {dest:'seoul',checkin:ci,checkout:shift(ci,5),origin:'JFK',travelers:2,fc:'economy',hs:4,tt:'leisure',flex:7,it:['eating','coffee']}}
   function fromURL(){const q=new URLSearchParams(location.search),d=defaults(),g=(k,f)=>q.has(k)?q.get(k):f;
-    return {dest:CITIES[g('d',d.dest)]?g('d',d.dest):d.dest,checkin:g('in',d.checkin),checkout:g('out',d.checkout),origin:g('from',d.origin),travelers:clamp(+g('n',d.travelers)||2,1,6),fc:CLASSES[g('fc',d.fc)]?g('fc',d.fc):d.fc,hs:STARS[g('hs',d.hs)]?+g('hs',d.hs):d.hs,tt:TYPES[g('tt',d.tt)]?g('tt',d.tt):d.tt,flex:FLEX[g('flex',d.flex)]!==undefined?+g('flex',d.flex):d.flex}}
-  function toURL(i){const q=new URLSearchParams({d:i.dest,in:i.checkin,out:i.checkout,from:i.origin,n:i.travelers,fc:i.fc,hs:i.hs,tt:i.tt,flex:i.flex});history.replaceState(null,'','?'+q+location.hash)}
+    return {dest:CITIES[g('d',d.dest)]?g('d',d.dest):d.dest,checkin:g('in',d.checkin),checkout:g('out',d.checkout),origin:g('from',d.origin),travelers:clamp(+g('n',d.travelers)||2,1,6),fc:CLASSES[g('fc',d.fc)]?g('fc',d.fc):d.fc,hs:parseStay(g('hs',d.hs)),it:(g('it',d.it.join(','))||'').split(',').filter(k=>INTERESTS[k]),tt:TYPES[g('tt',d.tt)]?g('tt',d.tt):d.tt,flex:FLEX[g('flex',d.flex)]!==undefined?+g('flex',d.flex):d.flex}}
+  function toURL(i){const q=new URLSearchParams({d:i.dest,in:i.checkin,out:i.checkout,from:i.origin,n:i.travelers,fc:i.fc,hs:i.hs,tt:i.tt,flex:i.flex,it:(i.it||[]).join(',')});history.replaceState(null,'','?'+q+location.hash)}
   function fillForm(i){$('dest').value=i.dest;$('checkin').value=i.checkin;$('checkout').value=i.checkout;$('origin').value=i.origin;$('travelers').value=i.travelers;
-    radios('fcGroup','fc',CLASSES,i.fc);radios('hsGroup','hs',STARS,i.hs);radios('ttGroup','tt',TYPES,i.tt,'types');radios('flexGroup','flex',FLEX,i.flex)}
-  function readForm(){return {dest:$('dest').value,checkin:$('checkin').value,checkout:$('checkout').value,origin:$('origin').value,travelers:+$('travelers').value,fc:picked('fc'),hs:+picked('hs'),tt:picked('tt'),flex:+picked('flex')}}
+    radios('fcGroup','fc',CLASSES,i.fc);radios('hsGroup','hs',STARS,i.hs);const its=i.it||['eating','coffee'];$('itGroup').innerHTML=Object.entries(INTERESTS).map(([k,v])=>`<label><input type="checkbox" name="it" value="${k}"${its.includes(k)?' checked':''}>${esc(v)}</label>`).join('');radios('ttGroup','tt',TYPES,i.tt,'types');radios('flexGroup','flex',FLEX,i.flex)}
+  function readForm(){return {dest:$('dest').value,checkin:$('checkin').value,checkout:$('checkout').value,origin:$('origin').value,travelers:+$('travelers').value,fc:picked('fc'),hs:parseStay(picked('hs')),it:[...document.querySelectorAll('input[name="it"]:checked')].map(e=>e.value),tt:picked('tt'),flex:+picked('flex')}}
   // Honest validation: say what's wrong instead of guessing.
   function validate(i){const re=/^\d{4}-\d{2}-\d{2}$/;
     if(!re.test(i.checkin)||!re.test(i.checkout))return 'Pick a check-in and a check-out date.';
@@ -446,13 +512,13 @@
     const we=c.weekend||{crowd:6,price:.08},wd=dow(s);if(wd===5||wd===6)f.push(['weekend',Math.log(1+we.price)]);
     for(const fe of day.fests)f.push(['fest:'+fe.name,Math.log(1+fe.price)]);
     if(day.hols.length)f.push(['hol:'+day.hols.map(h=>h.name).join(' / '),Math.log(1+c.hol.price)]);return f}
-  function price(x,i,start,nights,fc,hs){const st=stay(x,start,nights),c=x.city,rooms=Math.ceil(i.travelers/2),hb=HOTEL_BASE[x.key][hs];
+  function price(x,i,start,nights,fc,hs){const st=stay(x,start,nights),c=x.city,rooms=units(hs,i.travelers),hb=isHotel(hs)?HOTEL_BASE[x.key][hs]:HOME_BASE[x.key][hs],fee=isHotel(hs)?0:HOME_FEE[hs]*rooms;
     const code=resolveOrigin(i.origin,i.dest).code,fb=code?fareBase(code,c):null,F=fb!=null?fb*CLASSES[fc].mult*i.travelers:0;
-    let hotel=0;const rows={};const ratio=st.days.map(d=>d.price/x.yearMean);
+    let hotel=fee;const rows={};const ratio=st.days.map(d=>d.price/x.yearMean);
     st.days.forEach((d,k)=>{const r=ratio[k];hotel+=hb*rooms*r;const extra=(hb*rooms+F*.5/nights)*(r-1),lr=Math.log(r);
       if(Math.abs(lr)>1e-9)for(const [name,v] of priceFactors(x,d))rows[name]=(rows[name]||0)+extra*v/lr});
-    const flight=F*(1+.5*(avg(ratio)-1)),usual=F+hb*rooms*nights;
-    return {start,end:shift(start,nights),nights,fc,hs,st,flight,hotel,total:flight+hotel,usual,rows,hasFlight:fb!=null,code,
+    const flight=F*(1+.5*(avg(ratio)-1)),usual=F+hb*rooms*nights+fee;
+    return {start,end:shift(start,nights),nights,fc,hs,st,flight,hotel,units:rooms,fee,nightly:hb,total:flight+hotel,usual,rows,hasFlight:fb!=null,code,
       weekendShare:st.days.filter(d=>{const w=dow(d.date);return w===5||w===6}).length/nights}}
   function breakdown(p,x){const out=[];const seasAvg=avg(p.st.days.map(d=>seasonAt(x.city.price,d.date)/x.yearMean));
     const sl=seasAvg>1.15?'Peak season':seasAvg>1.03?'Busier season':seasAvg<.85?'Low season':seasAvg<.97?'Quieter season':'Average season';
@@ -484,8 +550,9 @@
     const byScore=[...cands].sort((a,b)=>b.score-a.score),best=byScore[0];
     const byCost=[...cands].sort((a,b)=>a.total-b.total),bestIsCheapest=best.total<=byCost[0].total+.5,cheap=byCost.find(p=>p!==best&&far(p,best))||null,cheapIsMin=!!cheap&&cheap.total<=byCost[0].total+.5;
     let combo=null;const base=cheap&&cheap.total<best.total?cheap:best;
-    if(i.hs>3)combo={...price(x,i,base.start,n,i.fc,i.hs-1),change:`${STARS[i.hs-1]} hotel instead of ${STARS[i.hs]}`,keep:`Keeps ${CLASSES[i.fc].label.toLowerCase()} class`};
-    else if(i.fc!=='economy'){const order=Object.keys(CLASSES),lower=order[order.indexOf(i.fc)-1];combo={...price(x,i,base.start,n,lower,i.hs),change:`${CLASSES[lower].label} instead of ${CLASSES[i.fc].label.toLowerCase()}`,keep:`Keeps the ${STARS[i.hs]} hotel`}}
+    const cheaperStay=i.hs===5?4:i.hs===4?3:i.hs===3?'room':i.hs==='home'?'room':null;
+    if(cheaperStay&&(isHotel(i.hs)?i.hs>3:true))combo={...price(x,i,base.start,n,i.fc,cheaperStay),change:`${stayName(cheaperStay)[0].toUpperCase()+stayName(cheaperStay).slice(1)} instead of ${stayName(i.hs)}`,keep:`Keeps ${CLASSES[i.fc].label.toLowerCase()} class`};
+    else if(i.fc!=='economy'){const order=Object.keys(CLASSES),lower=order[order.indexOf(i.fc)-1];combo={...price(x,i,base.start,n,lower,i.hs),change:`${CLASSES[lower].label} instead of ${CLASSES[i.fc].label.toLowerCase()}`,keep:`Keeps the ${stayName(i.hs)}`}}
     return {cands,best,cheap,combo,bestIsCheapest,cheapIsMin}}
   function whyAlt(a,mine,i){const out=[];const avoided=mine.st.fests.filter(f=>!a.st.fests.some(g=>g.name===f.name)).map(f=>f.name),caught=a.st.fests.map(f=>f.name),
       holAv=mine.st.hols.filter(h=>!a.st.hols.some(g=>g.name===h.name)).map(h=>h.name);
@@ -523,14 +590,14 @@
   function itinerary(){const i=inp,x=D.x,p=D.mine,c=x.city,seed=hashCode(p.start+i.dest+i.origin);
     const fromLL=p.code?LL[p.code]:null,toLL=LL[c.airport]||[c.lat,c.lon];
     const out=p.code?flightLeg(p.code,c.airport,p.start,fromLL,toLL,CLASSES[p.fc].label,seed):null,back=p.code?flightLeg(c.airport,p.code,p.end,toLL,fromLL,CLASSES[p.fc].label,seed+7):null;
-    const days=[];for(let d=p.start;d<=p.end;d=shift(d,1)){const info=dayInfo(x,d),items=[];
-      if(d===p.start&&out)items.push({ic:'f',k:'✈',t:`Flight ${out.from} → ${out.to} · ${out.flight}`,s:`Departs ${out.dep} · ${out.dur} · ${out.cls} · ${i.travelers} passenger${i.travelers>1?'s':''}`});
-      if(d===p.start)items.push({ic:'h',k:'H',t:`Check in · ${STARS[p.hs]} hotel in ${c.name}`,s:`From 3 PM · ${p.nights} night${p.nights>1?'s':''} · ${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''}`});
+    const days=[],used={};let rr=0;for(let d=p.start;d<=p.end;d=shift(d,1)){const info=dayInfo(x,d),items=[];
+      if(d===p.start&&out)items.push({ic:'f',k:'✈',t:`Flight ${out.from} → ${out.to} · ${carriers(p.code,i.dest).first} (example)`,s:`${carriers(p.code,i.dest).stops} · ${out.dur} · ${out.cls} · ${i.travelers} passenger${i.travelers>1?'s':''} · check the live schedule for times`});
+      if(d===p.start)items.push({ic:'h',k:'H',t:`Check in · ${isHotel(p.hs)?((HOTELS[i.dest][p.hs]||[[stayName(p.hs)]])[0][0]+' (example)'):HOMES[i.dest][p.hs]}`,s:`From 3 PM · ${p.nights} night${p.nights>1?'s':''} · ${unitWord(p.hs,p.units)}`});
       for(const f of info.fests)items.push({ic:'e',k:'★',t:f.name,s:`${f.where}${f.approx?' · typical dates, confirm before you go':''}`});
       for(const h of info.hols)items.push({ic:'e',k:'◆',t:h.name,s:'Public holiday'});
       if(d===p.end)items.push({ic:'h',k:'H',t:'Check out',s:'By 11 AM'});
-      if(d===p.end&&back)items.push({ic:'f',k:'✈',t:`Flight ${back.from} → ${back.to} · ${back.flight}`,s:`Departs ${back.dep} · ${back.dur} · ${back.cls}`});
-      if(d!==p.end&&!info.fests.length&&!(d===p.start))items.push({ic:'w',k:'·',t:'Free day',s:'Explore at your own pace'});
+      if(d===p.end&&back)items.push({ic:'f',k:'✈',t:`Flight ${back.from} → ${back.to} · ${carriers(p.code,i.dest).first} (example)`,s:`${back.dur} · ${back.cls} · check the live schedule for times`});
+      if(d!==p.end&&!(d===p.start)){const its=(i.it&&i.it.length?i.it:['eating','coffee']),P=PICKS[x.key],slots=info.fests.length?1:2;for(let j=0;j<slots;j++){const key=its[rr++%its.length],list=P[key]||[],pk=list[(used[key]=(used[key]||0)+1)-1-Math.floor(((used[key]||1)-1)/Math.max(1,list.length))*list.length];if(pk)items.push({ic:'w',k:{shopping:'S',eating:'E',nightlife:'N',coffee:'C'}[key],t:`${INTERESTS[key]}: ${pk[0]}`,s:pk[1]})}}
       days.push({d,info,items})}
     return {out,back,days,seed}}
   function renderItin(){if(!D)return;const i=inp,x=D.x,p=D.mine,c=x.city,I=itinerary();D.itin=I;D.booking=null;
@@ -538,9 +605,9 @@
     const dayHtml=I.days.map((o,k)=>`<div class="iday"><div class="dh"><b>Day ${k+1}</b><span>${fmt(o.d,{weekday:'short',month:'short',day:'numeric'})}</span><br><span class="chip ${lvBox(o.info.crowd)}" style="display:inline-block;margin-top:6px;font-size:12px">${level(o.info.crowd).label}</span> <span style="font-size:12px;color:var(--muted)">${o.info.w?Math.round(o.info.w.t)+'°C':''}</span></div><div>${o.items.map(it=>`<div class="item"><span class="ic ${it.ic}" aria-hidden="true">${it.k}</span><div><b>${esc(it.t)}</b><p>${esc(it.s)}</p></div></div>`).join('')}</div></div>`).join('');
     const L=links(p,i);
     $('itinBody').innerHTML=`<div class="layout"><div class="maincol">
-      <section class="card stack g8"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap"><div class="stack g8"><p class="eyebrow">Your itinerary</p><h1 style="font-size:32px">${esc(c.name)} · ${fmt(p.start,{month:'short',day:'numeric'})} – ${fmt(p.end,{month:'short',day:'numeric',year:'numeric'})}</h1></div><span class="demo">Sample flight numbers and times</span></div>
+      <section class="card stack g8"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap"><div class="stack g8"><p class="eyebrow">Your itinerary</p><h1 style="font-size:32px">${esc(c.name)} · ${fmt(p.start,{month:'short',day:'numeric'})} – ${fmt(p.end,{month:'short',day:'numeric',year:'numeric'})}</h1></div><span class="demo">Example airlines and properties</span></div>
         <div class="tiles" style="margin-top:8px"><div class="tile neutral"><span>Flights</span><b>${p.hasFlight?money(p.flight):'Not included'}</b></div><div class="tile neutral"><span>Hotel · ${p.nights} night${p.nights>1?'s':''}</span><b>${money(p.hotel)}</b></div><div class="tile lv-m"><span>Estimated total</span><b>${money(p.total)}</b></div></div>
-        <p class="foot">Prices are EventStay estimates. Flight numbers and times are samples for planning, not real schedules. Festival tickets aren't included.</p></section>
+        <p class="foot">Prices are EventStay estimates. Airlines and properties are examples; check live schedules and availability. Festival tickets aren't included.</p></section>
       <section class="card" aria-labelledby="days-h"><h2 id="days-h" style="margin-bottom:6px">Day by day</h2><div class="itin">${dayHtml}</div></section>
       <div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn2" id="printItin">Print or save as PDF</button><a class="btn2" href="#dates">Compare other dates</a></div>
     </div>
@@ -548,7 +615,7 @@
       <section class="card stack g12 bot-card" style="padding:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p style="margin:0;font-weight:700">Booking assistant</p><span class="demo">Demo</span></div>
         <div class="bot" id="bot" aria-live="polite"></div><div class="quick" id="quick"></div>
         <p class="foot">This is a demo with mock data. Nothing is booked or charged, and no personal details are collected or sent. To book for real, use the live price links.</p>
-        <div class="stack g8">${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Real flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:''}<a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">Real ${STARS[p.hs]} hotels <span aria-hidden="true">↗</span></a></div>
+        <div class="stack g8">${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Real flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:''}<a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">Real ${stayName(p.hs)}s <span aria-hidden="true">↗</span></a></div>
       </section>
     </aside></div>`;
     botReset()}
@@ -556,7 +623,7 @@
   function botSay(html,who){const b=$('bot');if(!b)return;const el=document.createElement('div');el.className=who==='u'?'msg-u':'msg-b';el.innerHTML=html;b.appendChild(el);b.scrollTop=b.scrollHeight}
   function botQuick(opts){$('quick').innerHTML=opts.map(([k,l])=>`<button type="button" data-bot="${k}">${esc(l)}</button>`).join('')}
   function botReset(){const p=D.mine,c=D.x.city;$('bot').innerHTML='';
-    botSay(`Hi! I can reserve this ${esc(c.name)} trip for you as a demo. It covers ${p.hasFlight?`round-trip ${esc(CLASSES[p.fc].label.toLowerCase())} flights ${esc(p.code)} ⇄ ${esc(c.airport)}, `:''}a ${STARS[p.hs]} hotel for ${p.nights} night${p.nights>1?'s':''}${D.mine.st.fests.length?`, and reminders for ${esc(D.mine.st.fests.map(f=>f.name).join(' and '))}`:''}. What should I book?`);
+    botSay(`Hi! I can reserve this ${esc(c.name)} trip for you as a demo. It covers ${p.hasFlight?`round-trip ${esc(CLASSES[p.fc].label.toLowerCase())} flights ${esc(p.code)} ⇄ ${esc(c.airport)}, `:''}${aStay(p.hs)} for ${p.nights} night${p.nights>1?'s':''}${D.mine.st.fests.length?`, and reminders for ${esc(D.mine.st.fests.map(f=>f.name).join(' and '))}`:''}. What should I book?`);
     botQuick([['all','Reserve everything'],...(p.hasFlight?[['flights','Flights only']]:[]),['hotel','Hotel only']])}
   async function botBook(kind){const p=D.mine,c=D.x.city,I=D.itin,i=inp,code=n=>'ES-'+(hashCode(p.start+kind+n+i.dest)%900000+100000);
     $('quick').querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -565,23 +632,49 @@
     botSay(`Booking for ${i.travelers} sample traveler${i.travelers>1?'s':''} (Traveler 1${i.travelers>1?` to Traveler ${i.travelers}`:''}). I won't ask for real names, passport or card details in this demo.`);
     const done=[];await sleepMs(700);
     if((kind==='all'||kind==='flights')&&p.hasFlight){botSay('Holding seats on both flights…');await sleepMs(900);
-      done.push(`Flights ${esc(I.out.from)} → ${esc(I.out.to)} ${esc(I.out.flight)} on ${fmt(I.out.date)} and ${esc(I.back.flight)} back on ${fmt(I.back.date)} · ${esc(CLASSES[p.fc].label)} · confirmation <code>${code('f')}</code>`);
+      done.push(`Flights ${esc(I.out.from)} ⇄ ${esc(I.out.to)} with ${esc(carriers(p.code,i.dest).first)} (example airline), ${fmt(I.out.date)} and ${fmt(I.back.date)} · ${esc(CLASSES[p.fc].label)} · confirmation <code>${code('f')}</code>`);
       botSay('✓ Flights reserved (mock).')}
-    if(kind==='all'||kind==='hotel'){botSay(`Reserving a ${STARS[p.hs]} hotel in ${esc(c.name)}…`);await sleepMs(900);
-      done.push(`${STARS[p.hs]} hotel, ${fmt(p.start)} – ${fmt(p.end)} · ${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''} · confirmation <code>${code('h')}</code>`);botSay('✓ Hotel reserved (mock).')}
+    if(kind==='all'||kind==='hotel'){botSay(`Reserving ${aStay(p.hs)} in ${esc(c.name)}…`);await sleepMs(900);
+      done.push(`${esc(isHotel(p.hs)?(HOTELS[i.dest][p.hs]||[[stayName(p.hs)]])[0][0]+' (example '+STARS[p.hs]+' hotel)':HOMES[i.dest][p.hs]+' (Airbnb-style example)')}, ${fmt(p.start)} – ${fmt(p.end)} · ${unitWord(p.hs,p.units)} · confirmation <code>${code('h')}</code>`);botSay('✓ Hotel reserved (mock).')}
     if(kind==='all'&&p.st.fests.length){await sleepMs(500);done.push(`Reminders for ${esc(p.st.fests.map(f=>f.name).join(' and '))}. Tickets aren't sold here; check the organizer's site.`);botSay('✓ Festival reminders added to your itinerary.')}
     await sleepMs(400);
     const cost=(kind==='flights'?p.flight:kind==='hotel'?p.hotel:p.total);
     botSay(`<b>Demo booking summary</b><ul>${done.map(d=>`<li>${d}</li>`).join('')}</ul><p style="margin:8px 0 0">Estimated cost: <b>${money(cost)}</b>. Nothing was booked or charged. Confirmation codes are mock codes.</p>`);
     track('mock_booking_completed',{kind,city:c.name,estimated_total:Math.round(cost)});
     botQuick([['reset','Start over'],['print','Print itinerary']])}
+  // ---------- Flights and stay details ----------
+  function flightHours(code,c){const o=LL[code];if(!o)return null;const d=km(o,[c.lat,c.lon]),cr=carriers(code,c===CITIES['ibiza']?'ibiza':Object.keys(CITIES).find(k=>CITIES[k]===c));return d/820+.6+(/1 stop|2 stops|via/.test(cr.stops+cr.airlines)?2.5:0)}
+  const hrsTxt=h=>h==null?'':`about ${Math.floor(h)} h ${pad(Math.round((h%1)*60))} m`;
+  function detailsSection(x,i,p){const c=x.city,L=links(p,i);let fl='';
+    if(p.hasFlight){const cr=carriers(p.code,i.dest),h=flightHours(p.code,c);
+      fl=`<div class="leg"><span class="ic f" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#E8EEFF;color:var(--accent-d);font-weight:700" aria-hidden="true">✈</span><div><b>${esc(p.code)} → ${esc(c.airport)} · ${fmt(p.start,{weekday:'short',month:'short',day:'numeric'})}</b><p>${esc(cr.airlines)} · ${esc(cr.stops)} · ${hrsTxt(h)}</p></div></div>
+        <div class="leg"><span style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#E8EEFF;color:var(--accent-d);font-weight:700" aria-hidden="true">✈</span><div><b>${esc(c.airport)} → ${esc(p.code)} · ${fmt(p.end,{weekday:'short',month:'short',day:'numeric'})}</b><p>Same airlines · ${esc(CLASSES[p.fc].label)} · ${i.travelers} passenger${i.travelers>1?'s':''} · about ${money(p.flight/i.travelers)} per person round trip (estimate)</p></div></div>
+        <p class="foot">Airlines that typically fly this route. Schedules and partners change, so check the live search.</p>`}
+    else fl=`<p class="sub">${esc(resolveOrigin(i.origin,i.dest).msg||'No flights included.')}</p>`;
+    const per=p.nightly?money(p.hotel/p.nights/p.units):'';
+    const props=isHotel(p.hs)?(HOTELS[x.key][p.hs]||[]).map(([n,a])=>{const bl='https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:n+' '+c.name,checkin:p.start,checkout:p.end,group_adults:String(i.travelers),no_rooms:String(p.units)});return `<div class="prop"><b>${esc(n)}</b><p>${esc(a)}</p><span class="pr">about ${per}<span class="sub" style="font-weight:400"> / night</span></span><a href="${esc(bl)}" target="_blank" rel="noopener" data-out="hotels" style="font-size:13px;font-weight:600">Check this hotel on Booking.com ↗</a></div>`}).join('')
+      :`<div class="prop"><b>${esc(HOMES[x.key][p.hs])}</b><p>Airbnb-style ${p.hs==='home'?'entire place':'private room'} · ${unitWord(p.hs,p.units)} for ${i.travelers} guest${i.travelers>1?'s':''} · cleaning fee about ${money(p.fee)}</p><span class="pr">about ${per}<span class="sub" style="font-weight:400"> / night</span></span><a href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels" style="font-size:13px;font-weight:600">See real homes on Airbnb ↗</a></div>`;
+    return `<section class="card stack g12" aria-labelledby="det-h"><h2 id="det-h">Your flights and ${isHotel(p.hs)?'hotel':'home'}</h2>
+      <div>${fl}</div>
+      <h3 style="margin:8px 0 0;font-size:16px">${isHotel(p.hs)?`Example ${STARS[p.hs]} hotels in ${esc(c.name)}`:'Homes (Airbnb-style)'}</h3>
+      <div class="opts3">${props}</div>
+      <p class="foot">${isHotel(p.hs)?'Example properties at this level. Ratings, rates and availability change; the price shown is the EventStay estimate for this star level.':'Airbnb has no public API, so home prices are EventStay estimates. The link opens a real Airbnb search with your dates and guests.'}</p></section>`}
+  // ---------- Compare by trip length ----------
+  function durationSection(x,i,p){const n=p.nights,opts=[];for(let k=Math.max(1,n-2);k<=Math.min(21,n+3);k++)opts.push(k===n?p:price(x,i,p.start,k,p.fc,p.hs));
+    const stayPer=opts.map(o=>(o.hotel-o.fee)/o.nights),minStay=Math.min(...stayPer),maxT=Math.max(...opts.map(o=>o.total));
+    const rows=opts.map((o,k)=>{const d=o.total-p.total;return `<div class="dur${o===p?" cur":""}"><b>${o.nights} night${o.nights>1?"s":""}<br><span class="sub" style="font-weight:400">${fmt(o.start)} – ${fmt(o.end)}</span></b><div class="track"><div style="width:${Math.round(100*o.total/maxT)}%"></div></div><span><b>${money(o.total)}</b><br><span class="sub">${o===p?"your pick":(d>=0?"+":"−")+money(Math.abs(d))+" vs yours"}</span></span><span>${money(stayPer[k])} / night<br><span class="sub">${isHotel(p.hs)?"hotel":"home"} only${Math.abs(stayPer[k]-minStay)<.5?' · <span class="best">lowest</span>':""}</span></span>${o===p?'<span class="sub">Your pick</span>':`<button type="button" data-nights="${o.nights}">Pick</button>`}</div>`}).join("");
+    return `<section class="card stack g8" aria-labelledby="dur-h"><h2 id="dur-h">Compare by trip length</h2><p class="sub">Same check-in (${fmt(p.start,{weekday:"short",month:"short",day:"numeric"})}), same ${esc(CLASSES[p.fc].label.toLowerCase())} and ${esc(stayName(p.hs))}. Flights cost the same however long you stay, so each extra night adds only the ${isHotel(p.hs)?"hotel":"home"} rate.</p><div>${rows}</div></section>`}
+  // ---------- Picks by interest ----------
+  function picksSection(x,i){const its=(i.it&&i.it.length?i.it:['eating','coffee']);const P=PICKS[x.key];
+    return `<section class="card stack g12" aria-labelledby="picks-h"><h2 id="picks-h">Picked for you in ${esc(x.city.name)}</h2><p class="sub">Well-known places for what you enjoy. These also fill the free days in your itinerary.</p>
+      <div class="picks">${its.map(k=>`<div class="pick"><h3>${esc(INTERESTS[k])}</h3><ul>${(P[k]||[]).map(([n,d])=>`<li><a href="https://www.google.com/maps/search/?${new URLSearchParams({api:'1',query:n+' '+x.city.name})}" target="_blank" rel="noopener" data-out="maps">${esc(n)}</a><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('')}</div></section>`}
   // ---------- Rendering ----------
   function showStep(step){for(const s of ['search','trip','dates','itinerary'])$('step-'+s).hidden=s!==step;
     const has=!!D,order=['search','trip','dates','itinerary'];
     order.forEach((s,k)=>{const a=$('nav-'+s);a.className=s===step?'cur':(k<order.indexOf(step)?'done':'');if(!has&&s!=='search')a.classList.add('off');a.querySelector('i').textContent=(k<order.indexOf(step))?'✓':String(k+1);if(s===step)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
     window.scrollTo({top:0,behavior:'instant'})}
-  function summary(i){const n=nightsBetween(i.checkin,i.checkout);return `<strong style="color:var(--ink)">${esc(CITIES[i.dest].name)}</strong> · ${fmt(i.checkin,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(i.checkout,{weekday:'short',month:'short',day:'numeric',year:'numeric'})} · ${n} night${n>1?'s':''} · ${esc(TYPES[i.tt].label)} trip · ${esc(CLASSES[i.fc].label)} · ${STARS[i.hs]} hotel · ${i.travelers} adult${i.travelers>1?'s':''}${D&&D.mine.code?' · from '+esc(D.mine.code):''}`}
-  function links(p,i){const c=CITIES[i.dest];const book='https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:c.booking,checkin:p.start,checkout:p.end,group_adults:String(i.travelers),no_rooms:String(Math.ceil(i.travelers/2)),nflt:'class='+p.hs});
+  function summary(i){const n=nightsBetween(i.checkin,i.checkout);return `<strong style="color:var(--ink)">${esc(CITIES[i.dest].name)}</strong> · ${fmt(i.checkin,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(i.checkout,{weekday:'short',month:'short',day:'numeric',year:'numeric'})} · ${n} night${n>1?'s':''} · ${esc(TYPES[i.tt].label)} trip · ${esc(CLASSES[i.fc].label)} · ${stayName(i.hs)} · ${i.travelers} adult${i.travelers>1?'s':''}${D&&D.mine.code?' · from '+esc(D.mine.code):''}`}
+  function links(p,i){const c=CITIES[i.dest];const book=isHotel(p.hs)?'https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:c.booking,checkin:p.start,checkout:p.end,group_adults:String(i.travelers),no_rooms:String(p.units),nflt:'class='+p.hs}):`https://www.airbnb.com/s/${encodeURIComponent(c.name)}/homes?`+new URLSearchParams({checkin:p.start,checkout:p.end,adults:String(i.travelers),'room_types[]':p.hs==='home'?'Entire home/apt':'Private room'});
     const fl=p.code?'https://www.google.com/travel/flights?'+new URLSearchParams({q:`Flights from ${p.code} to ${c.airport} on ${p.start} through ${p.end} ${CLASSES[p.fc].q} ${i.travelers} passengers`}):null;return {book,fl}}
 
   function renderTrip(){const i=inp,x=D.x,p=D.mine,c=x.city,diff=p.total/p.usual-1,o=resolveOrigin(i.origin,i.dest);
@@ -592,34 +685,36 @@
     const lvl=level(p.st.crowd),fCount=p.st.fests.length,hCount=p.st.hols.length;
     const dayCells=p.st.days.map(d=>`<div class="day ${lvBox(d.crowd)}"><span class="d1">${fmt(d.date,{weekday:'short',month:'short',day:'numeric'})}</span><span class="d2">${d.w?Math.round(d.w.t)+'°':'—'}</span><span class="d3">${level(d.crowd).label} · ${Math.round(d.crowd)}</span><span class="d4">${esc([...d.fests.map(f=>f.name),...d.hols.map(h=>h.name)].join(', ')||((dow(d.date)===5||dow(d.date)===6)?'Weekend night':''))}</span></div>`).join('');
     // class grid
-    const order=Object.keys(CLASSES);let grid='<div class="h"></div>'+[3,4,5].map(h=>`<div class="h">${STARS[h]} hotel</div>`).join('');
+    const order=Object.keys(CLASSES);const SK=[3,4,5,'room','home'];let grid='<div class="h"></div>'+SK.map(h=>`<div class="h">${STARS[h]}${isHotel(h)?' hotel':''}</div>`).join('');
     const combos={};for(const fc of order){grid+=`<div class="r"><b>${esc(CLASSES[fc].label)}</b><span>${p.hasFlight?money(price(x,i,p.start,p.nights,fc,i.hs).flight)+' for '+i.travelers:'add your airport'}</span></div>`;
-      for(const h of [3,4,5]){const q=fc===i.fc&&h===i.hs?p:price(x,i,p.start,p.nights,fc,h);combos[fc+h]=q;const d=p.total-q.total;
+      for(const h of SK){const q=fc===i.fc&&h===i.hs?p:price(x,i,p.start,p.nights,fc,h);combos[fc+h]=q;const d=p.total-q.total;
         grid+=fc===i.fc&&h===i.hs?`<div class="mine"><b>${money(q.total)}</b><span>Your pick</span></div>`:`<div class="${d>0?'save':'more'}"><b>${money(q.total)}</b><span>${d>0?'save '+money(d):money(-d)+' more'}</span></div>`}}
     // quick saves
     const qs=[];const li=order.indexOf(i.fc);
     if(li>0&&p.hasFlight){const q=combos[order[li-1]+i.hs];qs.push([`${CLASSES[order[li-1]].label}, same hotel`,p.total-q.total])}
-    if(i.hs>3){const q=combos[i.fc+(i.hs-1)];qs.push([`${STARS[i.hs-1]} hotel, same flights`,p.total-q.total])}
+    if(isHotel(i.hs)&&i.hs>3){const q=combos[i.fc+(i.hs-1)];qs.push([`${STARS[i.hs-1]} hotel, same flights`,p.total-q.total])}
+    {const alt=isHotel(i.hs)?'home':4,q=combos[i.fc+alt];if(q&&p.total-q.total>0)qs.push([`${isHotel(i.hs)?'Entire home (Airbnb-style)':'4-star hotel'}, same flights`,p.total-q.total])}
     const A=D.alts,bestSave=A.cands.length?Math.max(...A.cands.map(a=>p.total-a.total)):0;
     if(A.cands.length&&bestSave>0)qs.push(['Other dates, same classes',bestSave,'up to ']);
     const L=links(p,i);
     let teaser;if(A.best&&p.total-A.best.total>0)teaser=`Moving to ${fmt(A.best.start)}–${fmt(A.best.end)} saves about ${money(p.total-A.best.total)}${A.best.st.crowd<p.st.crowd-4?' and avoids some of the crowds':''}.`;
     else if(A.best)teaser='Your dates are already among the best value in your range. See how they compare.';
     else teaser=i.flex?'No other start dates are available in your range.':'You chose exact dates. Widen your flexibility to compare other dates.';
-    const EV=eventsSection(x,i,p);
+    const EV=eventsSection(x,i,p),DET=detailsSection(x,i,p),DUR=durationSection(x,i,p),PK=picksSection(x,i);
     $('tripBody').innerHTML=`${x.problems.length?`<p class="note" style="margin:0 0 20px">Some live data couldn't be loaded (${esc(x.problems.join(', '))}). Those parts use estimates.</p>`:''}
     <div class="layout"><div class="maincol">
       <section class="card stack g16" aria-label="Price verdict">
         <div class="verdict"><div class="stack g8"><p class="sub">Estimated total for ${i.travelers} traveler${i.travelers>1?'s':''}</p><p class="big">${money(p.total)}</p>
-          <p class="sub">${p.hasFlight?'Flights '+money(p.flight)+' · ':''}Hotel ${money(p.hotel)} (${Math.ceil(i.travelers/2)} room${i.travelers>2?'s':''}) · estimate, not a quote</p></div>
-          <div class="stack g8" style="align-items:flex-end"><span class="vpill ${verdict[0]}">${verdict[1]}</span><span class="sub">Usual for ${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]}: about ${money(p.usual)}</span></div></div>
+          <p class="sub">${p.hasFlight?'Flights '+money(p.flight)+' · ':''}${isHotel(p.hs)?'Hotel':'Home'} ${money(p.hotel)} (${unitWord(p.hs,p.units)}${p.fee?', incl. '+money(p.fee)+' cleaning':''}) · estimate, not a quote</p></div>
+          <div class="stack g8" style="align-items:flex-end"><span class="vpill ${verdict[0]}">${verdict[1]}</span><span class="sub">Usual for ${esc(CLASSES[i.fc].label)} + ${stayName(i.hs)}: about ${money(p.usual)}</span></div></div>
         ${!p.hasFlight?`<p class="note" style="margin:0">${esc(o.msg||'Add the airport you fly from to include flights.')} The total covers the hotel only.</p>`:''}
         <a class="btn" href="#itinerary" style="align-self:flex-start">Plan this trip and book (demo) →</a>
         <div class="tiles"><div class="tile ${lvBox(p.st.crowd)}"><span>Crowds</span><b>${lvl.label} · ${Math.round(p.st.crowd)}/100</b></div><div class="tile neutral"><span>Weather</span><b>${wx(p.st)}</b></div><div class="tile ${fCount||hCount?'lv-m':'neutral'}"><span>What's on</span><b>${fCount} festival${fCount===1?'':'s'} · ${hCount} holiday${hCount===1?'':'s'}</b></div></div>
       </section>
       ${i.tt==='festival'?EV:''}
+      ${DUR}
       <section class="card stack g12" aria-labelledby="why-h"><h2 id="why-h">${diff>=0?'Why it costs more':'Why it costs less'}</h2><p class="sub">How your dates move the usual price</p>
-        <div class="brow"><div class="l"><b>Usual price</b><span>${esc(CLASSES[i.fc].label)} + ${STARS[i.hs]} hotel, average dates</span></div><div class="track"><div style="width:100%;background:#B8C2CF"></div></div><span class="amt">${money(p.usual)}</span></div>
+        <div class="brow"><div class="l"><b>Usual price</b><span>${esc(CLASSES[i.fc].label)} + ${stayName(i.hs)}, average dates</span></div><div class="track"><div style="width:100%;background:#B8C2CF"></div></div><span class="amt">${money(p.usual)}</span></div>
         ${brows||'<p class="sub">Nothing special changes the price on these dates.</p>'}
         <div class="brow btotal"><b>Your estimated total</b><span></span><span class="amt" style="font-size:18px">${money(p.total)}</span></div></section>
       <section class="card stack g16" aria-labelledby="crowd-h"><h2 id="crowd-h">Crowds and weather during your stay</h2>
@@ -627,7 +722,9 @@
         <div class="days">${dayCells}</div>
         <p class="foot">Weather: ${p.st.wsrc==='forecast'?'forecast for the next 16 days':'10-year average for these dates'}. Crowd level: EventStay estimate (0–100).</p></section>
       ${i.tt==='festival'?'':EV}
-      <section class="card stack g12" aria-labelledby="class-h"><h2 id="class-h">Same dates, different class</h2><p class="sub">Total for ${i.travelers} traveler${i.travelers>1?'s':''}, and the difference from your pick</p>
+      ${DET}
+      ${PK}
+      <section class="card stack g12" aria-labelledby="class-h"><h2 id="class-h">Same dates, different class or stay</h2><p class="sub">Total for ${i.travelers} traveler${i.travelers>1?'s':''}, and the difference from your pick</p>
         <div class="scroll"><div class="cgrid">${grid}</div></div></section>
     </div>
     <aside class="side" aria-label="Next steps">
@@ -636,19 +733,19 @@
       ${qs.length?`<section class="card stack" style="padding:20px;gap:4px"><p style="margin:0 0 8px;font-weight:700">Quick ways to save</p>${qs.map(q=>`<div class="qs"><span>${esc(q[0])}</span><b>${q[2]||''}−${money(q[1])}</b></div>`).join('')}</section>`:''}
       <section class="card stack g8" style="padding:20px"><p style="margin:0;font-weight:700">Check live prices</p>
         ${L.fl?`<a class="btn2 ext" href="${esc(L.fl)}" target="_blank" rel="noopener" data-out="flights">Flights ${esc(p.code)} → ${esc(c.airport)} <span aria-hidden="true">↗</span></a>`:`<p class="sub">${esc(o.msg||'')}</p>`}
-        <a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">${STARS[i.hs]} hotels in ${esc(c.name)} <span aria-hidden="true">↗</span></a>
+        <a class="btn2 ext" href="${esc(L.book)}" target="_blank" rel="noopener" data-out="hotels">${isHotel(i.hs)?STARS[i.hs]+' hotels in '+esc(c.name):'Homes on Airbnb in '+esc(c.name)} <span aria-hidden="true">↗</span></a>
         <p class="foot">Opens with your dates and travelers filled in. ${esc(c.flightNote)}</p></section>
     </aside></div>`}
 
   function renderDates(){const i=inp,x=D.x,mine=D.mine,A=D.alts,n=mine.nights;
     $('yourBar').innerHTML=`<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B9C8FF">Your dates</span><strong>${fmt(mine.start,{weekday:'short',month:'short',day:'numeric'})} – ${fmt(mine.end,{weekday:'short',month:'short',day:'numeric'})}</strong><span>${money(mine.total)}</span><span class="chip ${lvBox(mine.st.crowd)}">${level(mine.st.crowd).label} · ${Math.round(mine.st.crowd)}</span><span>${wx(mine.st)}</span><a href="#trip">Back to your trip</a>`;
-    const head=`<section class="stack g8" style="margin-bottom:24px"><h1 style="font-size:34px">Better dates for your ${esc(x.city.name)} trip</h1><p class="sub" style="font-size:16px">Ranked for a ${esc(TYPES[i.tt].label.toLowerCase())} trip (${esc(TYPES[i.tt].desc.toLowerCase())}) · within ${esc(FLEX[i.flex].toLowerCase())} of your dates · same ${esc(CLASSES[i.fc].label.toLowerCase())} and ${STARS[i.hs]} hotel unless noted</p></section>`;
+    const head=`<section class="stack g8" style="margin-bottom:24px"><h1 style="font-size:34px">Better dates for your ${esc(x.city.name)} trip</h1><p class="sub" style="font-size:16px">Ranked for a ${esc(TYPES[i.tt].label.toLowerCase())} trip (${esc(TYPES[i.tt].desc.toLowerCase())}) · within ${esc(FLEX[i.flex].toLowerCase())} of your dates · same ${esc(CLASSES[i.fc].label.toLowerCase())} and ${stayName(i.hs)} unless noted</p></section>`;
     if(!A.cands.length){$('datesBody').innerHTML=head+`<div class="note">${i.flex?'No other start dates are available in your range.':'You chose exact dates, so there are no other dates to compare.'} <button class="btn2" style="display:inline-flex;margin-left:8px" id="widen" type="button">Look ± 1 week</button></div>`;return}
     const notes=[];if(i.tt==='festival'&&!A.cands.some(a=>a.st.fests.length)&&!mine.st.fests.length)notes.push(`No listed festivals in ${esc(x.city.name)} within ${esc(FLEX[i.flex].toLowerCase())} of your dates. Showing the best balanced dates instead.`);
     if(A.best&&A.best.score<=mine.score)notes.push('Your dates already score as well as any other start date in your range for this travel type. The options below show the trade-offs.');
     const cards=[];
-    if(A.best)cards.push({p:A.best,badge:['b-best',A.bestIsCheapest?'Best overall · cheapest':'Best overall'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`,best:true});
-    if(A.cheap)cards.push({p:A.cheap,badge:['b-cheap',A.cheapIsMin?(A.bestIsCheapest?'Same lowest price':'Cheapest'):mine.total>A.cheap.total+.5?'Also cheaper':'Another option'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${STARS[i.hs]} hotel`});
+    if(A.best)cards.push({p:A.best,badge:['b-best',A.bestIsCheapest?'Best overall · cheapest':'Best overall'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${stayName(i.hs)}`,best:true});
+    if(A.cheap)cards.push({p:A.cheap,badge:['b-cheap',A.cheapIsMin?(A.bestIsCheapest?'Same lowest price':'Cheapest'):mine.total>A.cheap.total+.5?'Also cheaper':'Another option'],what:`Same ${CLASSES[i.fc].label.toLowerCase()} and ${stayName(i.hs)}`});
     if(A.combo)cards.push({p:A.combo,badge:['b-combo','Biggest saving'],what:A.combo.change,keep:A.combo.keep,combo:true});
     D.cards=cards;
     const card=(k,o)=>{const p=o.p,sv=mine.total-p.total;return `<article class="opt-card${o.best?' best':''}"><span class="badge ${o.badge[0]}">${o.badge[1]}</span>
@@ -672,7 +769,7 @@
       ${row('Crowds',c=>`${level(c.p.st.crowd).label} · ${Math.round(c.p.st.crowd)}`)}
       ${row('Weather',c=>wx(c.p.st))}
       ${row('Festivals and holidays',c=>esc([...c.p.st.fests.map(f=>f.name),...c.p.st.hols.map(h=>h.name)].join(' · ')||'None'))}
-      ${row('Flight · hotel',c=>`${esc(CLASSES[c.p.fc].label)} · ${STARS[c.p.hs]}`)}</tbody></table>`;
+      ${row('Flight · hotel',c=>`${esc(CLASSES[c.p.fc].label)} · ${stayName(c.p.hs)}`)}</tbody></table>`;
     $('datesBody').innerHTML=head+(notes.length?`<div class="stack g8" style="margin-bottom:20px">${notes.map(t=>`<p class="note" style="margin:0">${t}</p>`).join('')}</div>`:'')+
       `<section class="opts" aria-label="Recommended dates">${cards.map((o,k)=>card(k,o)).join('')}</section>
       <section class="card stack g16" style="margin-top:28px" aria-labelledby="cal-h"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div class="stack" style="gap:4px"><h2 id="cal-h">Crowd calendar · ${fmt(from)} – ${fmt(to)}</h2><p class="sub">Tap a day to start a ${n}-night trip there. Temperatures are ${x.forecast?'forecasts or ':''}10-year averages.</p></div>
@@ -704,7 +801,8 @@
     let i=null;if(b){const o=D.cards[+b.dataset.choose],p=o.p;i={...inp,checkin:p.start,checkout:p.end,fc:p.fc,hs:p.hs};track('choose_alternative',{kind:o.badge[1],saving:Math.round(D.mine.total-p.total)})}
     if(d){const n=nightsBetween(inp.checkin,inp.checkout);i={...inp,checkin:d.dataset.day,checkout:shift(d.dataset.day,n)};track('choose_calendar_day',{})}
     if(i){fillForm(i);search(i,'trip')}});
-  $('tripBody').addEventListener('click',e=>{const b=e.target.closest('[data-around]');if(!b)return;const n=nightsBetween(inp.checkin,inp.checkout);let ci=shift(b.dataset.around,-1);if(ci<=TODAY)ci=shift(TODAY,1);const i={...inp,checkin:ci,checkout:shift(ci,n)};track('plan_around_festival',{});fillForm(i);search(i,'trip')});
+  $('tripBody').addEventListener('click',e=>{const dn=e.target.closest('[data-nights]');if(dn){const i={...inp,checkout:shift(inp.checkin,+dn.dataset.nights)};track('pick_trip_length',{nights:+dn.dataset.nights});fillForm(i);search(i,'trip');return}
+    const b=e.target.closest('[data-around]');if(!b)return;const n=nightsBetween(inp.checkin,inp.checkout);let ci=shift(b.dataset.around,-1);if(ci<=TODAY)ci=shift(TODAY,1);const i={...inp,checkin:ci,checkout:shift(ci,n)};track('plan_around_festival',{});fillForm(i);search(i,'trip')});
   $('itinBody').addEventListener('click',e=>{const q=e.target.closest('[data-bot]');if(e.target.closest('#printItin')){window.print();return}if(!q||q.disabled)return;const k=q.dataset.bot;
     if(k==='reset'){botReset();return}if(k==='print'){window.print();return}botBook(k)});
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-out]');if(a&&inp)track('outbound_click',{type:a.dataset.out,city:CITIES[inp.dest].name})});

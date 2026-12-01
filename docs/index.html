@@ -178,13 +178,14 @@
       <p>
         EventStay helps travelers start from the dates they already have in mind and widen their choices.
         <strong>1 · Search:</strong> destination (Seoul, Ibiza, New York City or Las Vegas), check-in and check-out,
-        home airport, travelers, flight class, hotel stars, travel type (leisure, festival and events, relaxing
-        vacation, sightseeing tour, nightlife and shows) and how flexible the dates are.
+        home airport, travelers, flight class, where to stay (3/4/5-star hotel, or an Airbnb-style private room or entire home), what you enjoy
+        (shopping, eating, nightlife and drinks, coffee), travel type (leisure, festival and events, relaxing vacation, sightseeing tour,
+        nightlife and shows) and how flexible the dates are.
       </p>
       <p>
         <strong>2 · Your trip:</strong> the estimated total, whether it's above or below usual, and <em>why</em>:
         season, festivals, holidays and weekends, each with its dollar effect. It also shows crowd level and weather for
-        every night, and a grid of what every other flight class and hotel level would cost on the same dates.
+        every night, a grid of what every other flight class and stay type would cost on the same dates, and a <em>compare by trip length</em> table (shorter and longer stays from the same check-in, with the change versus your pick). It also names the airlines that typically fly your route, example hotels at your star level (or the kind of home), and well-known places for what you enjoy.
         <strong>3 · Better dates:</strong> up to three alternatives, always compared with your dates (best overall,
         cheapest, and the biggest saving from changing dates and one class), plus a crowd calendar and a side-by-side table.
         Choosing an alternative or tapping a calendar day re-plans the trip.
@@ -202,6 +203,11 @@
   <img
     src="v2-your-trip.jpg"
     alt="Your trip screen: estimated total of $13,590 for a Seoul trip, 9% above usual, with crowd, weather and what's on tiles, why it costs more, and quick ways to save"
+    style="width:100%; border-radius:12px; border:1px solid var(--border);"
+  />
+  <img
+    src="v2-flights-stay.jpg"
+    alt="Your flights and hotel: JFK to ICN with Korean Air, Asiana Airlines and Delta nonstop, and example 5-star hotels in Seoul (Lotte Hotel Seoul, The Shilla Seoul, Four Seasons Hotel Seoul) with estimated nightly rates and Booking.com links"
     style="width:100%; border-radius:12px; border:1px solid var(--border);"
   />
   <img
@@ -295,7 +301,7 @@ users whether the reasons convinced them.
   <li><strong>Public holidays:</strong> Nager.Date, including Balearic regional holidays for Ibiza and Lunar New Year and Chuseok for Seoul. Las Vegas and New York use US holidays.</li>
   <li><strong>NYC events:</strong> NYC Open Data permitted events. Live permits for the next month (dataset tvpp-9vvx) and the same week last year for later dates (historical dataset bkfu-528j).</li>
   <li><strong>Festivals and conventions:</strong> a curated list of recurring festivals per city. Dates that vary each year are labeled "Typical dates". For Las Vegas the list includes the big conventions (CES, SEMA, AWS re:Invent) and events (F1 Grand Prix, EDC), because there is no public Las Vegas events API without a key. Ticketmaster's Discovery API could cover shows and sports later, through a server-side proxy for its key.</li>
-  <li><strong>Flights &amp; hotels:</strong> deep links to Google Flights and Booking.com.</li>
+  <li><strong>Flights &amp; stays:</strong> deep links to Google Flights, Booking.com (hotels) and Airbnb (homes). Airbnb has no public API, and partner access is closed to new applicants, so home prices are EventStay estimates. Airlines per route, example hotels and the places for each interest are curated examples, labeled as such.</li>
 </ul>
 
 <p><strong>Simple Architecture:</strong>
@@ -518,6 +524,7 @@ concert or conference. There are no live flight or hotel prices yet.
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check &amp; 2-Min Video (Due Dec 7)</h3>
         <ul>
+          <li><strong>Product update (Dec 2):</strong> Added Airbnb-style homes (private room or entire home) next to hotels, with estimated prices, cleaning fees and a real Airbnb search link (no public Airbnb API exists). Added named example hotels for each city and star level, the airlines that typically fly each route (nonstop or via), a "What do you enjoy?" choice (shopping, eating, nightlife and drinks, coffee) that suggests places and fills free itinerary days, and a compare-by-trip-length table. Fake flight numbers were removed from the itinerary in favor of example airlines. The Track A eval still scores 40/40.</li>
           <li><strong>Product update (Dec 1, later):</strong> Festival and events trips now open with a list of what's on during the stay (festivals, holidays, NYC permits), plus festivals just outside the dates with a "Plan around it" button. Added a fourth step, Itinerary: a day-by-day plan of flights, hotel, festivals, crowds and weather, with a booking assistant demo. The demo reserves everything with mock data only: sample flight numbers and mock confirmation codes, no real names or card details, nothing booked or charged. Re-scored v2 with the Track A rubric: 39/40 → 40/40.</li>
           <li><strong>Product update (Dec 1):</strong> Shipped v2, the three-step flow from the wireframe: search with dates, flight class, hotel stars, travel type and flexibility → your trip with the cost breakdown, crowds, weather and a class-by-hotel price grid → better dates compared with yours. Added Las Vegas. The Build 4 version stays at prototype/v1 with its eval.</li>
           <li><strong>Launch Ops &amp; Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
