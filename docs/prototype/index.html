@@ -208,7 +208,7 @@
         <fieldset><legend>Travel type <span>Changes which dates we recommend</span></legend><div class="types" id="ttGroup"></div></fieldset>
         <fieldset><legend>How flexible are your dates? <span>We'll look for better dates in this range</span></legend><div class="pills" id="flexGroup"></div></fieldset>
         <div class="formfoot">
-          <p class="msg ok" id="formMsg" aria-live="polite">Prices are estimates until live flight and hotel prices are connected.</p>
+          <p class="msg" id="formMsg" aria-live="polite">Prices are estimates until live flight and hotel prices are connected.</p>
           <button class="btn" id="go" type="submit">See my trip →</button>
         </div>
       </form>
@@ -782,7 +782,7 @@
     const my=++runId;$('go').disabled=true;$('go').textContent='Loading live data…';$('formMsg').className='msg ok';$('formMsg').textContent=`Loading weather and holidays${i.dest==='new-york'?' and NYC event permits':''} for ${CITIES[i.dest].name}…`;
     try{const x=await load(i);if(my!==runId)return false;inp=i;const n=nightsBetween(i.checkin,i.checkout),mine=price(x,i,i.checkin,n,i.fc,i.hs);
       D={x,mine,alts:null};D.alts=alternatives(x,i,mine);toURL(i);
-      $('formMsg').className='msg ok';$('formMsg').textContent='Prices are estimates until live flight and hotel prices are connected.';
+      $('formMsg').textContent='Prices are estimates until live flight and hotel prices are connected.';
       track('trip_search',{city:x.city.name,nights:n,flight_class:i.fc,hotel_stars:i.hs,travel_type:i.tt,flex:i.flex});
       renderTrip();renderDates();renderItin();if(goTo){if(location.hash==='#'+goTo)showStep(goTo);else location.hash=goTo}return true}
     catch(e){console.error(e);$('formMsg').className='msg';$('formMsg').textContent='Something went wrong loading data. Try again.';return false}
