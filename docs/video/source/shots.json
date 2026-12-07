@@ -1,0 +1,96 @@
+[
+ {
+  "name": "product_top",
+  "url": "http://localhost:8017/",
+  "js": "window.scrollTo(0,0)",
+  "wait": 2
+ },
+ {
+  "name": "product_eval",
+  "url": "http://localhost:8017/",
+  "js": "(function(){var h=[].slice.call(document.querySelectorAll('#eval h3')).find(function(e){return e.textContent.indexOf('Test set')===0});window.scrollTo(0,h.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.5
+ },
+ {
+  "name": "search_top",
+  "url": "http://localhost:8017/prototype/?d=seoul&in=2027-10-01&out=2027-10-06&from=JFK&n=2&fc=business&hs=5&tt=leisure&flex=14&it=shopping,eating,coffee",
+  "js": "window.scrollTo(0,0)",
+  "wait": 2
+ },
+ {
+  "name": "search_lower",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('fcGroup');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-70)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_top",
+  "url": "",
+  "js": "location.hash='trip';window.scrollTo(0,0)",
+  "wait": 0.3,
+  "after": 8
+ },
+ {
+  "name": "trip_why",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('why-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_dur",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('dur-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_crowd",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('crowd-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_det",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('det-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_class",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('class-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "trip_picks",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('picks-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "dates_top",
+  "url": "",
+  "js": "location.hash='dates';setTimeout(function(){window.scrollTo(0,0)},200)",
+  "wait": 0.3,
+  "after": 1.5
+ },
+ {
+  "name": "dates_cal",
+  "url": "",
+  "js": "(function(){var e=document.getElementById('cal-h');e=e.closest('section')||e;window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)})()",
+  "wait": 0.3
+ },
+ {
+  "name": "itin_top",
+  "url": "",
+  "js": "location.hash='itinerary';setTimeout(function(){window.scrollTo(0,0)},200)",
+  "wait": 0.3,
+  "after": 1.5
+ },
+ {
+  "name": "itin_booked",
+  "url": "",
+  "js": "document.querySelector('[data-bot=all]').click();setTimeout(function(){var e=document.querySelector('.bot-card');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-24)},4200)",
+  "wait": 0.3,
+  "after": 5.5
+ }
+]

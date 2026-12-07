@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:07,348
+You've picked your travel dates. But is that week expensive because of a festival? Would a few days later save you hundreds?
+
+2
+00:00:07,848 --> 00:00:15,824
+Travelers check flights, hotels, festivals and weather on separate sites, one date at a time. EventStay brings it together.
+
+3
+00:00:16,324 --> 00:00:21,423
+Start from your own dates. Pick a flight class, and a hotel or an Airbnb-style home.
+
+4
+00:00:21,923 --> 00:00:26,237
+Add what you enjoy, your travel type, and how flexible your dates are.
+
+5
+00:00:26,737 --> 00:00:33,195
+Your trip: an estimated $13,590 for two, about 9% above usual.
+
+6
+00:00:33,695 --> 00:00:40,378
+And it explains why: peak season, the fireworks festival, a holiday and weekend nights, each in dollars.
+
+7
+00:00:40,878 --> 00:00:45,173
+Compare by trip length shows what one more or one fewer night really costs.
+
+8
+00:00:45,673 --> 00:00:47,991
+Every crowd level comes with its reason.
+
+9
+00:00:48,491 --> 00:00:54,148
+You see the airlines that usually fly your route, example hotels, and Airbnb-style homes.
+
+10
+00:00:54,648 --> 00:00:58,546
+This grid compares every flight class and stay type on the same dates.
+
+11
+00:00:59,046 --> 00:01:07,536
+Better dates are always compared with yours. Moving to Sep 19–24 saves about $1,020 and avoids some crowds.
+
+12
+00:01:08,036 --> 00:01:11,171
+Tap any day in the crowd calendar to re-plan from there.
+
+13
+00:01:11,671 --> 00:01:17,148
+Then a day-by-day itinerary with flights, hotel, festivals and places you'll enjoy.
+
+14
+00:01:17,648 --> 00:01:22,345
+A booking assistant demo reserves it all with mock data. Nothing is booked or charged.
+
+15
+00:01:22,845 --> 00:01:29,063
+I tested ten cases against four rules. Fixing what failed took the score from 36 to 40 out of 40.
+
+16
+00:01:29,563 --> 00:01:35,922
+PostHog tracks searches, better-date picks and clicks to book, so we can see what travelers actually use.
+
+17
+00:01:36,422 --> 00:01:41,295
+EventStay earns affiliate commissions on hotels, homes, tours and festival tickets,
+
+18
+00:01:41,295 --> 00:01:44,765
+plus an optional trip pass for price and crowd alerts.
+
+19
+00:01:45,265 --> 00:01:50,031
+Next: live prices, live event data, and a real AI booking assistant.
+
+20
+00:01:50,531 --> 00:01:53,916
+EventStay. Know what's happening. Know what to pay.

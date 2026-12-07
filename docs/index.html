@@ -173,7 +173,7 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> v2 · Three-step trip planner: your trip, why it costs that much, and better dates (Dec 1, 2026)<br />
+        <strong>Current Status:</strong> Live · v2 trip planner: search → your trip → better dates → itinerary (Build 5, Dec 7, 2026)<br />
       </p>
       <p>
         EventStay helps travelers start from the dates they already have in mind and widen their choices.
@@ -197,6 +197,12 @@
         and Booking.com with the dates, travelers, class and stars filled in. The version evaluated in Build 4 stays
         available at <a href="prototype/v1/">prototype/v1</a>.
       </p>
+      <h3>2-minute demo video</h3>
+      <video controls preload="metadata" poster="video/poster.jpg" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#0F1621" aria-label="EventStay demo video with narration and subtitles">
+        <source src="video/eventstay-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="video/eventstay-demo.mp4">Download the MP4</a>.
+      </video>
+      <p class="meta">1 minute 56 seconds · narration with burned-in subtitles (<a href="video/eventstay-demo.srt">subtitle file</a>, <a href="video/eventstay-demo.mp4">MP4</a>). It shows the problem, a full run of the live app (search → your trip → better dates → itinerary), the Track A scorecard and the PostHog events. Built from live-app screenshots with a script in <code>docs/video/source</code>.</p>
       <h3>EventStay AI Prototype</h3>
 
   <div class="grid-2">
@@ -232,7 +238,7 @@
     <!-- LIVING PRD (Updated every week!) -->
     <section id="prd">
       <h2>Living PRD (Product Requirements Document)</h2>
-      <p class="meta">PRD v4 · Updated every week as we test with real users and learn what works.</p>
+      <p class="meta">PRD v5 (final, Build 5) · Updated every week as we tested with real users and learned what works.</p>
 
       <h3>1. Target User &amp; The Job to Be Done</h3>
 
@@ -527,9 +533,13 @@ concert or conference. There are no live flight or hotel prices yet.
           <li><strong>Product update (Dec 2):</strong> Added Airbnb-style homes (private room or entire home) next to hotels, with estimated prices, cleaning fees and a real Airbnb search link (no public Airbnb API exists). Added named example hotels for each city and star level, the airlines that typically fly each route (nonstop or via), a "What do you enjoy?" choice (shopping, eating, nightlife and drinks, coffee) that suggests places and fills free itinerary days, and a compare-by-trip-length table. Fake flight numbers were removed from the itinerary in favor of example airlines. The Track A eval still scores 40/40.</li>
           <li><strong>Product update (Dec 1, later):</strong> Festival and events trips now open with a list of what's on during the stay (festivals, holidays, NYC permits), plus festivals just outside the dates with a "Plan around it" button. Added a fourth step, Itinerary: a day-by-day plan of flights, hotel, festivals, crowds and weather, with a booking assistant demo. The demo reserves everything with mock data only: sample flight numbers and mock confirmation codes, no real names or card details, nothing booked or charged. Re-scored v2 with the Track A rubric: 39/40 → 40/40.</li>
           <li><strong>Product update (Dec 1):</strong> Shipped v2, the three-step flow from the wireframe: search with dates, flight class, hotel stars, travel type and flexibility → your trip with the cost breakdown, crowds, weather and a class-by-hotel price grid → better dates compared with yours. Added Las Vegas. The Build 4 version stays at prototype/v1 with its eval.</li>
-          <li><strong>Launch Ops &amp; Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video &amp; Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost &amp; time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Hosting:</strong> GitHub Pages serves the Product Page and the live app at <a href="prototype/">sl12854-cloud.github.io/Sewon-Lee/prototype</a>. It's a static site: the browser calls the free, keyless data APIs directly, so there is no server to run.</li>
+          <li><strong>Keys and spending cap:</strong> Scanned all 25 commits: no private keys anywhere in Git history. The only key-like strings are PostHog's public project key (designed to be in browser code) and a placeholder in <code>.env.example</code>; <code>.env</code> files are ignored and were never committed. The app uses no paid AI or API, so its cost is $0 and there is nothing to cap. Development ran on a fixed Claude Pro subscription with extra usage turned off, which works as a hard spending cap.</li>
+          <li><strong>Logs:</strong> Build logs are the GitHub Actions runs named "pages build and deployment" (each release builds and deploys in about 43 seconds, all successful; for example <a href="https://github.com/sl12854-cloud/Sewon-Lee/actions/runs/47866283906">run for f230c9d</a>). There is no server, so runtime logs are the browser console and PostHog events and session replays.</li>
+          <li><strong>Rollback check (Dec 7):</strong> Reverted the latest release with <code>git revert</code> and pushed (commit 3ded3e9). The previous version was live in 36 seconds. Restored it the same way (commit 4d1e61b), also live in 36 seconds. Rollback is well under two minutes: <code>git revert HEAD &amp;&amp; git push</code>.</li>
+          <li><strong>2-Minute Video &amp; Final Polish:</strong> The demo video is embedded above (1:56, narration and subtitles). Also fixed the search form showing its "prices are estimates" note in error red.</li>
+          <li><strong>Unassisted run with PostHog:</strong> [To do: note who completed the workflow without help, and link or describe the PostHog session replay]</li>
+          <li><strong>Cost &amp; time this week:</strong> $0 extra (Claude Pro subscription, free APIs, free hosting) · [hours]</li>
         </ul>
       </div>
     </section>
