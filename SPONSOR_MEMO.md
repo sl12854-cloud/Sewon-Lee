@@ -1,39 +1,36 @@
-# Sponsor Memo: Kill EventStay
+# Sponsor Memo: Pause EventStay
 
-**Due:** Monday, Dec 14, 2026 · **Product:** EventStay ([live app](https://sl12854-cloud.github.io/Sewon-Lee/prototype/) · [Product Page](https://sl12854-cloud.github.io/Sewon-Lee/)) · **Builder:** Sewon Lee
+**Product:** EventStay ([live app](https://sl12854-cloud.github.io/Sewon-Lee/prototype/) · [Product Page](https://sl12854-cloud.github.io/Sewon-Lee/)) · **Builder:** Sewon Lee
 
-## 1. Executive call: KILL (sunset)
+## 1. Executive call: PAUSE
 
-EventStay works as a prototype: it explains why a trip costs what it does, shows crowds and festivals night by night, and suggests better dates. I recommend killing it. The value depends on live flight, hotel and home prices that a small product can only get through corporate partnerships. Even with that data, the revenue would be a small share of commissions that Booking, Expedia and Google already own.
+EventStay works as a prototype: it explains why a trip costs what it does, shows crowds and festivals night by night, and suggests better dates. I recommend pausing, not continuing. Live prices would need corporate partnerships, the large travel sites already own most of the traffic and commission, and I have not yet shown which travelers need this enough to change how they plan. AI is not the bottleneck. Data access and market validation are.
 
 ## 2. Real usage and evidence
 
-- **Users and sessions (PostHog):** [fill in: number of outside users and sessions from PostHog]. PostHog tracks `trip_search`, `view_better_dates`, `choose_alternative`, `pick_trip_length` and `outbound_click`.
-- **What worked:** an outside traveler completed a search unassisted. The Track A eval scored 36 → 40/40 on v1 and 39 → 40/40 on v2 (10 cases, 4 rules).
-- **Where they got stuck:** the reviewer couldn't tell why a stay was "Quiet" (fixed with a crowd breakdown). They also wanted to book hotels and flights on the site, which needs exactly the partnerships described below.
+- **Users and sessions (PostHog):** [fill in: number of outside users and sessions]. Tracked events: `trip_search`, `view_better_dates`, `choose_alternative`, `pick_trip_length`, `outbound_click`.
+- **What worked:** an outside traveler completed a search without help. The Track A eval scored 36 → 40/40 (v1) and 39 → 40/40 (v2).
+- **Where they got stuck:** they couldn't tell why a stay was "Quiet" (fixed with a crowd breakdown), and they wanted to book on the site, which requires partnerships.
 
 ## 3. Total cost of ownership
 
 | Cost category | Actual spend | Notes |
 | :--- | :--- | :--- |
 | Coding agent / build tokens | $0 extra | Claude Pro subscription, extra usage off |
-| Runtime inference / API calls | $0 | Keyless public APIs: Open-Meteo, Nager.Date, NYC Open Data. No LLM at runtime |
-| Hosting and infrastructure | $0 | GitHub Pages; deploy about 43 s, rollback tested at 36 s |
-| Builder hours | [__ hrs] | Build 4: 1.5 hrs |
-| **Total sprint cost** | **$0 extra + [__ hrs]** | Plus the fixed subscription |
+| Runtime inference / API calls | $0 | Free keyless APIs; no LLM at runtime |
+| Hosting | $0 | GitHub Pages; rollback tested at 36 s |
+| Builder hours | [__ hrs] | |
 
 It costs $0 per search only because every price is an estimate.
 
-## 4. What broke (and how I recovered)
+## 4. Why pause
 
-Evals caught confident but wrong output: "lowest cost" picked New Year's Eve in New York, "Incheon" silently became INC (Yinchuan), and a "Cheapest" card wasn't the cheapest. Each was fixed and re-scored. The gap I couldn't fix is data: prices, hotels and airlines are estimates and examples.
+1. **Live data needs corporate partnerships.** Airbnb has no public API and isn't accepting new partners. Amadeus closed its self-service flight API in July 2026. Real hotel and event inventory runs through partner programs.
+2. **The incumbents own the traffic and economics.** Google, Booking, Expedia and Kayak already offer flexible-date price views. As an affiliate, EventStay would earn a slice of their commission. Even optimistic assumptions give about $1,900 a month (illustrative, not measured).
+3. **The target market is not yet proven.** I built for "travelers with flexible dates," which is too broad. I still need to learn which segment feels this pain most: festival and event travelers, students on a budget, families planning around school breaks, or groups. I also need to learn whether they would switch from tools they already use.
 
-## 5. Why kill, and what to archive
+## 5. What would restart it (next 30 days of work, when resumed)
 
-**1. Live data needs corporate partnerships.** Airbnb has no public API and isn't accepting new partners. Amadeus closed its self-service flight API on July 17, 2026 (enterprise contracts only). Real-time hotel inventory and event ticketing also run through partner programs or paid keys behind a server. Without them, "save $1,020" stays an estimate that a traveler can't trust or book.
-
-**2. The incumbents own the traffic and the economics.** Google Flights and Hotels, Booking, Expedia and Kayak already offer flexible-date price views. EventStay would earn a slice of their affiliate commission and would have to buy traffic from them. Even with optimistic assumptions (10,000 visitors a month, 20% click out, 3% book, $800 average stay, ~4% commission), that is about $1,900 a month: not enough to fund partnerships, support and marketing.
-
-**3. The novel part is a feature, not a company.** Explaining price with events, holidays and crowds would fit inside an existing travel site better than as a standalone product.
-
-**Archive:** keep the repo and the static site live as a portfolio piece ($0 to host), along with the eval harnesses (`docs/prototype/eval.js`, `v1/eval.js`), the PRD and the demo video. **Lesson:** check data access and distribution before building the interface. Here, the two questions I answered last decided the outcome.
+- **Market research:** size the segments, and study how existing tools handle flexible dates and events.
+- **User discovery:** interview 10–15 travelers per candidate segment about how they choose dates and what made them overpay.
+- **Evidence to resume:** a clear segment that repeatedly uses "better dates" (PostHog `choose_alternative`) and says it changed their booking, plus one realistic data path (an affiliate or partner program) that fits that segment.
