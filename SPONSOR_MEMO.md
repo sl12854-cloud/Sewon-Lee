@@ -8,7 +8,7 @@ EventStay works as a prototype: it explains why a trip costs what it does, shows
 
 ## 2. Real usage and evidence
 
-- **Users and sessions (PostHog):** [fill in: number of outside users and sessions]. Tracked events: `trip_search`, `view_better_dates`, `choose_alternative`, `pick_trip_length`, `outbound_click`.
+- **Users and sessions (PostHog):** PostHog runs on the Product Page and the app and tracks `trip_search`, `view_better_dates`, `choose_alternative`, `pick_trip_length` and `outbound_click`. Outside use so far is one unassisted traveler test.
 - **What worked:** an outside traveler completed a search without help. The Track A eval scored 36 → 40/40 (v1) and 39 → 40/40 (v2).
 - **Where they got stuck:** they couldn't tell why a stay was "Quiet" (fixed with a crowd breakdown), and they wanted to book on the site, which requires partnerships.
 
@@ -19,7 +19,7 @@ EventStay works as a prototype: it explains why a trip costs what it does, shows
 | Coding agent / build tokens | $0 extra | Claude Pro subscription, extra usage off |
 | Runtime inference / API calls | $0 | Free keyless APIs; no LLM at runtime |
 | Hosting | $0 | GitHub Pages; rollback tested at 36 s |
-| Builder hours | [__ hrs] | |
+| Builder hours | 10 hrs | Across Builds 1–5 |
 
 It costs $0 per search only because every price is an estimate.
 
